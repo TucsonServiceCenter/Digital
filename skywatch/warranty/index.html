@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tscTheme')==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyWatch Warranty Visit</title>
+<style>
+:root{--blue:#d1500d;--blue2:#fcdcc6;--ink:#1b2430;--mut:#6b7686;--line:#d5dce6;--bg:#f3f5f8;--card:#fff;--pass:#1b8a3a;--fail:#c62828;--warn:#b86e00}
+html[data-theme=dark]{--blue2:#433429;--ink:#eef1f5;--mut:#a3b0bd;--line:#2b3947;--bg:#0c1218;--card:#141c25;--warn:#f0a030;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:10px}
+header.bar b{flex:1;font-size:17px}
+button,.btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.on{background:var(--blue2);border-color:var(--blue);font-weight:700}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.steps button{white-space:nowrap;min-height:40px}
+.wrap{max-width:820px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+h2{margin:6px 0 4px;font-size:20px}h3{margin:0 0 8px;font-size:16px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=date],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.muted{color:var(--mut);font-size:14px}.warn{color:var(--warn);font-weight:600}.ok{color:var(--pass);font-weight:600}.bad{color:var(--fail);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px;color:var(--ink);margin:0}.chk input{width:24px;height:24px;flex:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:90px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.part{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0}
+canvas.sig{width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.nav button{flex:1;min-height:52px}
+.credit{text-align:center;color:var(--mut);opacity:.55;font-size:11px;padding:14px 8px 24px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+#print{display:none}
+.themed{border:1px solid var(--line);border-left:7px solid var(--sc,var(--blue));background:color-mix(in srgb,var(--sc,var(--blue)) 8%,var(--card));overflow:hidden}
+.themed>h3:first-child,.themed>.row:first-child{margin:-12px -12px 10px;padding:10px 12px;background:var(--sc,var(--blue));color:#fff}
+.themed>.row:first-child h3{margin:0;color:#fff}.themed>.row:first-child button{min-height:32px;padding:2px 10px}
+.themed input[type=text],.themed input[type=date],.themed textarea,.themed select{background:var(--card)}
+.themed .seg button.on{background:var(--sc);border-color:var(--sc);color:#fff}
+.stepbar{height:5px;border-radius:3px;margin:0 12px}
+@media print{
+ @page{size:letter;margin:.5in .5in .7in .5in;@bottom-right{content:"Page " counter(page) " of " counter(pages);white-space:nowrap;width:70pt;font:8px Helvetica,Arial,sans-serif;color:#555}}
+ body>*:not(#print){display:none!important}#print{display:block!important;color:#000;background:#fff;font:10pt/1.35 Helvetica,Arial,sans-serif}
+ html,body{background:#fff!important}html{color-scheme:light!important}
+ .pg{page-break-after:always}.pg:last-child{page-break-after:auto}
+ #print img.lg{height:36pt}
+ #print .ttl{text-align:center;font-size:15pt;font-weight:700;margin:14pt 0 12pt}
+ #print .cust{margin:0 0 6pt 20pt;font-size:10pt}
+ #print .hd{display:flex;justify-content:space-between;align-items:flex-start}
+ #print .kv{display:grid;grid-template-columns:190pt auto;justify-content:start;gap:3pt 8pt;font-size:10pt}#print .kv b{text-align:right}
+ #print .stat{width:215pt;height:70pt;border-radius:6pt;color:#fff;display:flex;align-items:center;justify-content:center;gap:10pt;font-weight:700;font-size:25pt}
+ #print .stat small{display:block;font-size:10pt;font-weight:400}
+ #print hr{border:0;border-top:1.2pt solid #000;margin:10pt 8pt}
+ #print p.cert{font-size:9.5pt;margin:6pt 0 6pt 8pt}
+ #print table{width:100%;border-collapse:collapse}#print th{background:#000;color:#fff;font-weight:400;font-size:9pt;text-align:left;padding:4pt 5pt;border:.6pt solid #000;vertical-align:top}
+ #print td{border:.6pt solid #000;padding:3.5pt 5pt;vertical-align:top;font-size:9pt}
+ #print td.sub2{font-size:8.6pt;padding-left:14pt;color:#1e1e1e}
+ #print .res{font-weight:700;font-size:12pt;margin:10pt 0 4pt 8pt}
+ #print .bar{background:#000;color:#fff;text-align:center;font-size:9pt;padding:3pt 0;margin-top:12pt}
+ #print table.sig td{height:58pt;font-size:8pt;color:#3c3c3c;vertical-align:top}#print table.sig td b{color:#000;font-size:10pt;font-weight:400}#print table.sig td i{font-style:normal;color:#000;font-size:9pt}
+ #print img.ph{width:150px;height:110px;object-fit:cover;border:1px solid #000;margin:2px}
+ #print img.sg{height:36pt}
+ #print .addr{text-align:center;font-size:8.5pt;margin-top:16pt}
+ #print .pfoot{position:fixed;bottom:-.45in;left:0;right:0;text-align:center;font-size:7.5pt;color:#777;line-height:1.3}
+}
+</style></head><body>
+<header class="bar"><button class="sm" id="homeBtn">‹ Back</button><b>Warranty Visit</b><span class="muted" id="vnum"></span></header>
+<div class="steps" id="steps"></div>
+<div class="wrap" id="app"></div>
+<div class="credit" id="credit"></div>
+<div id="print"></div>
+<script id="logo" type="text/plain">data:image/jpeg;base64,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</script>
+<script>
+(function(){
+'use strict';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.11 (preview)  ·  12/02/2026';
+var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
+var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
+function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
+var STEPS=['Pre-trip','Info','Issues','Close out','Save'];
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(d){if(!d)return '';var p=d.split('-');return p.length===3?p[1]+'/'+p[2]+'/'+p[0]:d}
+function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function blank(){return{id:'W'+Date.now(),step:0,visit:1,info:{prefixOn:true,z1:true,date:today(),sn:PREFIX},pre:{},issues:[],cert:{},sigC:'',sigT:'',history:[],gear:[]}}
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var W=ls(KEY,null),mode=W?'visit':'start';
+if(!W)W=blank();if(!W.gear)W.gear=[];
+var saveFail=false;
+function save(){if(mode!=='visit')return;saveFail=!lsSet(KEY,W);var v=ls(VIS,{});v[W.id]={id:W.id,cust:W.info.cust||'',sn:W.info.sn||'',rma:W.info.rma||'',date:W.info.date||'',visit:W.visit,open:openIssues().length};lsSet(VIS,v)}
+function names(){return ls(NAMES,[])}
+function addName(n){n=(n||'').trim();if(!n)return;var a=names().filter(function(x){return x!==n});a.unshift(n);lsSet(NAMES,a.slice(0,5))}
+
+/* ---------- pre-trip list ---------- */
+var PRE=[['Tools',['Laptop / tablet with SkyWatch app','Digital multimeter','CCTV tester','RJ45 patch cable','USB hub','Basic hand tools and nut drivers','Flashlight / headlamp','Phone or tablet for photos']],
+ ['Camera / monitor',['Spare under-cab camera (if stocked)','Spare monitor or monitor cable','Camera / video cable and connectors','Spare fuses and connectors']],
+ ['Light panel I/O controller',['Spare light panel I/O controller (if stocked)','Harness / connector pigtails','Laptop cable and software to read the controller']],
+ ['Paperwork',['Sales Order with CLIN delivery date','RMA number and Z1 account indicator','New Service Order number','Customer contact and site access details','Prior reports for this tower (scan QR or load visit file)']]];
+
+/* ---------- derived ---------- */
+function openIssues(){return W.issues.filter(function(i){return i.res==='open'||i.res==='return'})}
+function warrEnd(){var d=W.info.deliv;if(!d)return '';var p=d.split('-').map(Number);var e=new Date(p[0]+1,p[1]-1,p[2]);return e.getFullYear()+'-'+('0'+(e.getMonth()+1)).slice(-2)+'-'+('0'+e.getDate()).slice(-2)}
+function warrState(){var e=warrEnd();if(!e)return{t:'Enter the delivery date to confirm the 1-year warranty window.',c:'muted'};var v=W.info.date||today();return v<=e?{t:'In warranty: delivered '+fmt(W.info.deliv)+', 1-year warranty ends '+fmt(e)+'.',c:'ok'}:{t:'Delivery was '+fmt(W.info.deliv)+'; the 1-year warranty ended '+fmt(e)+'. Check coverage before work.',c:'warn'}}
+var COV={c:'Covered',n:'Not covered',t:'TBD'},RES={open:'Open',rep:'Repaired',cnr:'Could not replicate',return:'Return visit needed'};
+function covLbl(i){return COV[i.cov]||'Not set'}
+function resLbl(i){return RES[i.res]||'Open'}
+
+/* ---------- photos ---------- */
+function readPhoto(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var m=1280,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.src=fr.result};fr.readAsDataURL(file)}
+function photoBtn(act,idx){return '<label class="btn" style="display:inline-flex;align-items:center;margin:0;color:var(--ink)">📷 Photo<input type="file" accept="image/*" multiple hidden data-ph="'+act+'" data-i="'+(idx==null?'':idx)+'"></label>'}
+function thumbs(arr,act,idx){return '<div class="thumbs">'+(arr||[]).map(function(p,n){return '<span><img src="'+p+'" alt="photo"><br><button class="sm" data-act="delph" data-a="'+act+'" data-i="'+(idx==null?'':idx)+'" data-n="'+n+'">Remove</button></span>'}).join('')+'</div>'}
+
+/* ---------- rendering ---------- */
+function field(lbl,key,o){o=o||{};var v=(o.obj||W.info)[key]||'';var t=o.type||'text';
+ if(t==='area')return '<label>'+lbl+'</label><textarea data-k="'+key+'"'+(o.sc?' data-sc="'+o.sc+'"':'')+'>'+esc(v)+'</textarea>';
+ return '<label>'+lbl+'</label><input type="'+t+'" data-k="'+key+'"'+(o.sc?' data-sc="'+o.sc+'"':'')+(o.list?' list="'+o.list+'"':'')+' value="'+esc(v)+'" autocomplete="off"'+(o.caps?' style="text-transform:uppercase"':'')+'>'}
+function nav(p,n){return '<div class="nav">'+(p?'<button data-go="'+p+'">← Previous</button>':'<span style="flex:1"></span>')+(n?'<button class="pri" data-go="'+n+'">Next →</button>':'<span style="flex:1"></span>')+'</div>'}
+
+function rStart(){var v=ls(VIS,{}),ids=Object.keys(v);
+ var list=ids.length?'<div class="card"><h3>Saved visits on this device</h3>'+ids.map(function(k){var x=v[k];return '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>'+esc(x.cust||'(no customer)')+' · '+esc(x.sn||'')+'<br><span class="muted">RMA '+esc(x.rma||'-')+' · '+fmt(x.date)+' · Visit '+x.visit+' · '+(x.open?x.open+' open':'all closed')+'</span></span><button class="sm" data-act="openv" data-id="'+k+'">Open</button></div>'}).join('')+'</div>':'';
+ return '<h2>Manufacturer\'s warranty troubleshoot</h2><p class="muted">A short visit: capture the order details, log each reported issue, and close out with a certificate. No full inspection.</p>'+
+ '<button class="pri" style="width:100%;min-height:58px;font-size:18px" data-act="newv">Start a new warranty visit</button>'+
+ '<div class="card"><h3>Continue an earlier visit</h3><p class="muted">Load the visit file (.json) saved at the end of the last visit. Open issues carry forward and the visit number goes up by one.</p><label class="btn" style="display:inline-block;margin:0;color:var(--ink)">Load visit file<input type="file" accept=".json,application/json" hidden id="loadv"></label></div>'+list}
+
+function rPre(){return '<h2>Pre-trip</h2><p class="muted">For your readiness only. It is never part of the report.</p>'+PRE.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(t,ti){var k=gi+'.'+ti;return '<label class="chk"><input type="checkbox" data-pre="'+k+'"'+(W.pre[k]?' checked':'')+'>'+esc(t)+'</label>'}).join('')+'</div>'}).join('')+
+ '<div class="card"><h3>Add your own item</h3><div class="row"><input type="text" id="preAdd" placeholder="Item" style="flex:1"><button data-act="preadd">Add</button></div></div>'+nav(0,1)}
+
+function rInfo(){var i=W.info,ws=warrState();
+ var nm=names();return '<datalist id="nl">'+nm.map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
+ '<h2>Info</h2>'+
+ '<div class="card"><h3>Order and RMA</h3><div class="g2"><div>'+field('Sales Order (SO)','so',{caps:1})+'</div><div>'+field('Tower delivery date (from SO, CLIN details)','deliv',{type:'date',sc:'warr'})+'</div></div>'+
+ '<div id="warrMsg" class="'+ws.c+'" style="margin:6px 0">'+ws.t+'</div>'+
+ '<div class="g2"><div>'+field('RMA number','rma',{caps:1})+'</div><div>'+field('New Service Order number','svo',{caps:1})+'</div></div>'+
+ '<label class="chk"><input type="checkbox" data-bool="z1"'+(i.z1?' checked':'')+'>RMA assigned Z1 account indicator</label>'+field('Customer PO (optional)','po',{caps:1})+'</div>'+
+ '<div class="card"><h3>Customer and tower</h3>'+field('Customer','cust',{caps:1})+'<div class="g2"><div>'+field('Site / location','site',{caps:1})+'</div><div>'+field('Customer contact','contact')+'</div></div>'+
+ '<div class="g2"><div>'+field('Contact phone / email','contactInfo')+'</div><div>'+field('Visit date','date',{type:'date',sc:'warr'})+'</div></div>'+
+ '<label class="chk"><input type="checkbox" data-bool="prefixOn"'+(i.prefixOn?' checked':'')+'>Tower serial starts with '+PREFIX+'</label>'+field('Tower serial','sn',{caps:1})+field('Tower VIN','vin',{caps:1})+
+ field('Technician name','tech',{list:'nl'})+'</div>'+
+ '<div class="card"><h3>Generator</h3><p class="muted" style="margin:0 0 4px">Always capture these on site.</p><label>Generator model (as on the nameplate)</label><select data-k="genModel"><option value="">Select model</option>'+GENS.map(function(g){return '<option value="'+esc(g[0])+'"'+(i.genModel===g[0]?' selected':'')+'>'+esc(g[0]+' - '+g[1])+'</option>'}).join('')+'<option value="OTHER"'+(i.genModel==='OTHER'?' selected':'')+'>Other / not listed</option></select>'+
+ (i.genModel==='OTHER'?field('Model (type it)','genModelTxt',{caps:1}):'')+'<div class="g2"><div>'+field('Generator serial number','genSn',{caps:1})+'</div><div>'+field('Generator hours','genhrs')+'</div></div>'+
+ '<label>Photo of generator nameplate</label>'+photoBtn('gen')+thumbs(i.genPh,'gen')+'</div>'+
+ '<div class="card"><h3>Devices on the tower</h3><p class="muted" style="margin:0 0 6px">Add each camera, NVR, monitor and controller you work on or find on the tower. Model and serial, with a photo if you like.</p>'+
+ (W.gear.length?'':'<div class="warn">No devices added yet. Tap a button below.</div>')+
+ W.gear.map(function(e,n){return '<div class="part"><div class="row" style="justify-content:space-between"><b>'+esc(e.t)+' '+gearNo(n)+'</b><button class="sm" data-act="rmgear" data-i="'+n+'">Remove</button></div><div class="g2"><div><label>Model</label><input type="text" data-gk="m" data-i="'+n+'" value="'+esc(e.m)+'"></div><div><label>Serial number</label><input type="text" data-gk="s" data-i="'+n+'" value="'+esc(e.s)+'"></div></div>'+photoBtn('gear',n)+thumbs(e.ph,'gear',n)+'</div>'}).join('')+
+ '<div class="row">'+GEART.map(function(t){return '<button class="pri sm" data-act="addgear" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div></div>'+
+ '<div class="card"><h3>Tower snapshot</h3>'+field('Tower software / firmware version','sw')+
+ field('Condition and notes on arrival','arrive',{type:'area'})+
+ '<label>Photos: tower serial plate and whole tower</label>'+photoBtn('snap')+thumbs(i.snapPh,'snap')+'</div>'+nav(1,3)}
+
+function issCard(it,n){var h='<div class="card" data-iss="'+n+'"><div class="row" style="justify-content:space-between"><h3>Issue '+(n+1)+'</h3><button class="sm" data-act="deliss" data-i="'+n+'">Delete</button></div>'+
+ '<label>Issue</label><input type="text" data-ik="text" data-i="'+n+'" value="'+esc(it.text)+'" placeholder="e.g. Under-cab camera not displaying">'+
+ '<div class="row" style="margin-top:6px"><label class="chk" style="margin:0"><input type="checkbox" data-ib="cust" data-i="'+n+'"'+(it.cust?' checked':'')+'>Customer reported</label><label class="chk" style="margin:0"><input type="checkbox" data-ib="tech" data-i="'+n+'"'+(it.tech?' checked':'')+'>Tech identified</label></div>'+
+ '<label>Warranty coverage</label><div class="seg">'+['c','n','t'].map(function(k){return '<button data-act="cov" data-i="'+n+'" data-v="'+k+'" class="'+(it.cov===k?'on':'')+'">'+COV[k]+'</button>'}).join('')+'</div>'+
+ (it.cov==='n'?'<div class="warn" style="margin-top:4px">Not covered: shown on the report as non-warranty and kept out of the warranty scope.</div>':'')+
+ (it.cov==='t'?'<label>TBD: reason (required)</label><input type="text" data-ik="tbd" data-i="'+n+'" value="'+esc(it.tbd)+'">':'')+
+ '<label>Resolution</label><div class="seg">'+['open','rep','cnr','return'].map(function(k){return '<button data-act="res" data-i="'+n+'" data-v="'+k+'" class="'+(it.res===k?'on':'')+'">'+RES[k]+'</button>'}).join('')+'</div>'+
+ (it.res==='cnr'?'<label>Could not replicate: note (required)</label><input type="text" data-ik="cnrNote" data-i="'+n+'" value="'+esc(it.cnrNote)+'">':'')+
+ (it.res==='return'?'<label>What is needed for the return visit</label><input type="text" data-ik="retNote" data-i="'+n+'" value="'+esc(it.retNote)+'" placeholder="Parts on order, access, test needed">':'')+
+ '<label>Troubleshooting notes / findings</label><textarea data-ik="notes" data-i="'+n+'">'+esc(it.notes)+'</textarea>'+
+ '<label>Parts used / replaced</label>'+(it.parts||[]).map(function(p,pi){return '<div class="part"><div class="g2"><div><input type="text" placeholder="Part number" data-pk="pn" data-i="'+n+'" data-p="'+pi+'" value="'+esc(p.pn)+'"></div><div><input type="text" placeholder="Description" data-pk="desc" data-i="'+n+'" data-p="'+pi+'" value="'+esc(p.desc)+'"></div><div><input type="text" placeholder="Old serial" data-pk="oldSn" data-i="'+n+'" data-p="'+pi+'" value="'+esc(p.oldSn)+'"></div><div><input type="text" placeholder="New serial" data-pk="newSn" data-i="'+n+'" data-p="'+pi+'" value="'+esc(p.newSn)+'"></div></div><div class="row" style="margin-top:6px"><select data-pk="stock" data-i="'+n+'" data-p="'+pi+'" style="flex:1"><option value="w"'+(p.stock!=='b'?' selected':'')+'>Warranty stock</option><option value="b"'+(p.stock==='b'?' selected':'')+'>Billable</option></select><button class="sm" data-act="delpart" data-i="'+n+'" data-p="'+pi+'">Remove</button></div></div>'}).join('')+
+ '<button class="sm" data-act="addpart" data-i="'+n+'">+ Add part</button>'+
+ '<label>Photos</label>'+photoBtn('iss',n)+thumbs(it.photos,'iss',n)+'</div>';return h}
+function rIss(){return '<h2>Issues</h2><p class="muted">Add every issue: reported by the customer, in the RMA, or found by you. Mark each Covered, Not covered or TBD.</p>'+
+ (W.issues.length?W.issues.map(issCard).join(''):'<div class="card muted">No issues yet. Tap "Add issue".</div>')+
+ '<button class="pri" style="width:100%;min-height:54px" data-act="addiss">+ Add issue</button>'+nav(2,4)}
+
+function missing(){var m=[];var i=W.info;if(!i.so)m.push('Sales Order');if(!i.deliv)m.push('Delivery date');if(!i.rma)m.push('RMA number');if(!i.cust)m.push('Customer');if(!i.sn||i.sn===PREFIX)m.push('Tower serial');if(!i.tech)m.push('Technician name');if(!i.genModel)m.push('Generator model');if(!i.genSn)m.push('Generator serial');if(!i.genhrs)m.push('Generator hours');
+ W.issues.forEach(function(x,n){var t='Issue '+(n+1);if(!x.text)m.push(t+': description');if(!x.cov)m.push(t+': coverage');if(x.cov==='t'&&!x.tbd)m.push(t+': TBD reason');if(x.res==='cnr'&&!x.cnrNote)m.push(t+': could not replicate note')});return m}
+function status(){return openIssues().length?'OPEN: return visit required':'COMPLETED'}
+function rClose(){var m=missing(),o=openIssues().length;
+ return '<h2>Close out</h2>'+
+ '<div class="card"><h3>Summary</h3><p><b>Status: </b><span class="'+(o?'warn':'ok')+'">'+status()+'</span></p>'+
+ (W.issues.length?'<table class="t"><tr><th>Issue</th><th>Coverage</th><th>Result</th></tr>'+W.issues.map(function(x,n){return '<tr><td>'+(n+1)+'. '+esc(x.text||'(no description)')+'</td><td>'+covLbl(x)+'</td><td>'+resLbl(x)+'</td></tr>'}).join('')+'</table>':'<p class="muted">No issues entered.</p>')+
+ (m.length?'<p class="warn" style="margin-top:8px">Missing, you can continue anyway and fill in by hand later:<br>'+m.map(esc).join(' · ')+'</p>':'')+
+ '</div>'+
+ '<div class="card"><h3>Closing notes</h3>'+field('Notes for the customer / next visit','closeNote',{type:'area',obj:W.cert})+'</div>'+
+ '<div class="card"><h3>Customer</h3><div class="g2"><div>'+field('Customer name','sname',{obj:W.cert})+'</div><div>'+field('Title (optional)','stitle',{obj:W.cert})+'</div></div><label>Customer signature</label><canvas class="sig" id="sigC"></canvas><button class="sm" data-act="clrC">Clear</button></div>'+
+ '<div class="card"><h3>Technician</h3><p class="muted" style="margin:0 0 6px">'+esc(W.info.tech||'(technician name not entered)')+', Teledyne FLIR Authorized Representative</p><canvas class="sig" id="sigT"></canvas><button class="sm" data-act="clrT">Clear</button></div>'+nav(3,5)}
+
+function rSave(){var o=openIssues().length;return '<h2>Save Report</h2>'+
+ '<div class="card"><p>Status: <b class="'+(o?'warn':'ok')+'">'+status()+'</b></p><p class="muted">Saved reports are never locked. You can edit and save again.</p>'+
+ '<button class="pri" style="width:100%;min-height:56px" data-act="pcert">1. Save Warranty Visit Certificate (PDF)</button>'+
+ (o?'<button style="width:100%;min-height:56px;margin-top:8px" data-act="pcont">2. Save Items Remaining (PDF) for the return visit</button>':'')+
+ '<button style="width:100%;min-height:56px;margin-top:8px" data-act="dlv">'+(o?'3. ':'2. ')+'Save visit file (.json) to continue later</button>'+
+ '<p class="muted" style="margin-top:8px">In the print window choose "Save as PDF". The file name is filled in for you.</p></div>'+
+ '<div class="card"><h3>Email</h3><p class="muted">Save the files first, then attach them. TSC@teledyne.com is always copied.</p><button data-act="mail" style="width:100%">Open email draft</button></div>'+
+ (saveFail?'<p class="warn">Storage is full on this device. Save the visit file now so nothing is lost.</p>':'')+nav(4,0)}
+
+function renderSteps(){var s=$('#steps');if(mode!=='visit'){s.innerHTML='';return}s.innerHTML=STEPS.map(function(t,i){return '<button data-go="'+i+'" class="'+(W.step===i?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('')}
+function render(){$('#vnum').textContent=mode==='visit'?'Visit '+W.visit:'';renderSteps();var a=$('#app');
+ a.innerHTML=mode!=='visit'?rStart():[rPre,rInfo,rIss,rClose,rSave][W.step]();$('#credit').textContent=CREDIT;
+ var COL=['#d1500d','#2f6fb5','#1f8a7a','#7a5bb5','#3f8f3a','#b5497a'];
+ [].forEach.call(document.querySelectorAll('#app .card'),function(c,i){c.classList.add('themed');c.style.setProperty('--sc',COL[i%COL.length])});
+ if(mode==='visit'&&W.step===3)initSig();window.scrollTo(0,0)}
+
+/* ---------- signature ---------- */
+function initSig(){[['sigC','sigC'],['sigT','sigT']].forEach(function(p){var c=$('#'+p[0]);if(!c)return;var r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;var x=c.getContext('2d');x.scale(2,2);x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#000';
+ if(W[p[1]]){var im=new Image();im.onload=function(){x.drawImage(im,0,0,r.width,r.height)};im.src=W[p[1]]}
+ var d=false;function pt(e){var b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+ c.onpointerdown=function(e){d=true;c.setPointerCapture(e.pointerId);var q=pt(e);x.beginPath();x.moveTo(q[0],q[1]);e.preventDefault()};
+ c.onpointermove=function(e){if(!d)return;var q=pt(e);x.lineTo(q[0],q[1]);x.stroke();e.preventDefault()};
+ c.onpointerup=c.onpointercancel=function(){if(!d)return;d=false;W[p[1]]=c.toDataURL('image/png');save()}})}
+
+/* ---------- print ---------- */
+function fname(kind){var i=W.info;return [i.cust||'Customer','RMA '+(i.rma||'xxxxxxxx'),i.sn||'serial',fmt(i.date).replace(/\//g,'-'),kind].join(' - ')}
+var ADDR='<div class="addr"><b>SkyWatch: Tucson Service Center (TSC)</b><br>8165 S Camino De Cafe, Tucson, AZ 85747<br>Customer Support: 520.262.6910 | skywatch.support@teledyne.com</div>';
+var CHK='<svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 18l8 8 14-16" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function footCss(){var i=W.info,q=function(x){return String(x||'').replace(/["\\]/g,'')},t='Tower S/N '+q(i.sn)+'  |  RMA '+q(i.rma)+'  |  SO '+q(i.so)+'  |  '+q(i.cust)+'\\A Teledyne Confidential; Commercially Sensitive Business Data\\A '+q(CREDIT);return '@media print{@page{@bottom-center{content:"'+t+'";white-space:pre;font:7.5px Helvetica,Arial,sans-serif;color:#777;text-align:center;vertical-align:top}}}'}
+function foot(){var i=W.info;return '<div class="pfoot">Tower S/N '+esc(i.sn||'')+' &nbsp;|&nbsp; RMA '+esc(i.rma||'')+' &nbsp;|&nbsp; SO '+esc(i.so||'')+' &nbsp;|&nbsp; '+esc(i.cust||'')+'<br>Teledyne Confidential; Commercially Sensitive Business Data<br>'+esc(CREDIT)+'</div>'}
+function covTxt(x){return x.cov==='c'?'Warranty':x.cov==='n'?'Non-warranty':x.cov==='t'?'Coverage TBD'+(x.tbd?' ('+esc(x.tbd)+')':''):'Coverage not set'}
+function resTxt(x){return x.res==='cnr'?'Could not replicate'+(x.cnrNote?' - '+esc(x.cnrNote):''):x.res==='return'?'Return visit needed'+(x.retNote?' - '+esc(x.retNote):''):x.res==='rep'?'Repaired':'Open'}
+function partsTxt(x){return (x.parts||[]).filter(function(p){return p.pn||p.desc}).map(function(p){return esc(p.pn)+' '+esc(p.desc)+(p.oldSn?' (old S/N '+esc(p.oldSn)+')':'')+(p.newSn?' (new S/N '+esc(p.newSn)+')':'')+' ['+(p.stock==='b'?'Billable':'Warranty stock')+']'}).join('; ')}
+function genTxt(){var i=W.info;return i.genModel==='OTHER'?(i.genModelTxt||''):(i.genModel||'')}
+function hdrHtml(title,status){var i=W.info;
+ return '<div><img class="lg" src="'+$('#logo').textContent+'"></div><div class="ttl">'+title+'</div>'+
+ '<div class="cust"><b>Customer:</b> &nbsp;'+esc(i.cust)+(i.site?' - '+esc(i.site):'')+'</div>'+
+ '<div class="hd"><div class="kv"><b>Customer PO #:</b><span>'+esc(i.po)+'</span><b>Teledyne FLIR Sales Order #:</b><span>'+esc(i.so)+'</span><b>Service Order #:</b><span>'+esc(i.svo)+'</span><b>RMA #'+(i.z1?' (Z1)':'')+':</b><span>'+esc(i.rma)+'</span><b>Visit date:</b><span>'+fmt(i.date)+' (visit '+W.visit+')</span></div>'+status+'</div>'+
+ '<hr><div style="margin:-2pt 8pt 6pt;font-size:9pt">Tower delivered '+(i.deliv?fmt(i.deliv):'__________')+' (Sales Order CLIN). 1-year manufacturer\'s warranty '+(i.deliv?fmt(i.deliv)+' to '+fmt(warrEnd()):'__________')+'.</div>'}
+function rowsFor(list){var i=W.info,first=true;return list.map(function(x){var tag=[x.cust?'Customer reported':'',x.tech?'Tech identified':''].filter(Boolean).join(', ')||'Reported issue';
+ var r='<tr><td style="width:100px">'+esc(i.sn)+'</td><td><b>'+esc(x.text||'(no description)')+'</b> <i>('+tag+')</i></td><td style="width:62px">'+(first?esc(i.genhrs||''):'')+'</td><td style="width:78px">'+(x.res==='rep'?fmt(i.date):'')+'</td></tr>';first=false;
+ r+='<tr><td></td><td class="sub2" colspan="3">- '+covTxt(x)+': '+resTxt(x)+(x.notes?'. '+esc(x.notes):'')+(partsTxt(x)?'. Parts: '+partsTxt(x):'')+'</td></tr>';return r}).join('')}
+var TH='<tr><th style="width:100px">Unit S/N</th><th>Description of Service</th><th style="width:62px">Hours on Generator</th><th style="width:78px">Date Completed</th></tr>';
+function equipHtml(){var i=W.info,rows='';if(genTxt()||i.genSn)rows+='<tr><td>Generator</td><td>'+esc(genTxt())+'</td><td>'+esc(i.genSn)+'</td></tr>';W.gear.forEach(function(e){rows+='<tr><td>'+esc(e.t)+'</td><td>'+esc(e.m)+'</td><td>'+esc(e.s)+'</td></tr>'});
+ return rows?'<div class="bar">Tower equipment recorded this visit</div><table><tr><th style="width:150px">Type</th><th>Model</th><th>Serial number</th></tr>'+rows+'</table>':''}
+function sigBlock(){var c=W.cert,t=W.info;function row(l,n,ti,sg,dt){return '<tr><td style="width:265px">'+l+'<br><b>'+esc(n)+'</b><br><i>'+esc(ti||'')+'</i></td><td style="width:200px">Signature<br>'+(sg?'<img class="sg" src="'+sg+'">':'')+'</td><td>Date<br><i>'+fmt(dt)+'</i></td></tr>'}
+ return '<div class="bar">Authorized Signatures</div><table class="sig">'+row('Print Customer Name and Title',c.sname,c.stitle,W.sigC,W.sigC?t.date:'')+row('Print Teledyne FLIR Representative Name and Title',t.tech,'Teledyne FLIR Technician',W.sigT,W.sigT?t.date:'')+'</table>'}
+function photosHtml(){var s='',g=function(arr){return (arr||[]).map(function(p){return '<img class="ph" src="'+p+'">'}).join('')};
+ if(W.info.snapPh&&W.info.snapPh.length)s+='<p><b>Tower serial plate / whole tower</b></p>'+g(W.info.snapPh);if(W.info.genPh&&W.info.genPh.length)s+='<p><b>Generator nameplate</b></p>'+g(W.info.genPh);
+ W.gear.forEach(function(e){if(e.ph&&e.ph.length)s+='<p><b>'+esc(e.t)+' '+esc(e.m)+' '+esc(e.s)+'</b></p>'+g(e.ph)});
+ W.issues.forEach(function(x,n){if(x.photos&&x.photos.length)s+='<p><b>Issue '+(n+1)+': '+esc(x.text)+'</b></p>'+g(x.photos)});return s}
+function certHtml(){var m=missing(),o=openIssues().length;
+ var st=o?'<div class="stat" style="background:#c26a00"><div style="text-align:center">OPEN<small>Return visit required</small></div></div>':'<div class="stat" style="background:#1b8a3a">'+CHK+'<span>COMPLETED</span></div>';
+ return '<div class="pg">'+hdrHtml('Manufacturer\'s Warranty Visit Certificate of Completion',st)+
+ '<p class="cert">This is to certify the following warranty troubleshoot items have been addressed in accordance with the contract:</p>'+
+ '<table>'+TH+(W.issues.length?rowsFor(W.issues):'<tr><td>'+esc(W.info.sn)+'</td><td><b>Warranty troubleshoot visit</b></td><td>'+esc(W.info.genhrs||'')+'</td><td></td></tr>')+'</table>'+
+ '<div class="res" style="color:'+(o?'#c26a00':'#1b8a3a')+'">Visit result: '+(o?'OPEN - return visit required':'COMPLETED')+'</div>'+
+ (W.cert.closeNote?'<p style="margin-left:8pt"><b>Notes:</b> '+esc(W.cert.closeNote)+'</p>':'')+
+ '<p style="font-size:8.5pt;margin-left:8pt">Items marked Non-warranty were found on this visit and are outside the manufacturer\'s warranty.'+(o?' Items marked Open or Return visit needed continue on a later visit; a continuation report is issued.':'')+'</p>'+
+ (m.length?'<p style="font-size:8pt;color:#a60;margin-left:8pt">Not entered (write in by hand): '+m.map(esc).join(', ')+'</p>':'')+
+ '<div style="break-inside:avoid;page-break-inside:avoid">'+sigBlock()+ADDR+'</div></div>'+
+ ((equipHtml()||photosHtml())?'<div class="pg">'+hdrHtml('Tower Equipment and Photos','<div></div>')+equipHtml()+photosHtml()+'</div>':'')}
+function contHtml(){var L=openIssues();
+ return '<div class="pg">'+hdrHtml('Warranty Visit: Items Remaining','<div></div>')+
+ '<p class="cert">Open items to complete on the return visit:</p><table>'+TH+rowsFor(L)+'</table>'+
+ (W.history.length?'<div class="bar">Earlier visits</div><table><tr><th>Visit</th><th>Date</th><th>Technician</th><th>Summary</th></tr>'+W.history.map(function(h){return '<tr><td>'+h.visit+'</td><td>'+fmt(h.date)+'</td><td>'+esc(h.tech)+'</td><td>'+esc(h.summary)+'</td></tr>'}).join('')+'</table>':'')+
+ '<p style="margin:10pt 0 0 8pt;font-size:9pt">To continue: on the SkyWatch Warranty Visit page choose "Load visit file" and select the saved .json file for this visit.</p>'+ADDR+'</div>'}
+function doPrint(kind,html){var old=document.title;var st=$('#pgst');if(!st){st=document.createElement('style');st.id='pgst';document.head.appendChild(st)}st.textContent=footCss();$('#print').innerHTML=html;document.title=fname(kind);setTimeout(function(){window.print();setTimeout(function(){document.title=old},1500)},150)}
+
+/* ---------- visit file ---------- */
+function download(name,text){var b=new Blob([text],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function summaryNow(){return W.issues.map(function(x,n){return (n+1)+'. '+x.text+' ['+covLbl(x)+'; '+resLbl(x)+']'}).join(' | ')}
+
+/* ---------- events ---------- */
+document.addEventListener('input',function(e){var t=e.target;if(mode!=='visit')return;
+ if(t.dataset.k){var o=t.closest('#app')&&W.cert&&(t.dataset.k==='closeNote'||t.dataset.k==='sname'||t.dataset.k==='stitle')?W.cert:W.info;var v=t.value;if(t.style.textTransform==='uppercase')v=v.toUpperCase();o[t.dataset.k]=v;if(t.dataset.sc==='warr'){var w=warrState(),m=$('#warrMsg');if(m){m.className=w.c;m.textContent=w.t}}save()}
+ else if(t.dataset.gk){W.gear[+t.dataset.i][t.dataset.gk]=t.value;save()}
+ else if(t.dataset.ik){W.issues[+t.dataset.i][t.dataset.ik]=t.value;save()}
+ else if(t.dataset.pk){var p=W.issues[+t.dataset.i].parts[+t.dataset.p];p[t.dataset.pk]=t.value;save()}});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.id==='loadv'&&t.files[0]){var fr=new FileReader();fr.onload=function(){try{var d=JSON.parse(fr.result);if(!d||!d.info||!d.issues)throw 0;
+   d.history=(d.history||[]).concat([{visit:d.visit,date:d.info.date,tech:d.info.tech,summary:(d.issues||[]).map(function(x,n){return (n+1)+'. '+x.text+' ['+(COV[x.cov]||'Not set')+'; '+(RES[x.res]||'Open')+']'}).join(' | ')}]);
+   d.visit=(d.visit||1)+1;d.info.date=today();d.sigC='';d.sigT='';d.cert={};d.step=1;d.issues=d.issues.filter(function(x){return x.res==='open'||x.res==='return'}).concat(d.issues.filter(function(x){return !(x.res==='open'||x.res==='return')}));
+   if(!d.gear)d.gear=[];W=d;mode='visit';save();render()}catch(err){alert('That file is not a warranty visit file.')}};fr.readAsText(t.files[0]);return}
+ if(mode!=='visit')return;
+ if(t.dataset.k==='genModel'){W.info.genModel=t.value;save();keep();return}
+ if(t.dataset.pre){W.pre[t.dataset.pre]=t.checked;save()}
+ else if(t.dataset.bool){W.info[t.dataset.bool]=t.checked;if(t.dataset.bool==='prefixOn'){if(t.checked&&!/^MFR-1JTC2-0/.test(W.info.sn||''))W.info.sn=PREFIX+(W.info.sn||'');if(!t.checked&&(W.info.sn||'')===PREFIX)W.info.sn='';render()}save()}
+ else if(t.dataset.ib){W.issues[+t.dataset.i][t.dataset.ib]=t.checked;save()}
+ else if(t.dataset.pk==='stock'){W.issues[+t.dataset.i].parts[+t.dataset.p].stock=t.value;save()}
+ else if(t.dataset.ph){var fl=[].slice.call(t.files),act=t.dataset.ph,idx=+t.dataset.i,left=fl.length;fl.forEach(function(f){readPhoto(f,function(u){var arr=act==='snap'?(W.info.snapPh=W.info.snapPh||[]):act==='gen'?(W.info.genPh=W.info.genPh||[]):act==='gear'?(W.gear[idx].ph=W.gear[idx].ph||[]):(W.issues[idx].photos=W.issues[idx].photos||[]);arr.push(u);if(--left===0){save();var y=window.scrollY;render();window.scrollTo(0,y)}})})}});
+document.addEventListener('focusout',function(e){if(e.target.dataset&&e.target.dataset.k==='tech')addName(e.target.value)});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='homeBtn'){if(mode==='visit'){mode='start';render()}else location.href='../';return}
+ if(b.dataset.go!==undefined){W.step=+b.dataset.go;save();render();return}
+ var a=b.dataset.act;if(!a)return;var i=+b.dataset.i;
+ if(a==='newv'){W=blank();mode='visit';W.step=1;save();render()}
+ else if(a==='openv'){var vs=ls(VIS,{});if(W&&W.id===b.dataset.id){mode='visit';render()}else{alert('Only the most recent visit is kept in full on this device. Use "Load visit file" for older visits.')}}
+ else if(a==='preadd'){var v=$('#preAdd').value.trim();if(v){PRE[PRE.length-1][1].push(v);render()}}
+ else if(a==='addgear'){W.gear.push({t:b.dataset.t,m:'',s:'',ph:[]});save();keep()}
+ else if(a==='rmgear'){W.gear.splice(i,1);save();keep()}
+ else if(a==='addiss'){W.issues.push({id:uid(),text:'',cust:true,tech:false,cov:'',res:'open',parts:[],photos:[]});save();render();var c=document.querySelector('[data-iss="'+(W.issues.length-1)+'"] input[data-ik=text]');if(c){c.focus();c.scrollIntoView({block:'center'})}}
+ else if(a==='deliss'){if(confirm('Delete this issue?')){W.issues.splice(i,1);save();render()}}
+ else if(a==='cov'){W.issues[i].cov=b.dataset.v;save();keep()}
+ else if(a==='res'){W.issues[i].res=b.dataset.v;save();keep()}
+ else if(a==='addpart'){W.issues[i].parts.push({stock:'w'});save();keep()}
+ else if(a==='delpart'){W.issues[i].parts.splice(+b.dataset.p,1);save();keep()}
+ else if(a==='delph'){var arr=b.dataset.a==='snap'?W.info.snapPh:b.dataset.a==='gen'?W.info.genPh:b.dataset.a==='gear'?W.gear[i].ph:W.issues[i].photos;arr.splice(+b.dataset.n,1);save();keep()}
+ else if(a==='clrC'){W.sigC='';save();initSig();render()}
+ else if(a==='clrT'){W.sigT='';save();render()}
+ else if(a==='pcert'){addName(W.info.tech);doPrint('Warranty Visit Cert',certHtml())}
+ else if(a==='pcont'){doPrint('Items Remaining',contHtml())}
+ else if(a==='dlv'){download(fname('Warranty Visit File')+'.json',JSON.stringify(W))}
+ else if(a==='mail'){var i2=W.info,sub='Warranty visit - '+(i2.cust||'')+' - RMA '+(i2.rma||'')+' - '+(i2.sn||''),body='Warranty visit '+W.visit+' on '+fmt(i2.date)+'\nStatus: '+status()+'\n\n'+W.issues.map(function(x,n){return (n+1)+'. '+x.text+' ['+covLbl(x)+'; '+resLbl(x)+']'}).join('\n')+'\n\nSee attached files.';location.href='mailto:'+encodeURIComponent(W.cert.semail||'')+'?cc=TSC@teledyne.com&subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}});
+function keep(){var y=window.scrollY;render();window.scrollTo(0,y)}
+render();
+})();
+</script></body></html>
