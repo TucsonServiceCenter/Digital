@@ -13218,6 +13218,13 @@ window.Nav={dbg:function(){return {stack:stack.slice(),cur:cur};},init:function(
    2) QR scanners: live scanning starts on the back camera (or the camera picked last time) and gets a
       Switch camera button.
    The camera choice is remembered on this tablet for every form (localStorage 'camPick'). */
+/* Dec 2026: also keep a copy of each in-form camera photo in the phone library. Android: saved like a download (shows in Gallery).
+   iPhone / iPad: the share sheet opens so the tech taps Save Image. A page cannot write to the iPhone library silently. */
+function libOn(){try{return localStorage.getItem('swNoLib')!=='1';}catch(e){return true;}}
+function libLabel(){return 'Saving photos to the phone library: '+(libOn()?'ON':'OFF')+' (tap to change)';}
+function libSave(file){if(!libOn())return;var ua=navigator.userAgent||'',ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+ try{if(ios){if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){});}return;}
+  if(and){var u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){try{a.remove();URL.revokeObjectURL(u);}catch(e){}},5000);}}catch(e){console.error(e);}}
 (function(){
 var MD=navigator.mediaDevices,OK=!!(MD&&MD.getUserMedia&&window.isSecureContext&&window.DataTransfer);
 var KEY='camPick';
@@ -13321,7 +13328,8 @@ async function openCam(input){if(ov)return;css();
   '<div class="cx-stage"><video playsinline muted autoplay></video><img alt="Photo taken" hidden><div class="cx-msg"></div><div class="cx-flash"></div></div>'+
   '<div class="cx-bar" data-mode="live"><button type="button" data-cx="switch" class="cx-hide">⟲ Switch camera</button><div class="cx-mid"><button type="button" class="cx-shut" data-cx="shoot" aria-label="Take photo" disabled></button></div><button type="button" data-cx="light" class="cx-hide">🔦 Light</button></div>'+
   '<div class="cx-bar" data-mode="shot" hidden><button type="button" data-cx="retake">↺ Retake</button><button type="button" class="cx-use" data-cx="use">✓ Use this photo</button></div>'+
-  '<button type="button" class="cx-alt" data-cx="native">Use the tablet’s camera app instead</button>';
+  '<button type="button" class="cx-alt" data-cx="native">Use the tablet’s camera app instead</button>'+
+  '<button type="button" class="cx-alt" data-cx="lib">'+libLabel()+'</button>';
  document.body.appendChild(ov);
  var q=function(s){return ov.querySelector(s);},vid=q('video'),img=q('img'),msg=q('.cx-msg'),nm=q('.cx-name'),
   bLive=q('[data-mode=live]'),bShot=q('[data-mode=shot]'),sw=q('[data-cx=switch]'),lt=q('[data-cx=light]'),sh=q('[data-cx=shoot]');
@@ -13343,6 +13351,7 @@ async function openCam(input){if(ov)return;css();
  ov.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-cx]');if(!b||b.disabled)return;e.preventDefault();var a=b.dataset.cx;
   if(a==='cancel'){close();return;}
   if(a==='native'){close();nativeOpen(input);return;}
+  if(a==='lib'){try{if(libOn())localStorage.setItem('swNoLib','1');else localStorage.removeItem('swNoLib');}catch(e5){}b.textContent=libLabel();return;}
   if(a==='switch'&&track){sh.disabled=true;sw.disabled=true;say('Switching…');var t=await nextTrack(track,VC);
    if(!t){try{t=trackOf(await openBest(VC));}catch(e2){}}sw.disabled=false;if(done){if(t)t.stop();return;}if(t)await show(t);else fail();return;}
   if(a==='light'&&track){var on=!b.classList.contains('on');try{await track.applyConstraints({advanced:[{torch:on}]});b.classList.toggle('on',on);}catch(e3){}return;}
@@ -13353,7 +13362,7 @@ async function openCam(input){if(ov)return;css();
   if(a==='retake'){blob=null;img.hidden=true;bShot.hidden=true;bLive.hidden=false;var p=vid.play();if(p&&p.catch)p.catch(function(){});return;}
   if(a==='use'&&blob){var d=new Date(),z=function(n){return String(n).padStart(2,'0');};
    var file=new File([blob],'IMG_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.jpg',{type:'image/jpeg',lastModified:Date.now()});
-   close();try{var dt=new DataTransfer();dt.items.add(file);input.files=dt.files;}catch(e4){}
+   libSave(file);close();try{var dt=new DataTransfer();dt.items.add(file);input.files=dt.files;}catch(e4){}
    input.dispatchEvent(new Event('change',{bubbles:true}));}});
  try{var s0=await openBest(VC);if(done){s0.getTracks().forEach(function(t){t.stop();});return;}await show(trackOf(s0));}catch(e){if(!done)fail(e);}
 }
@@ -13481,7 +13490,7 @@ window.addEventListener('pagehide',()=>{save()});
 
 /* ---------- photos ---------- */
 function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=1600;let w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
- const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res({d:c.toDataURL('image/jpeg',0.72),w,h});};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
+ const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res({d:c.toDataURL('image/jpeg',0.72),w,h,o:fr.result});};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}
 /* Rev 1.40: up to 10 photos per equipment line, model photo and the spares-left photo (old records with more still open fine) */
 const MAXPH=10;
 function phCapped(id){return id==='sp:spares'||/^sp:(sk|sx|ci|ti):/.test(id)||/^gm:/.test(id)||((S.rec&&S.rec.gear)||[]).some(g=>g.id===id);}
@@ -13489,7 +13498,7 @@ function camModal(id){const cp=phCapped(id),n=phOwner(id).ph.length;if(cp&&n>=MA
  modal(`<h3>Add photo</h3>${cp?`<p class="muted" style="margin:0 0 8px">${n} of ${MAXPH} photos</p>`:''}<button class="pri" data-act="cam-take" data-id="${id}">📷 Take photo</button><button data-act="cam-lib" data-id="${id}">🖼 Choose from library</button><button data-act="mclose">${cp&&n?'Done':'Cancel'}</button>`);}
 function pickPhoto(id,cam){const i=document.createElement('input');i.type='file';i.accept='image/*';if(cam)i.capture='environment';else i.multiple=true;
  i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(i);window.__phIn=i;
- i.onchange=async()=>{let room=phCapped(id)?MAXPH-phOwner(id).ph.length:1e9,cut=false;for(const f of i.files){if(room<=0){cut=true;break;}room--;try{const p=await compress(f);const pid=uid();p.id=pid;S.photos[pid]=p;await dbPut('photos',{id:pid,rec:S.rec.id,d:p.d,w:p.w,h:p.h});phOwner(id).ph.push(pid);}catch(e){alert('Could not read that photo')}}
+ i.onchange=async()=>{let room=phCapped(id)?MAXPH-phOwner(id).ph.length:1e9,cut=false;for(const f of i.files){if(room<=0){cut=true;break;}room--;try{const p=await compress(f);const pid=uid();p.id=pid;S.photos[pid]=p;await dbPut('photos',{id:pid,rec:S.rec.id,d:p.d,w:p.w,h:p.h,o:p.o});phOwner(id).ph.push(pid);}catch(e){alert('Could not read that photo')}}
   markDirty();rerenderPh(id);if(cut)alert('Only '+MAXPH+' photos fit on one line. The extra photos were not added.');try{i.remove();}catch(e){}if(window.__phIn===i)window.__phIn=null;};i.click();}
 async function loadPhotos(rec){S.photos={};const ids=new Set();(rec.rmaPh||[]).forEach(p=>ids.add(p));Object.values(rec.items).forEach(d=>(d.ph||[]).forEach(p=>ids.add(p)));(rec.gear||[]).forEach(e=>(e.ph||[]).concat(e.mph||[]).forEach(p=>ids.add(p)));Object.values(rec.serPh||{}).forEach(l=>l.forEach(p=>ids.add(p)));((rec.swap||{}).list||[]).forEach(e=>{(e.oldPh||[]).forEach(p=>ids.add(p));(e.newPh||[]).forEach(p=>ids.add(p));(e.mid||[]).forEach(m=>(m.ph||[]).forEach(p=>ids.add(p)));});if(rec.audit){(rec.audit.ph||[]).forEach(p=>ids.add(p));Object.values(rec.audit.items||{}).forEach(q=>(q.ph||[]).forEach(p=>ids.add(p)));}
  for(const id of ids){const r=await dbGet('photos',id);if(r)S.photos[id]=r;}}
@@ -13505,7 +13514,7 @@ function phKeep(q){q=q||{};return q.st==='fail'||q.st==='blk'||!!(q.rep||q.adv||
 function skyName(h,sns,kind,num){var f=function(t){return String(t==null?'':t).replace(/[\\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/\s+/g,' ').trim();};
  var c=f(h.customer).slice(0,60).trim(),r=f(h.rma).replace(/^rma[\s#:\-]*/i,'').replace(/\s+/g,''),sn=(Array.isArray(sns)?sns:[sns]).map(f).filter(Boolean).join(', '),m=/^(\d{4})-(\d\d)-(\d\d)/.exec(h.date||''),dt;
  if(m)dt=m[2]+'-'+m[3]+'-'+m[1].slice(2);else{var n=new Date(),p=function(x){return String(x).padStart(2,'0');};dt=p(n.getMonth()+1)+'-'+p(n.getDate())+'-'+String(n.getFullYear()).slice(2);}
- return (num?num+'. ':'')+[c,r?'RMA '+r:'',sn,dt,kind||''].filter(Boolean).join(' - ')+'.pdf';}
+ return [c,r?'RMA '+r:'',sn,dt,kind||''].filter(Boolean).join(' - ')+'.pdf';}
 /* ---------- UI ---------- */
 const app=$('#app');
 function lvlChip(l,rep){if(l&&rep)return `<span class="lvl ${l} resolved" title="Resolved"><span class="lt">${LVK[l].n}</span><span class="ck">✓</span></span>`;return l?`<span class="lvl ${l}">${LVK[l].n}</span>`:'<span class="lvl none">No level</span>'}
@@ -13532,10 +13541,10 @@ async function renderHome(){S.recs=(await dbAll('recs')).sort((a,b)=>b.updated-a
 function newDlg(){modal(`<h3>New inspection</h3><label class="f">Tower serial number (names the saved file)</label><input id="n-ts"><label class="row" style="gap:10px;margin:8px 0 0"><input type="checkbox" id="n-pre" checked style="width:24px;min-height:24px"><span>Use the MFR-1JTC2-0 prefix <span class="muted">(untick if the serial starts differently)</span></span></label><div class="sp"></div><label class="f">Customer</label><input id="n-cu"><div class="sp"></div><label class="f">Teledyne FLIR Technician (name)</label><input id="n-te" value="${esc(S.techDraft||'')}">${techChips()}<button class="pri" data-act="start">Start inspection</button><button data-act="mclose">Cancel</button>`);}
 
 /* ----- record shell ----- */
-const STEPN=['Info','Inspect','Punch list & warranty cert','Certificate & sign','Email'];
+const STEPN=['Info','Inspect','Punch list & warranty cert','Certificate & sign','Save Report and Pictures'];
 function renderRec(){if(S.audit&&S.rec)return renderAudit();const r=S.rec;const st=stats(r);
  app.innerHTML=`<div class="top"><div class="bar"><img src="${LOGO2}" alt="Teledyne FLIR"><div class="brand">${esc(title(r))}<small>${esc(r.hdr.customer||'')} ${r.signed?'· SIGNED':''}</small></div><button data-theme-tog aria-label="Day or night mode" title="Day / night mode">☀/☾</button><button id="saveInd" data-act="save" class="save"></button><button data-act="home">Forms list</button></div>
- <div class="steps">${r.trip?`<button data-act="step" data-s="0" class="${r.step===0?'on':'dn'}">🧳 Trip prep</button>`:''}${STEPN.map((n,i)=>`<button data-act="step" data-s="${i+1}" class="${r.step===i+1?'on':''} ${(i+1<r.step)?'dn':''}">${i+1}. ${(r.visit&&i===3)?'Service line':(r.visit&&i===4)?'Email report':n}</button>`).join('')}</div></div>
+ <div class="steps">${r.trip?`<button data-act="step" data-s="0" class="${r.step===0?'on':'dn'}">🧳 Trip prep</button>`:''}${STEPN.map((n,i)=>`<button data-act="step" data-s="${i+1}" class="${r.step===i+1?'on':''} ${(i+1<r.step)?'dn':''}">${i+1}. ${(r.visit&&i===2)?'Punch list':(r.visit&&i===3)?'Service line':(r.visit&&i===4)?'Save Report and Pictures':n}</button>`).join('')}</div></div>
  <div class="wrap" id="body"></div>`;
  paintSave();const b=$('#body');
  if(r.step===0&&typeof tripHtml==='function')b.innerHTML=tripHtml();else if(r.step===1)b.innerHTML=infoHtml();else if(r.step===2)b.innerHTML=inspectHtml();else if(r.step===3)b.innerHTML=punchHtml();else if(r.step===4){b.innerHTML=certHtml();initPads();}else{b.innerHTML=sendHtml();prepPdfs();}
@@ -13744,7 +13753,7 @@ function certHtml(){const r=S.rec,c=r.cert,h=r.hdr,st=stats(r),L=r.signed;
  <div class="sp"></div><label class="f">Technician email (Cc)</label><div class="row" style="flex-wrap:nowrap"><input id="techEmail" data-b="hdr.techEmail" type="email" value="${esc(h.techEmail||'')}" placeholder="first.last" style="flex:1"><button data-act="suffix" style="white-space:nowrap">＋ @teledyne.com</button></div></div>
  <div class="row">${L?`<button class="dng" data-act="reopen">Reopen (admin PIN)</button><span style="flex:1"></span><button class="gobtn" data-act="step" data-s="5">Save / Send / Print Cert</button>`:`<button data-act="step" data-s="3">← Back to punch list</button><span style="flex:1"></span><button class="gobtn" id="finishBtn" data-act="finish">Complete sign-off</button>`}</div>`;}
 /* ===== Rev 1.57: Warranty period of performance certificate (step 4 card + PDF page) ===== */
-function warrOf(r){if(!r.warr)r.warr={on:false,rows:[{desc:'SkyWatch Tower',term:''}],start:'',end:''};if(!r.warr.rows||!r.warr.rows.length)r.warr.rows=[{desc:'SkyWatch Tower',term:''}];return r.warr;}
+function warrOf(r){if(!r.warr)r.warr={on:false,rows:[{desc:'SkyWatch Tower',term:''}],start:'',end:''};if(!r.warr.rows||(!r.warr.rows.length&&!r.vc))r.warr.rows=[{desc:'SkyWatch Tower',term:''}];return r.warr;}
 function warrV(r,k){const w=warrOf(r),h=r.hdr;if(w[k]!=null)return w[k];return k==='customer'?(h.customer||''):k==='so'?(h.salesOrder||''):k==='po'?(h.po||''):k==='date'?today():'';}
 function warrRow(r,i,k){const x=warrOf(r).rows[i]||{};if(x[k]!=null)return x[k];if(k==='start'||k==='end')return warrOf(r)[k]||'';return k==='serial'?((i===0&&!r.vc)?(r.hdr.towerSerial||''):''):'';}
 /* Rev 1.84: every tower row carries its own warranty year and period of performance; offer to copy dates between towers */
@@ -13763,11 +13772,12 @@ function warrTowers(r){return (r.vc&&S.vct&&S.vct.vid===r.id)?S.vct.towers:[];}
 function warrSeed(r){const w=warrOf(r);if(!r.vc||w.seeded)return;const T=warrTowers(r);if(!T.length)return;w.rows=T.map(t=>({desc:'SkyWatch Tower',term:'',serial:towSer(t),tid:t.id}));w.seeded=true;}
 function warrApplied(r){return !!(r.cert.warrSig&&r.cert.warrSig===r.cert.custSig);}
 function warrHtml(r){const w=warrOf(r),c=r.cert,L=r.signed;
+ if(r.vc&&!w.on)return `<div class="card" id="warrCard" style="border-left:4px solid #7F77DD"><h3 style="margin:0 0 4px">Does a Warranty PoP Cert need to be created?</h3><div style="display:inline-block;font-size:12px;color:#3C3489;background:#f1effd;border-radius:6px;padding:3px 8px;margin:0 0 8px">Applies to extended warranties</div><p class="muted" style="margin:0 0 8px">Decide before the customer signs, so one signature covers both certificates.</p><div class="row" style="flex-wrap:nowrap"><button data-act="warrtog" style="flex:1">Yes, create one</button><button class="${r.warrAns==='na'?'pri':''}" data-act="warrna" style="flex:1">No, not needed</button></div></div>`;
  if(!w.on)return `<div class="card" id="warrCard"><div class="row"><h3 style="flex:1;margin:0">Warranty certificate${r.warrAns==='na'?' – N/A':''}</h3><button data-act="warrtog">＋ Add warranty certificate</button>${r.warrAns==='na'?'':'<button data-act="warrna">N/A</button>'}</div><p class="muted" style="margin:6px 0 0">${r.vc?'Adds a Certificate of Warranty page to the visit PDF, right after the Completion Certificate.':'Adds a Certificate of Warranty page to the report, just before the punch list.'} The customer and technician signatures on the Certificate &amp; sign tab cover it.</p></div>`;
  const fld=(k,lab,t)=>`<div><label class="f">${lab}</label><input data-b="warr.${k}" ${t?'type="'+t+'" ':''}value="${esc(warrV(r,k))}"></div>`;
- const rows=w.rows.map((x,i)=>`<tr><td style="text-align:center">${i+1}</td><td><input data-b="warr.rows.${i}.desc" value="${esc(warrRow(r,i,'desc'))}"></td><td><input data-b="warr.rows.${i}.term" value="${esc(warrRow(r,i,'term'))}" placeholder="Extended Warranty Year 1"><label class="f" style="margin-top:6px">Start date</label><input type="date" data-b="warr.rows.${i}.start" value="${esc(warrRow(r,i,'start'))}"><label class="f" style="margin-top:6px">End date</label><input type="date" data-b="warr.rows.${i}.end" value="${esc(warrRow(r,i,'end'))}"></td><td><input data-b="warr.rows.${i}.serial" value="${esc(warrRow(r,i,'serial'))}"></td><td>${w.rows.length>1?`<button class="dng" data-act="warrrm" data-i="${i}">✕</button>`:''}</td></tr>`).join('');
+ const rows=w.rows.map((x,i)=>`<tr><td style="text-align:center">${i+1}</td><td><input data-b="warr.rows.${i}.desc" value="${esc(warrRow(r,i,'desc'))}"></td><td><input data-b="warr.rows.${i}.term" value="${esc(warrRow(r,i,'term'))}" placeholder="Extended Warranty"><label class="f" style="margin-top:6px">Start date</label><input type="date" data-b="warr.rows.${i}.start" value="${esc(warrRow(r,i,'start'))}"><label class="f" style="margin-top:6px">End date</label><input type="date" data-b="warr.rows.${i}.end" value="${esc(warrRow(r,i,'end'))}"></td><td><input data-b="warr.rows.${i}.serial" value="${esc(warrRow(r,i,'serial'))}"></td><td>${w.rows.length>1?`<button class="dng" data-act="warrrm" data-i="${i}">✕</button>`:''}</td></tr>`).join('');
  const TW=warrTowers(r),pick=(r.vc&&TW.length)?`<div class="sp"></div><label class="f">Towers this warranty applies to (tick the serial numbers to include)</label>${TW.map(t=>`<label class="row" style="gap:10px;margin:4px 0"><input type="checkbox" data-act="warrtwr" data-id="${t.id}" ${w.rows.some(x=>x.tid===t.id)?'checked':''} style="width:24px;min-height:24px"><span>S/N ${esc(towSer(t)||'no serial yet')}</span></label>`).join('')}`:'';
- return `<div class="card" id="warrCard"><div class="row"><h2 style="flex:1;margin:0 0 10px">Certificate of Warranty</h2><button class="dng" data-act="warrtog">Remove from report</button></div>
+ return `<div class="card" id="warrCard"><div class="row"><h2 style="flex:1;margin:0 0 10px">${r.vc?'Warranty PoP Cert':'Certificate of Warranty'}</h2><button class="dng" data-act="warrtog">Remove from report</button></div>
  <p class="muted" style="margin-top:0">${r.vc?'Its own page in the PDF, right after the Completion Certificate.':'Goes in the PDF just before the punch list.'} Customer, SO and PO come from the report and can be edited here.</p>
  <div class="grid">${fld('customer','Customer')}${fld('so','Teledyne FLIR Sales Order #')}${fld('po','Customer PO #')}${fld('date','Certificate date','date')}</div>
  ${pick}<div class="sp"></div><table class="t" style="table-layout:fixed"><tr><th style="width:7%">No.</th><th style="width:24%">Description</th><th style="width:38%">Warranty term / period of performance</th><th style="width:25%">Serial number</th><th style="width:6%"></th></tr>${rows}</table>
@@ -13779,7 +13789,7 @@ function warrRedraw(){const y=window.scrollY,r=S.rec;if(r.step===3){$('#body').i
 function warrTowerHtml(r){const w=warrOf(r),sn=String(r.hdr.towerSerial||'').trim()||'this tower';
  if(!w.on)return `<div class="card" id="warrCard"><div class="row"><h3 style="flex:1;margin:0">Warranty certificate${r.warrAns==='na'?' – N/A for this tower':''}</h3><button data-act="warrtog">＋ Add ${esc(sn)} to the warranty certificate</button>${r.warrAns==='na'?'':'<button data-act="warrna">N/A</button>'}</div><p class="muted" style="margin:6px 0 0">One Certificate of Warranty covers the visit. Add this tower to put it on that certificate, or mark N/A.</p></div>`;
  return `<div class="card" id="warrCard"><div class="row"><h3 style="flex:1;margin:0">Warranty certificate – on it: S/N ${esc(sn)}</h3><button class="dng" data-act="warrtog">Remove this tower</button><button data-act="warrna">N/A</button></div>
- <div class="grid"><div><label class="f">Description</label><input data-b="warr.rows.0.desc" value="${esc(warrRow(r,0,'desc'))}"></div><div><label class="f">Warranty term (year)</label><input data-b="warr.rows.0.term" value="${esc(warrRow(r,0,'term'))}" placeholder="Extended Warranty Year 1"></div><div><label class="f">Serial number</label><input data-b="warr.rows.0.serial" value="${esc(warrRow(r,0,'serial'))}"></div></div>
+ <div class="grid"><div><label class="f">Description</label><input data-b="warr.rows.0.desc" value="${esc(warrRow(r,0,'desc'))}"></div><div><label class="f">Warranty term (year)</label><input data-b="warr.rows.0.term" value="${esc(warrRow(r,0,'term'))}" placeholder="Extended Warranty"></div><div><label class="f">Serial number</label><input data-b="warr.rows.0.serial" value="${esc(warrRow(r,0,'serial'))}"></div></div>
  <div class="sp"></div><div class="grid"><div><label class="f">Period of performance – start date</label><input data-b="warr.rows.0.start" type="date" value="${esc(warrRow(r,0,'start'))}"></div><div><label class="f">End date</label><input data-b="warr.rows.0.end" type="date" value="${esc(warrRow(r,0,'end'))}"></div></div>
  <p class="muted">Dates can be added later. The certificate page (customer, SO, PO, dates, which towers) is finished on the visit's Completion Certificate page; the signatures there cover both certificates.</p></div>`;}
 function custName(r){return r.cert.custName!=null?r.cert.custName:(r.hdr.contact||'')}
@@ -14048,7 +14058,7 @@ async function prepPdfs(){const r=S.rec;S.pdf=null;S.files=null;const el=()=>$('
   /* Rev 1.84: separate files - Completion Cert, Warranty Cert (only if added), Inspection */
   if(isAud(r))add('aud','Audit',buildAuditPdf(r));
   else if(r.visit&&!r.vc)add('insp','Inspection',buildPdf(r,'insp'));
-  else{add('cert','Completion Cert',buildPdf(r,'cert'));if(r.warr&&r.warr.on)add('warr','Warranty Cert',buildPdf(r,'warr'));add('insp','Inspection',buildPdf(r,'insp'));}
+  else{add('cert','Completion Cert',buildPdf(r,'cert'));if(r.warr&&r.warr.on)add('warr','Warranty PoP Cert',buildPdf(r,'warr'));add('insp','Inspection',buildPdf(r,'insp'));}
   setFiles(F);}
  catch(e){if(el())el().innerHTML='<span style="color:#c62828">Could not create the PDF: '+esc(e.message||e)+'</span>';console.error(e)}
  try{await prepLeft();}catch(e){console.error(e)}}
@@ -14065,8 +14075,8 @@ function phZipFiles(r,pre){var out=[],used={},fn=function(t){return String(t||''
  (r.swap&&r.swap.list||[]).forEach(function(e){add((e.t||'Device')+' old serial photo',e.oldPh);add((e.t||'Device')+' new serial photo',e.newPh);(e.mid||[]).forEach(function(m){add((e.t||'Device')+' failed unit photo',m.ph);});});
  return out;}
 function setFiles(F){const r=S.rec;if(S.attRid!==r.id||!S.att){S.att={};S.attRid=r.id;}
- try{var zf=S._zipFiles||(isVc(r)?[]:phZipFiles(r,''));if(zf.length){var sn=S._zipSns||[r.hdr.towerSerial].filter(Boolean);F=F.concat([{key:'zip',label:'Photos',blob:lbZip(zf),name:skyName(r.hdr,sn,'Photos',4).replace(/\.pdf$/,'.zip'),zip:1}]);if(S.att.zip===undefined)S.att.zip=false;}}catch(e){console.error(e);}
- S._zipFiles=null;S._zipSns=null;S.files=F;S.pdf=F[0];paintFiles();}
+ try{var zf=S._zipFiles||(isVc(r)?[]:phZipFiles(r,''));if(zf.length){var sn=S._zipSns||[r.hdr.towerSerial].filter(Boolean);F=F.concat([{key:'zip',label:'Photos',blob:lbZip(zf),name:skyName(r.hdr,sn,'Full Pictures').replace(/\.pdf$/,'.zip'),zip:1}]);if(S.att.zip===undefined)S.att.zip=false;}}catch(e){console.error(e);}
+ S._zipFiles=null;S._zipSns=null;if(F.length>1)F.forEach(function(f,i){f.name=(i+1)+' of '+F.length+' - '+f.name;});S.files=F;S.pdf=F[0];paintFiles();}
 function paintFiles(){const el=$('#pdfst');if(!el||!S.files)return;const F=S.files;
  el.innerHTML=F.map(f=>`<label class="row" style="padding:5px 0;gap:10px;flex-wrap:nowrap">${F.length>1?`<input type="checkbox" style="width:24px;min-height:24px;flex:none" data-act="attsel" data-k="${f.key}" ${S.att[f.key]===false?'':'checked'}>`:''}<span>${f.zip?'🗂':'📄'} <b>${esc(f.name)}</b> <span class="muted">(${Math.round(f.blob.size/1024)} KB)</span></span></label>`).join('')+(F.length>1?'<div class="muted" style="margin-top:4px">Tick the files to attach to the email. Save to Device saves all of them. The photo zip is not attached unless you tick it.</div>':'');}
 function pdfFiles(){return (S.files||(S.pdf?[S.pdf]:[])).filter(f=>!S.att||S.att[f.key]!==false).map(f=>new File([f.blob],f.name,{type:f.zip?'application/zip':'application/pdf'}));}
@@ -14435,9 +14445,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'addsvc':{r.svc.extra.push({id:'x'+uid(),t:''});markDirty();svcRefresh();const ins=document.querySelectorAll(`[data-b="svc.extra.${r.svc.extra.length-1}.t"]`);ins.length&&ins[ins.length-1].focus();break;}
  case 'rmsvc':{r.svc.extra.splice(+b.dataset.i,1);markDirty();svcRefresh();break;}
  case 'chgsig':{const w=b.dataset.w;S.sigUnl=S.sigUnl||{};if(S.sigUnl[w]){S.sigUnl[w]=false;}else{if(!confirm('Are you sure you want to update the signature?'))break;S.sigUnl[w]=true;}$('#body').innerHTML=certHtml();initPads();break;}
- case 'warrtog':{const w=warrOf(r);w.on=!w.on;if(w.on&&w.date==null)w.date=today();if(w.on){r.warrAns='yes';warrSeed(r);if(r.visit&&!r.vc)await warrCopyOffer(r);}else r.warrAns='na';markDirty();warrRedraw();break;}
+ case 'warrtog':{const w=warrOf(r);w.on=!w.on;if(w.on&&w.date==null)w.date=today();if(w.on){r.warrAns='yes';if(r.vc){w.seeded=true;w.rows=[];}else warrSeed(r);if(r.visit&&!r.vc)await warrCopyOffer(r);}else r.warrAns='na';markDirty();warrRedraw();break;}
  case 'warrna':{const w=warrOf(r);w.on=false;r.warrAns='na';markDirty();warrRedraw();break;}
- case 'warrtwr':{const w=warrOf(r),id=b.dataset.id,T=warrTowers(r),k=w.rows.findIndex(x=>x.tid===id);w.seeded=true;if(k>=0)w.rows.splice(k,1);else{const t=T.find(z=>z.id===id);if(t){w.rows.push({desc:'SkyWatch Tower',term:(w.rows[0]&&w.rows[0].term)||'',serial:towSer(t),tid:id});const o=T.map(z=>z.id);w.rows.sort((a,c)=>{const x=o.indexOf(a.tid),y=o.indexOf(c.tid);return (x<0?99:x)-(y<0?99:y);});}}if(k<0){const j=w.rows.findIndex(z=>z.tid===id);if(j>=0)await warrCopyRow(r,j);}markDirty();warrRedraw();break;}
+ case 'warrtwr':{const w=warrOf(r),id=b.dataset.id,T=warrTowers(r),k=w.rows.findIndex(x=>x.tid===id);w.seeded=true;if(k>=0)w.rows.splice(k,1);else{const t=T.find(z=>z.id===id);if(t){w.rows.push({desc:'SkyWatch Tower',term:(w.rows[0]&&w.rows[0].term)||'Extended Warranty',serial:towSer(t),tid:id});const o=T.map(z=>z.id);w.rows.sort((a,c)=>{const x=o.indexOf(a.tid),y=o.indexOf(c.tid);return (x<0?99:x)-(y<0?99:y);});}}if(k<0){const j=w.rows.findIndex(z=>z.tid===id);if(j>=0)await warrCopyRow(r,j);}markDirty();warrRedraw();break;}
  case 'warradd':{warrOf(r).rows.push({desc:'SkyWatch Tower',term:''});markDirty();warrRedraw();break;}
  case 'warrrm':{const w=warrOf(r);if(w.rows.length>1)w.rows.splice(+b.dataset.i,1);markDirty();warrRedraw();break;}
  case 'warrapply':{const w=warrOf(r);if(!r.cert.custSig){alert('Have the customer sign the certificate above first, then tap here.');break;}
@@ -15109,7 +15119,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='846e124eea';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='7790d2349a';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);Promise.resolve().then(function(){return typeof save==='function'?save():0;}).catch(function(){}).then(function(){return fetch(location.pathname,{cache:'reload'});}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -15609,12 +15619,19 @@ function paint(){var r=S.rec;if(!r||r.step!==0)return;tgUpd();var c=allDone(r),e
  var x=document.getElementById('ptsc-x');if(x)x.textContent=xcount(r);}
 
 /* ---------- trip prep screen (record step 0) ---------- */
+/* Dec 2026: several towers on one trip -> consumables scale with the tower count; cleaning supplies double for every 2 towers */
+var QTY_N={gpoil:1,gpair:1,gpfuel:1,gpbrush:1,gpplug:1,b3:1,b17:1,a1:1,a3:1,a7:1,a8:1},QTY_C={a5:1,a6:1};
+function towerCount(r){var n=r&&r.visit?parseInt(r.visit.n,10):1;return n>0?n:1;}
+function qtyNote(r,id){var n=towerCount(r);if(n<2)return null;id=String(id||'').replace(/^bb_/,'');
+ if(QTY_C[id]){var m=Math.ceil(n/2);return m>1?'Cleaning supplies: bring '+m+'\u00d7 the usual amount ('+n+' towers; doubles for every 2 towers)':'Cleaning supplies: the usual amount covers 1 to 2 towers ('+n+' towers on this trip)';}
+ if(QTY_N[id])return 'Bring '+n+'\u00d7 the amount for one tower ('+n+' towers on this trip)';return null;}
 function sub(r,x){var L=x[2],t=[];if(Array.isArray(L))t=L.slice();else if(L==='eq'){t=r.gear.length?r.gear.map(function(g){return (g.t===WL?'Wireless device':g.t)+(g.m?' '+g.m:'')+(g.s?' – S/N '+g.s:'');}):['None recorded yet'];}
  else if(L==='op'){var o=(r.last&&r.last.op)||[];t=o.length?o.map(function(q){return '#'+q[0]+' '+q[1];}):[r.last&&r.last.d?'None open on the last report':'No earlier report loaded'];}
  else if(L==='sp'){t=[(r.last&&r.last.sp)?r.last.sp:(r.last&&r.last.d?'Nothing was left on site':'No earlier report loaded')];}
  else if(L==='oil'){var G=genOf(r);t=[G?G.f.oil:'Pick the generator model above to fill this in'];}
  else if(L==='oilbuy'){var G2=genOf(r);if(G2)t=[G2.f.buy];}
  else if(L==='cool'){var G3=genOf(r);if(G3&&G3.f.cool)t=[G3.f.cool];}
+ var qn=qtyNote(r,x[0]);if(qn)t=t.concat([qn]);
  return t;}
 function gpRow(r,x,on){var b=tick(r,x,'tick',null,on);if(!x[4]||!x[4].length)return b;
  return '<div class="ptpr">'+b+'<div class="ptol">Check online: '+x[4].map(function(pn){return '<a href="https://www.google.com/search?q='+encodeURIComponent((x[5]?x[5]+' ':'')+pn)+'" target="_blank" rel="noopener">'+e(pn)+' \u203a</a>';}).join(' \u00b7 ')+'</div></div>';}
@@ -16305,27 +16322,56 @@ function towerWrapHtml(){var r=S.rec,v=r.visit,st=stats(r),SL=svcLines(r),m=S.vm
  return h;}
 
 /* ---------- Completion Certificate for the visit (its own record) ---------- */
-async function vcLoad(V){var a=await allRecs(),tw=(V.vc.towers||[]).map(function(id){return a.find(function(x){return x.id===id;});}).filter(Boolean).map(function(x){return migrate(x);});tw.sort(byI);S.vct={vid:V.id,towers:tw};}
+async function vcLoad(V){var a=await allRecs(),all=a.filter(function(x){return x&&x.visit&&!x.vc&&x.visit.id===V.vc.id;}).map(function(x){return migrate(x);});all.sort(byI);
+ var tw=(V.vc.towers||[]).map(function(id){var f=all.find(function(x){return x.id===id;});if(!f){f=a.find(function(x){return x.id===id;});if(f){f=migrate(f);all.push(f);}}return f;}).filter(Boolean);tw.sort(byI);all.sort(byI);S.vct={vid:V.id,towers:tw,all:all};}
+function vcRedraw(){var b=q('#body');if(b){b.innerHTML=certHtml();initPads();}}
+async function vcTog(id){var V=S.rec;if(!isVc(V)||V.signed)return;var ids=(V.vc.towers||[]).slice(),i=ids.indexOf(id);
+ if(i>=0){if(ids.length<2){alert('A certificate needs at least one tower.');vcRedraw();return;}ids.splice(i,1);}else ids.push(id);
+ var ord={};((S.vct&&S.vct.all)||[]).forEach(function(t,k){ord[t.id]=k;});ids.sort(function(x,y){return (ord[x]==null?99:ord[x])-(ord[y]==null?99:ord[y]);});
+ V.vc.towers=ids;markDirty();await vcLoad(V);vcRedraw();}
+async function vcSvc(id,k){var V=S.rec;if(!isVc(V)||V.signed||!S.vct)return;var t=S.vct.all.find(function(x){return x.id===id;});if(!t)return;t.svc=t.svc||{sel:{},extra:[]};t.svc.sel=t.svc.sel||{};t.svc.extra=t.svc.extra||[];t.svc.sel[k]=!t.svc.sel[k];t.updated=Date.now();try{await dbPut('recs',clone(t));}catch(e){alert('Could not save: '+e);}vcRedraw();}
 function padCardV(w,label,nameP,titleP){var r=S.rec,c=r.cert,L=r.signed;
  return '<div class="card"><h3>'+label+'</h3><div class="grid">'+inp(nameP,'Print name')+inp(titleP,'Title')+'</div><div class="sp"></div><label class="f">Signature – sign with finger or stylus</label><canvas class="sig '+(c[w+'Sig']?'ok':'')+'" id="pad-'+w+'" data-w="'+w+'" '+(L&&c[w+'Sig']&&!(S.sigUnl||{})[w]?'style="pointer-events:none"':'')+'></canvas><div class="row" style="margin-top:6px"><span class="muted" style="flex:1">'+(c[w+'Sig']?'Signed '+fmtD(c[w+'Date']):'Not signed yet')+'</span>'+(L?(c[w+'Sig']?((S.sigUnl||{})[w]?'<button data-act="chgsig" data-w="'+w+'">Done – lock signature</button>':'<button data-act="chgsig" data-w="'+w+'">Change signature</button>'):''):'<button data-act="clrsig" data-w="'+w+'">Clear</button>')+'</div>'+(L&&(S.sigUnl||{})[w]?'<div class="muted" style="color:#c25a00">Draw the new signature above, then tap Done. The old one stays until you start drawing.</div>':'')+'</div>';}
+
+function vcBuilderHtml(V){var all=(S.vct&&S.vct.all)||[],on=(V.vc.towers||[]),L=V.signed,TA=S.vct.towers;
+ var h='<div class="card" style="border-left:4px solid #d1500d"><h3>Build the completion certificate</h3><p class="muted" style="margin:0">Step 1: pick the towers. Step 2: pick what was completed on each. Then the warranty question, then sign.</p></div>';
+ h+='<div class="card"><h3>1. Towers on this certificate</h3><p class="muted">Check each tower to include.</p>'+all.map(function(t){var c=on.indexOf(t.id)>=0;return '<label class="row" style="padding:8px 10px;gap:10px;flex-wrap:nowrap;border:1px solid '+(c?'#d1500d':'#d5dce6')+';border-radius:8px;margin-bottom:6px;'+(c?'background:#fff4ec':'')+'"><input type="checkbox" style="width:24px;min-height:24px;flex:none" data-vt="ctog" data-id="'+t.id+'" '+(c?'checked ':'')+(L?'disabled':'')+'><span><b>Tower '+(t.visit&&t.visit.i||'')+'</b> <span class="muted">Serial '+esc(serOf(t)||'-')+(t.done?'':' · not finished')+'</span></span></label>';}).join('')+'</div>';
+ h+='<div class="card"><h3>2. Services completed</h3><p class="muted">Choose all that apply for each tower.</p>'+TA.map(function(t){var sel=(t.svc&&t.svc.sel)||{};return '<div style="border-top:1px solid #d5dce6;padding:8px 0 2px"><b>Tower '+(t.visit&&t.visit.i||'')+' · Serial '+esc(serOf(t)||'-')+'</b><div style="margin-top:6px">'+SVC.map(function(q){return '<button data-vt="csvc" data-id="'+t.id+'" data-k="'+q[0]+'" class="'+(sel[q[0]]?'pri':'')+'" style="min-height:36px;padding:4px 12px;border-radius:16px;margin:0 6px 6px 0;font-size:13px"'+(L?' disabled':'')+'>'+esc(q[1])+'</button>';}).join('')+'</div></div>';}).join('')+'</div>';
+ return h;}
+
+function vcSigIntro(V,T){var w=(V.warr&&V.warr.on&&V.warr.rows&&V.warr.rows.length)?V.warr.rows.map(function(x){return x.serial;}).filter(Boolean):[],ts=T.map(function(t){return serOf(t)||'-';});
+ return '<div class="card"><h3>Authorized signatures</h3><p class="muted">Each tower has its own customer signature box. Tip: have the customer sign one tower first. The app then asks if the same signature should apply to the other towers. Choose No if a different person signs for a tower.</p><div style="background:#f1effd;border:1px solid #cdc8f3;color:#3C3489;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5"><b>The signatures cover:</b><br>\u2022 Completion Certificate ('+esc(ts.join(', '))+')'+(w.length?'<br>\u2022 Warranty PoP Cert ('+esc(w.join(', '))+')':'')+'</div></div>';}
+function vcSyncSig(V,T){if(!V||!V.vc||!V.cert)return;var c=V.cert,f=null;(T||(S.vct&&S.vct.towers)||[]).forEach(function(t){if(!f&&c['t'+t.id+'Sig'])f=t;});
+ if(f){var k='t'+f.id;c.custSig=c[k+'Sig'];c.custDate=c[k+'Date']||c.custDate||'';if(c[k+'Name']!=null&&String(c[k+'Name']).trim())c.custName=c[k+'Name'];if(c[k+'Title']!=null)c.custTitle=c[k+'Title'];}}
+var _vcAskT=0;
+document.addEventListener('pointerup',function(e){var cv=e.target&&e.target.closest&&e.target.closest('canvas.sig');if(!cv)return;var V=S.rec;if(!V||!V.vc||V.signed||!/^t/.test(cv.dataset.w||'')||cv.dataset.w==='tech')return;
+ clearTimeout(_vcAskT);_vcAskT=setTimeout(function(){vcApplyAsk(cv.dataset.w);},1600);},true);
+async function vcApplyAsk(w){var V=S.rec;if(!V||!V.vc||V.signed||!S.vct||!V.cert[w+'Sig'])return;S.vcAsked=S.vcAsked||{};if(S.vcAsked[V.id])return;
+ var others=S.vct.towers.filter(function(t){return 't'+t.id!==w&&!V.cert['t'+t.id+'Sig'];});if(!others.length)return;S.vcAsked[V.id]=1;
+ var yes=await ask('Apply this signature to '+others.map(function(t){return 'Tower S/N '+(serOf(t)||'-');}).join(' and ')+' too?\n\nSame name, title and today\u2019s date. You can still clear any tower afterward.',{title:'Apply to the other towers?',ok:'Yes, apply to all',no:'No, sign each'});
+ if(!yes)return;others.forEach(function(t){var k='t'+t.id;V.cert[k+'Sig']=V.cert[w+'Sig'];V.cert[k+'Date']=V.cert[w+'Date']||today();V.cert[k+'Name']=V.cert[w+'Name'];V.cert[k+'Title']=V.cert[w+'Title'];});
+ vcSyncSig(V,S.vct.towers);markDirty();vcRedraw();}
 function vcertHtml(){var V=S.rec,L=V.signed,h=V.hdr;
  if(!S.vct||S.vct.vid!==V.id){vcLoad(V).then(function(){if(S.rec===V&&V.step===4){var b=q('#body');if(b){b.innerHTML=certHtml();initPads();}}});return '<div class="card muted">Loading the towers…</div>';}
  var T=S.vct.towers,rows='',dno=0,unf=0;
  T.forEach(function(t){var SL=svcLines(t),st=stats(t);dno+=st.openDno;if(!t.done)unf++;
-  if(!SL.length)rows+='<tr><td>'+esc(serOf(t))+'</td><td colspan="3"><span class="need" style="margin:0">⚠ No service line yet for this tower</span></td><td><button data-vt="goto" data-id="'+t.id+'" data-s="4">＋</button></td></tr>';
-  SL.forEach(function(l){var K=l.key;
-   rows+='<tr><td>'+esc(certVal(t,K,'serial'))+'</td><td><b>'+esc(certVal(t,K,'desc'))+'</b></td><td>'+esc(certVal(t,K,'hours'))+'</td><td>'+esc(fmtD(certVal(t,K,'date')))+'</td><td><button data-vt="goto" data-id="'+t.id+'" data-s="4" title="Edit this line">✎</button></td></tr>';
+  if(!SL.length){rows+='<tr><td>'+esc(serOf(t))+'</td><td colspan="3"><span class="need" style="margin:0">⚠ No service picked for this tower</span></td><td><button data-vt="goto" data-id="'+t.id+'" data-s="4">＋</button></td></tr>';return;}
+  var uq=function(k){var a=[];SL.forEach(function(l){var x=k==='date'?fmtD(certVal(t,l.key,k)):certVal(t,l.key,k);if(x&&a.indexOf(x)<0)a.push(x);});return a.join(', ');};
+  rows+='<tr><td>'+esc(certVal(t,SL[0].key,'serial'))+'</td><td><ul style="margin:0;padding-left:16px">'+SL.map(function(l){return '<li><b>'+esc(certVal(t,l.key,'desc'))+'</b></li>';}).join('')+'</ul></td><td>'+esc(uq('hours'))+'</td><td>'+esc(uq('date'))+'</td><td><button data-vt="goto" data-id="'+t.id+'" data-s="4" title="Edit this tower\'s service lines">✎</button></td></tr>';
+  SL.forEach(function(l){
    if(l.items.length)rows+='<tr><td colspan="5" style="background:#f8fafd"><ul style="margin:4px 0;padding-left:20px">'+l.items.map(function(x){var qq=t.items[x.id],lb=l.key==='war'?'Warranty':(qq.courtesy?'Non-warranty – courtesy repair':'Non-warranty');return '<li style="margin-bottom:3px"><span class="tag">'+lb+'</span> #'+x.label+' '+esc(x.t)+((qq.res||'').trim()?' – '+esc(qq.res.trim()):'')+'</li>';}).join('')+'</ul></td></tr>';});});
  var res=T.map(function(t){var st=stats(t);return '<tr><td>'+esc(lab(t))+'</td><td>'+(t.verdict==='pass'?'<b style="color:#1b8a3a">PASSED</b>':t.verdict==='fail'?'<b style="color:#c62828">FAILED</b>':'not recorded')+'</td><td>'+(st.f?(st.open?st.open+' of '+st.f+' open':'all '+st.f+' repaired'):'no faults')+'</td><td>'+(t.done?'':'<span class="tag" style="background:#fde5c8">not finished</span>')+'</td></tr>';}).join('');
  var first=T[0];
  return (dno?'<div class="dno-banner">⛔ DO NOT OPERATE – '+dno+' open<small>Still unresolved at sign-off</small></div>':'')
+ +vcBuilderHtml(V)
  +'<div class="card"><div class="row"><h2 style="flex:1;margin:0 0 10px">Service Certificate of Completion</h2><span class="tag">'+plural(T.length,'tower')+'</span></div><div class="grid">'+inp('hdr.customer','Customer')+inp('hdr.po','Customer PO #')+inp('hdr.salesOrder','Teledyne FLIR Sales Order #')+inp('hdr.serviceOrder','Service Order #')+inp('hdr.rma','RMA #')+'</div>'
  +(unf?'<div class="warn">'+plural(unf,'tower')+' on this certificate '+(unf===1?'is':'are')+' not finished yet.</div>':'')
  +'<p>This is to certify the following items have been completed in accordance with the contract:</p><table class="t" style="table-layout:fixed"><tr><th style="width:17%">Unit S/N</th><th style="width:46%">Description of Service</th><th style="width:13%">Hours on Generator</th><th style="width:19%">Date Completed</th><th style="width:5%"></th></tr>'+rows+'</table><p class="muted">One group of lines per tower. Tap ✎ to change a tower\'s service line on its own page.</p></div>'
  +'<div class="card"><h3>Tower results</h3><table class="t"><tr><th>Tower S/N</th><th>Result</th><th>Punch list</th><th></th></tr>'+res+'</table></div>'
- +'<div class="card"><h3>Authorized signatures</h3><p class="muted">One signature from each party covers every tower on this certificate.</p></div>'
- +padCardV('cust','Customer','cert.custName','cert.custTitle')+padCardV('tech','Teledyne FLIR Representative (Technician)','hdr.tech','cert.techTitle')
  +warrHtml(V)
+ +vcSigIntro(V,T)
+ +T.map(function(t){var k='t'+t.id;if(V.cert[k+'Name']==null)V.cert[k+'Name']=custName(V);return padCardV(k,'Customer · Tower S/N '+(serOf(t)||'-'),'cert.'+k+'Name','cert.'+k+'Title');}).join('')
+ +padCardV('tech','Teledyne FLIR Representative (Technician)','hdr.tech','cert.techTitle')
  +'<div class="card"><h3>Email the signed certificate</h3><p class="muted">The customer chooses where their copy is sent – several addresses can be separated with commas. The technician is copied (Cc), and the Tucson Service Center receives it too.</p>'+inp('hdr.email','Customer email address(es)',{type:'email',ph:'name@company.com'})
  +'<div class="sp"></div><label class="f">Technician email (Cc)</label><div class="row" style="flex-wrap:nowrap"><input id="techEmail" data-b="hdr.techEmail" type="email" value="'+esc(h.techEmail||'')+'" placeholder="first.last" style="flex:1"><button data-act="suffix" style="white-space:nowrap">＋ @teledyne.com</button></div></div>'
  +'<div class="row">'+(L?'<button class="dng" data-act="reopen">Reopen (admin PIN)</button><span style="flex:1"></span><button class="gobtn" data-act="step" data-s="5">Save / Send / Print Cert</button>':(first?'<button data-vt="goto" data-id="'+first.id+'">← Back to the towers</button>':'')+'<span style="flex:1"></span><button class="gobtn" id="finishBtn" data-vt="vfinish">Complete sign-off</button>')+'</div>';}
@@ -16348,9 +16394,16 @@ function drawVcert(d,V,T){var h=V.hdr,c=V.cert,y;
   if(y+hh>700){d.addPage();y=TOP;}
   d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,hh);cc.slice(1).forEach(function(z){d.line(MX+z[0],y,MX+z[0],y+hh);});
   d.setTextColor(0);d.setFont('helvetica','normal');d.text(wrap(d,ser,86),MX+5,y+14);d.text(wrap(d,hrs,52),MX+400,y+14);d.text(dt,MX+460,y+14);d.setFont('helvetica','bold');d.text(dl,MX+100,y+14);y+=hh;};
+ var gbox=function(ser,descs,hrs,dt){d.setFont('helvetica','bold');d.setFontSize(9);var dl=[];descs.forEach(function(x){wrap(d,x,270).forEach(function(z,k){dl.push((k===0?'\u2022 ':'   ')+z);});});var hh=Math.max(28,dl.length*11+10);
+  if(y+hh>700){d.addPage();y=TOP;}
+  d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,hh);cc.slice(1).forEach(function(z){d.line(MX+z[0],y,MX+z[0],y+hh);});
+  d.setTextColor(0);d.setFont('helvetica','normal');d.text(wrap(d,ser,86),MX+5,y+14);d.text(wrap(d,hrs,52),MX+400,y+14);d.text(wrap(d,dt,76),MX+460,y+14);d.setFont('helvetica','bold');d.text(dl,MX+100,y+14);y+=hh;};
  T.forEach(function(t){var SL=svcLines(t);
-  if(!SL.length)box(serOf(t),'(no service line recorded)','','');
-  SL.forEach(function(l){var K=l.key,v=function(k){return cl(k==='date'?fmtD(certVal(t,K,k)):k==='hours'?fmtHrs(certVal(t,K,k)):certVal(t,K,k));};box(v('serial'),v('desc'),v('hours'),v('date'));
+  if(!SL.length){box(serOf(t),'(no service line recorded)','','');return;}
+  var v=function(K,k){return cl(k==='date'?fmtD(certVal(t,K,k)):k==='hours'?fmtHrs(certVal(t,K,k)):certVal(t,K,k));};
+  var uq=function(k){var a=[];SL.forEach(function(l){var x=v(l.key,k);if(x&&a.indexOf(x)<0)a.push(x);});return a.join(', ');};
+  gbox(v(SL[0].key,'serial'),SL.map(function(l){return v(l.key,'desc');}),uq('hours'),uq('date'));
+  SL.forEach(function(l){
    l.items.forEach(function(x){var qq=t.items[x.id],lb=l.key==='war'?'Warranty':(qq.courtesy?'Non-warranty (courtesy repair)':'Non-warranty');
     d.setFont('helvetica','normal');d.setFontSize(8.6);var tl=wrap(d,lb+': #'+x.label+' '+x.t+((qq.res||'').trim()?' - '+qq.res.trim():''),CW-34),sh=tl.length*10.5+7;
     if(y+sh>700){d.addPage();y=TOP;}
@@ -16368,12 +16421,16 @@ function drawVcert(d,V,T){var h=V.hdr,c=V.cert,y;
  if(V.upd&&V.upd.length){y+=6;d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(110);d.text('Updated '+V.upd.slice(-4).map(function(t){return new Date(t).toLocaleString('en-US',{month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'});}).join('; '),MX+10,y+2);y+=12;d.setTextColor(0);}
  y+=8;if(y+16+116>732){d.addPage();y=TOP;}
  hx(d,'setFillColor','#000000');d.rect(MX,y,CW,16,'F');d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(255);d.text('Authorized Signatures',PW/2,y+11.5,{align:'center'});y+=16;
- [['Print Customer Name and Title',custName(V),c.custTitle,c.custSig,c.custDate],['Print Teledyne FLIR Representative Name and Title',h.tech||'',c.techTitle,c.techSig,c.techDate]].forEach(function(z){
+ (function(){var rows=[],any=T.some(function(t){return c['t'+t.id+'Sig'];});
+   if(any)T.forEach(function(t){var k='t'+t.id;rows.push(['Print Customer Name and Title - Tower S/N '+cl(serOf(t)||'-'),c[k+'Name']!=null?c[k+'Name']:custName(V),c[k+'Title']!=null?c[k+'Title']:c.custTitle,c[k+'Sig'],c[k+'Date']]);});
+   else rows.push(['Print Customer Name and Title',custName(V),c.custTitle,c.custSig,c.custDate]);
+   rows.push(['Print Teledyne FLIR Representative Name and Title',h.tech||'',c.techTitle,c.techSig,c.techDate]);return rows;})().forEach(function(z){
+   if(y+58>732){d.addPage();y=TOP;}
   d.setDrawColor(0);d.rect(MX,y,CW,58);d.line(MX+265,y,MX+265,y+58);d.line(MX+465,y,MX+465,y+58);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(60);
   d.text(z[0],MX+4,y+10);d.text('Signature',MX+269,y+10);d.text('Date',MX+469,y+10);d.setFontSize(10);d.setTextColor(0);d.text(wrap(d,z[1],255),MX+6,y+28);d.setFontSize(9);d.text(wrap(d,z[2]||'',255),MX+6,y+41);
   if(z[3]){var im=sigDims(z[3],185,38);d.addImage(z[3],'PNG',MX+272,y+15,im[0],im[1]);}d.setFontSize(9.5);d.text(cl(fmtD(z[4])),MX+470,y+28);y+=58;});
  var fy=Math.max(y+16,712);d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(0);d.text('SkyWatch: Tucson Service Center (TSC)',PW/2,fy,{align:'center'});d.setFont('helvetica','normal');d.text('8165 S Camino De Cafe, Tucson, AZ 85747',PW/2,fy+11,{align:'center'});d.text('Customer Support: 520.262.6910 | '+TSC_EMAIL,PW/2,fy+22,{align:'center'});}
-function buildVcertPdf(V,T,part){var d=pdfNew(),skip=new Set([1]);if(part==='warr'){drawWarr(d,V,skip);footers(d,V,true,skip);return d;}drawVcert(d,V,T);if(part!=='cert'&&V.warr&&V.warr.on){d.addPage();skip.add(d.getNumberOfPages());drawWarr(d,V,skip);}footers(d,V,true,skip);return d;}
+function buildVcertPdf(V,T,part){var d=pdfNew(),skip=new Set([1]);vcSyncSig(V,T);if(part==='warr'){drawWarr(d,V,skip);footers(d,V,true,skip);return d;}drawVcert(d,V,T);if(part!=='cert'&&V.warr&&V.warr.on&&V.warr.rows&&V.warr.rows.length){d.addPage();skip.add(d.getNumberOfPages());drawWarr(d,V,skip);}footers(d,V,true,skip);return d;}
 function vcName(V,T){var sn=T.map(serOf).filter(Boolean).join('_')||V.hdr.customer||'visit';return stdName(V.hdr.rma,sn,'SKYWATCH-CERT',V.hdr.date)+'.pdf';}
 
 var _plP;function loadPdfLib(){if(window.PDFLib)return Promise.resolve();if(!_plP)_plP=new Promise(function(res,rej){var s=document.createElement('script');s.src='lib/pdf-lib.min.js';s.onload=res;s.onerror=function(){_plP=null;rej(new Error('Could not load the PDF merge library. Connect to the internet once, then try again.'));};document.head.appendChild(s);});return _plP;}
@@ -16384,7 +16441,7 @@ prepPdfs=async function(){var r=S.rec;if(!isVc(r))return _prepPdfs();
   var add=function(key,label,blob){F.push({key:key,label:label,blob:blob,name:skyName(r.hdr,sns,label,({cert:1,warr:2,insp:3})[key])});};
   /* Rev 1.84: three files - Completion Cert, Warranty Cert (only if added), and ONE Inspection file with every tower in tower order */
   add('cert','Completion Cert',buildVcertPdf(r,T,'cert').output('blob'));
-  if(r.warr&&r.warr.on)add('warr','Warranty Cert',buildVcertPdf(r,T,'warr').output('blob'));
+  if(r.warr&&r.warr.on&&r.warr.rows&&r.warr.rows.length)add('warr','Warranty PoP Cert',buildVcertPdf(r,T,'warr').output('blob'));
   var parts=[],zf=[],sp=S.photos,sr=S.rec,sz=S.zimg;
   try{for(var i=0;i<T.length;i++){var t=T[i];S.rec=t;await loadPhotos(t);await prepZoom(t);parts.push(buildPdf(t,'insp').output('arraybuffer'));zf=zf.concat(phZipFiles(t,T.length>1?'S-N '+(serOf(t)||('tower '+(i+1)))+'/':''));}}
   finally{S.rec=sr;S.photos=sp;S.zimg=sz;}
@@ -16489,7 +16546,7 @@ async function mkCert(idl,pause){closeModal();await save();var a=await allRecs()
  if(wt.length){var fs=wt.map(function(t){return t.warr.start;}).filter(Boolean)[0]||'',fe=wt.map(function(t){return t.warr.end;}).filter(Boolean)[0]||'';V.warr={on:true,date:today(),start:'',end:'',seeded:true,rows:wt.map(function(t){var x=(t.warr.rows&&t.warr.rows[0])||{};return {desc:x.desc!=null?x.desc:'SkyWatch Tower',term:x.term||'',serial:x.serial!=null?x.serial:(t.hdr.towerSerial||''),tid:t.id,start:(x.start!=null?x.start:(t.warr.start||'')),end:(x.end!=null?x.end:(t.warr.end||''))};})};V.warrAns='yes';}
  S.rec=V;S.vct=null;S.view='rec';S.open=-1;S.detail={};S.dirty=true;await save();render();}
 async function vFinish(){var V=S.rec;if(!isVc(V))return;var c=V.cert,miss=[];
- if(!c.custSig)miss.push('customer signature');if(!c.techSig)miss.push('Teledyne FLIR technician signature');if(!custName(V).trim())miss.push('customer printed name');if(!(V.hdr.tech||'').trim())miss.push('technician printed name');
+ vcSyncSig(V,(S.vct&&S.vct.towers)||[]);((S.vct&&S.vct.towers)||[]).forEach(function(t){if(!c['t'+t.id+'Sig'])miss.push('customer signature (Tower S/N '+(serOf(t)||'-')+')');});if(!(S.vct&&S.vct.towers&&S.vct.towers.length)&&!c.custSig)miss.push('customer signature');if(!c.techSig)miss.push('Teledyne FLIR technician signature');if(!custName(V).trim())miss.push('customer printed name');if(!(V.hdr.tech||'').trim())miss.push('technician printed name');
  ((S.vct&&S.vct.towers)||[]).forEach(function(t){if(!serOf(t))miss.push('tower serial number (Tower '+t.visit.i+')');if(!svcLines(t).length)miss.push('service line for Tower S/N '+lab(t));if(!t.done)miss.push('Tower S/N '+lab(t)+' is not finished');});
  {var bad=mails(V.hdr.email).filter(function(e){return !emailOk(e);});if(bad.length)miss.push('a valid customer email ('+bad[0]+')');}
  if(miss.length&&!(await ask('Not filled in yet:\n\n• '+miss.join('\n• ')+'\n\nThe certificate can still be completed. Blank items will show as blank lines on the PDF.',{title:'Some details are missing',ok:'Continue anyway',no:'Go fix it'})))return;
@@ -16508,6 +16565,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  else if(a==='cert')run(certDlg());
  else if(a==='mkcert')run(mkCert(b.dataset.ids,b.dataset.pause==='1'));
  else if(a==='opencert'){closeModal();run(gotoRec(b.dataset.id,4));}
+ else if(a==='ctog')run(vcTog(b.dataset.id));
+ else if(a==='csvc')run(vcSvc(b.dataset.id,b.dataset.k));
  else if(a==='vfinish')run(vFinish());});
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='vtN')Promise.resolve(setCount(t)).catch(function(err){console.error(err);});});
 /* Rev 1.83: generator serial / hours left the same as the previous tower -> purple reminder on screen only (never printed, never blocks) */
@@ -16525,9 +16584,8 @@ try{new MutationObserver(genDupSoon).observe(document.body,{childList:true,subtr
 /* Rev 1.83: warranty certificate card at the top of tab 3; later towers are asked whether to join it */
 var _pH=punchHtml;
 punchHtml=function(){var r=S.rec,h=_pH.apply(this,arguments);if(!r||isVc(r))return h;
- var top=inVisit(r)?warrTowerHtml(r):warrHtml(r);
- if(inVisit(r)&&r.visit.i>1&&r.warrAns===undefined&&!(S.wAsk&&S.wAsk[r.id])){S.wAsk=S.wAsk||{};S.wAsk[r.id]=1;setTimeout(warrAsk,200);}
- return top+h;};
+ if(inVisit(r))return h;var top=warrHtml(r);
+  return top+h;};
 async function warrAsk(){var r=S.rec;if(!inVisit(r)||r.step!==3||r.warrAns!==undefined)return;await vmLoad();if(S.rec!==r||r.step!==3)return;
  var any=(S.vm&&S.vm.towers||[]).some(function(t){return t.id!==r.id&&t.warr&&t.warr.on;}),sn=serOf(r)||('Tower '+r.visit.i);
  var yes=await ask(any?'Add Tower '+r.visit.i+' (S/N '+sn+') to the warranty certificate?':'Start a warranty certificate for this visit with Tower '+r.visit.i+' (S/N '+sn+')?',{title:'Warranty certificate',ok:'Yes, add it',no:'No / N/A'});
@@ -16999,5 +17057,5 @@ document.addEventListener('change',function(e){
    var cur=document.body.contains(b)?b:(document.querySelectorAll(SEL)[Math.max(0,idx)]||document.querySelector(SEL));
    if(!cur)return;window.__qrAsked=1;try{cur.click();}finally{setTimeout(function(){window.__qrAsked=0;},50);}});},true);})();
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.05 · 11/24/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.06 · 12/02/2026</div>
 </body></html>
