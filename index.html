@@ -10955,12 +10955,12 @@ var CAT={
 };
 var ORDER=['lvss','devices','sw','cerberus','argus'];
 /* recent-report keys (form folder) -> colour */
-var DIRC={qc:'#3b4a5c',intake:'#1d3b6a',quote:'#2f6f4f',lvss:'#1d5fc4',floor:'#8a5a1e',final:'#b02a4f',cal:'#8a3fb0',atp:'#1f4e8c',skywatch:'#d1500d','service-call':'#d1500d',mvb:'#3c5a78'};
+var DIRC={qc:'#3b4a5c',intake:'#1d3b6a',quote:'#2f6f4f',lvss:'#1d5fc4',floor:'#8a5a1e',final:'#b02a4f',cal:'#8a3fb0',atp:'#1f4e8c',skywatch:'#d1500d','skywatch-warranty':'#d1500d','service-call':'#d1500d',mvb:'#3c5a78'};
 
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function recent(){try{var L=JSON.parse(lsGet('tscRecent')||'[]');return Array.isArray(L)?L.filter(function(x){return x&&x.k&&x.id;}).slice(0,60):[];}catch(e){return [];}}
-function rHref(e){return encodeURIComponent(e.k)+'/#resume='+encodeURIComponent(e.id);}
+function rHref(e){return (e.k==='skywatch-warranty'?'skywatch/warranty':encodeURIComponent(e.k))+'/#resume='+encodeURIComponent(e.id);}
 function when(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return '';var n=new Date(),tm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
  var day=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();},dd=Math.round((day(n)-day(d))/864e5);
  return dd===0?tm+' today':dd===1?'yesterday '+tm:d.toLocaleDateString([],{month:'short',day:'numeric'})+', '+tm;}
@@ -11032,7 +11032,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var V={};
 /* Rev 90: each page lists only its own kind of report (SkyWatch page: SkyWatch; LVSS / eMSC-L / M2S2 page: those; home shows all) */
 function kindsFor(r){var p=split(r||'home'),v=p[0],a=p[1];
- if(v==='cat'||v==='forms'){if(a==='lvss')return ['qc','intake','quote','lvss','floor','final','cal','atp'];if(a==='sw')return ['skywatch','service-call'];if(a==='devices')return ['mvb'];return [];}
+ if(v==='cat'||v==='forms'){if(a==='lvss')return ['qc','intake','quote','lvss','floor','final','cal','atp'];if(a==='sw')return ['skywatch','skywatch-warranty','service-call'];if(a==='devices')return ['mvb'];return [];}
  if(v==='intake')return ['qc','intake'];return null;}
 function recentFor(r){var R=recent(),K=kindsFor(r);return K?R.filter(function(x){return K.indexOf(x.k)>=0;}):R;}
 function rRow(x,i){return '<a class="row" style="--fc:'+(DIRC[x.k]||'#5b6575')+'" href="'+rHref(x)+'"><span class="dot">'+(i+1)+'</span><span class="rt"><span class="rsn">'+esc(x.sn||'(no serial)')+'</span>'+rTag(x)+(x.os&&String(x.os)!==String(x.sn)?'<small class="rold">Old serial: '+esc(x.os)+'</small>':'')+'<small>'+esc(x.n)+(x.st?' · '+esc(x.st)+' step':'')+' · '+esc(when(x.t))+'</small></span><span class="ch">›</span></a>';}
@@ -11233,5 +11233,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.01 · 11/23/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.17 · 12/03/2026</div>
 </body></html>
