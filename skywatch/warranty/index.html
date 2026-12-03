@@ -65,7 +65,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
  #print .pfoot{position:fixed;bottom:-.45in;left:0;right:0;text-align:center;font-size:7.5pt;color:#777;line-height:1.3}
 }
 </style></head><body>
-<header class="bar"><button class="sm" id="homeBtn">‹ Back</button><b>Warranty Visit</b><span class="muted" id="vnum"></span></header>
+<header class="bar"><button class="sm" id="homeBtn">‹ Back</button><b>Warranty Visit</b><span class="muted" id="vnum"></span><button type="button" class="sm" id="pauseBtn" hidden>Pause</button><button type="button" class="sm" id="themeBtn" aria-label="Switch between dark and white theme"></button></header>
+<script>(function(){var d=document.documentElement,b=document.getElementById('themeBtn');function lab(){b.textContent=d.getAttribute('data-theme')==='dark'?'\u2600 White':'\u263E Dark';}b.onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('tscTheme',t);}catch(e){}lab();};lab();})();</script>
 <div class="steps" id="steps"></div>
 <div class="wrap" id="app"></div>
 <div class="credit" id="credit"></div>
@@ -74,7 +75,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 <script>
 (function(){
 'use strict';
-var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.11 (preview)  ·  12/02/2026';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.13  ·  12/03/2026';
 var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
 var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
 function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
@@ -123,7 +124,7 @@ function rStart(){var v=ls(VIS,{}),ids=Object.keys(v);
  var list=ids.length?'<div class="card"><h3>Saved visits on this device</h3>'+ids.map(function(k){var x=v[k];return '<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>'+esc(x.cust||'(no customer)')+' · '+esc(x.sn||'')+'<br><span class="muted">RMA '+esc(x.rma||'-')+' · '+fmt(x.date)+' · Visit '+x.visit+' · '+(x.open?x.open+' open':'all closed')+'</span></span><button class="sm" data-act="openv" data-id="'+k+'">Open</button></div>'}).join('')+'</div>':'';
  return '<h2>Manufacturer\'s warranty troubleshoot</h2><p class="muted">A short visit: capture the order details, log each reported issue, and close out with a certificate. No full inspection.</p>'+
  '<button class="pri" style="width:100%;min-height:58px;font-size:18px" data-act="newv">Start a new warranty visit</button>'+
- '<div class="card"><h3>Continue an earlier visit</h3><p class="muted">Load the visit file (.json) saved at the end of the last visit. Open issues carry forward and the visit number goes up by one.</p><label class="btn" style="display:inline-block;margin:0;color:var(--ink)">Load visit file<input type="file" accept=".json,application/json" hidden id="loadv"></label></div>'+list}
+ '<div class="card"><h3>Continue an earlier visit</h3><p class="muted">Load a visit file (.json). A Carryover file reopens the paused visit where you left off. A file saved at the end of a visit starts the return visit: open issues carry forward and the visit number goes up by one.</p><label class="btn" style="display:inline-block;margin:0;color:var(--ink)">Load visit file<input type="file" accept=".json,application/json" hidden id="loadv"></label></div>'+list}
 
 function rPre(){return '<h2>Pre-trip</h2><p class="muted">For your readiness only. It is never part of the report.</p>'+PRE.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(t,ti){var k=gi+'.'+ti;return '<label class="chk"><input type="checkbox" data-pre="'+k+'"'+(W.pre[k]?' checked':'')+'>'+esc(t)+'</label>'}).join('')+'</div>'}).join('')+
  '<div class="card"><h3>Add your own item</h3><div class="row"><input type="text" id="preAdd" placeholder="Item" style="flex:1"><button data-act="preadd">Add</button></div></div>'+nav(0,1)}
@@ -190,7 +191,7 @@ function rSave(){var o=openIssues().length;return '<h2>Save Report</h2>'+
  (saveFail?'<p class="warn">Storage is full on this device. Save the visit file now so nothing is lost.</p>':'')+nav(4,0)}
 
 function renderSteps(){var s=$('#steps');if(mode!=='visit'){s.innerHTML='';return}s.innerHTML=STEPS.map(function(t,i){return '<button data-go="'+i+'" class="'+(W.step===i?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('')}
-function render(){$('#vnum').textContent=mode==='visit'?'Visit '+W.visit:'';renderSteps();var a=$('#app');
+function render(){$('#vnum').textContent=mode==='visit'?'Visit '+W.visit:'';$('#pauseBtn').hidden=mode!=='visit';renderSteps();var a=$('#app');
  a.innerHTML=mode!=='visit'?rStart():[rPre,rInfo,rIss,rClose,rSave][W.step]();$('#credit').textContent=CREDIT;
  var COL=['#d1500d','#2f6fb5','#1f8a7a','#7a5bb5','#3f8f3a','#b5497a'];
  [].forEach.call(document.querySelectorAll('#app .card'),function(c,i){c.classList.add('themed');c.style.setProperty('--sc',COL[i%COL.length])});
@@ -536,6 +537,7 @@ document.addEventListener('input',function(e){var t=e.target;if(mode!=='visit')r
  else if(t.dataset.pk){var p=W.issues[+t.dataset.i].parts[+t.dataset.p];p[t.dataset.pk]=t.value;save()}});
 document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='loadv'&&t.files[0]){var fr=new FileReader();fr.onload=function(){try{var d=JSON.parse(fr.result);if(!d||!d.info||!d.issues)throw 0;
+   if(d.paused){delete d.paused;if(!d.gear)d.gear=[];W=d;mode='visit';save();render();return}
    d.history=(d.history||[]).concat([{visit:d.visit,date:d.info.date,tech:d.info.tech,summary:(d.issues||[]).map(function(x,n){return (n+1)+'. '+x.text+' ['+(COV[x.cov]||'Not set')+'; '+(RES[x.res]||'Open')+']'}).join(' | ')}]);
    d.visit=(d.visit||1)+1;d.info.date=today();d.sigC='';d.sigT='';d.cert={};d.step=1;d.issues=d.issues.filter(function(x){return x.res==='open'||x.res==='return'}).concat(d.issues.filter(function(x){return !(x.res==='open'||x.res==='return')}));
    if(!d.gear)d.gear=[];if(d.info.deliv&&!d.info.wstart)d.info.wstart=d.info.deliv;W=d;mode='visit';save();render()}catch(err){alert('That file is not a warranty visit file.')}};fr.readAsText(t.files[0]);return}
@@ -548,6 +550,7 @@ document.addEventListener('change',function(e){var t=e.target;
  else if(t.dataset.ph){var fl=[].slice.call(t.files),act=t.dataset.ph,idx=+t.dataset.i,left=fl.length;fl.forEach(function(f){readPhoto(f,function(u){var arr=act==='snap'?(W.info.snapPh=W.info.snapPh||[]):act==='gen'?(W.info.genPh=W.info.genPh||[]):act==='gear'?(W.gear[idx].ph=W.gear[idx].ph||[]):(W.issues[idx].photos=W.issues[idx].photos||[]);arr.push(u);if(--left===0){save();var y=window.scrollY;render();window.scrollTo(0,y)}})})}});
 document.addEventListener('focusout',function(e){if(e.target.dataset&&e.target.dataset.k==='tech')addName(e.target.value)});
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='pauseBtn'){save();var c=JSON.parse(JSON.stringify(W));c.paused=true;download('Carryover - '+fname('Warranty Visit File')+'.json',JSON.stringify(c));alert('Visit paused. Carryover file saved to this device. To continue, choose Load visit file.');return}
  if(b.id==='homeBtn'){if(mode==='visit'){mode='start';render()}else location.href='../';return}
  if(b.dataset.go!==undefined){W.step=+b.dataset.go;save();render();return}
  var a=b.dataset.act;if(!a)return;var i=+b.dataset.i;
