@@ -65,8 +65,9 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
  #print .addr{text-align:center;font-size:8.5pt;margin-top:16pt}
  #print .pfoot{position:fixed;bottom:-.45in;left:0;right:0;text-align:center;font-size:7.5pt;color:#777;line-height:1.3}
 }
+header.bar{flex-wrap:wrap;row-gap:6px}header.bar b{white-space:nowrap}
 </style></head><body>
-<header class="bar"><button class="sm" id="homeBtn">‹ Back</button><b>Warranty Visit</b><span class="muted" id="vnum"></span><button type="button" class="sm" id="pauseBtn" hidden>Pause</button><button type="button" class="sm" id="themeBtn" aria-label="Switch between dark and white theme"></button></header>
+<header class="bar"><button class="sm" id="homeBtn">‹ Back</button><b>Warranty Visit</b><span class="muted" id="vnum"></span><button type="button" class="sm" id="pauseBtn" hidden>Pause</button><button type="button" class="sm" id="interimBtn" hidden>Interim report</button><button type="button" class="sm" id="themeBtn" aria-label="Switch between dark and white theme"></button></header>
 <script>(function(){var d=document.documentElement,b=document.getElementById('themeBtn');function lab(){b.textContent=d.getAttribute('data-theme')==='dark'?'\u2600 White':'\u263E Dark';}b.onclick=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('tscTheme',t);}catch(e){}lab();};lab();})();</script>
 <div class="steps" id="steps"></div>
 <div class="wrap" id="app"></div>
@@ -76,7 +77,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 <script>
 (function(){
 'use strict';
-var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.18  ·  12/03/2026';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.19  ·  12/03/2026';
 var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
 var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
 function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
@@ -231,7 +232,7 @@ function rSave(){var o=openIssues().length;return '<h2>Save Report</h2>'+
  (saveFail?'<p class="warn">Storage is full on this device. Save the visit file now so nothing is lost.</p>':'')+nav(4,null)}
 
 function renderSteps(){var s=$('#steps');if(mode!=='visit'){s.innerHTML='';return}s.innerHTML=STEPS.map(function(t,i){return '<button data-go="'+i+'" class="'+(W.step===i?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('')}
-function render(){$('#vnum').textContent=mode==='visit'?'Visit '+W.visit:'';$('#pauseBtn').hidden=mode!=='visit';renderSteps();var a=$('#app');
+function render(){$('#vnum').textContent=mode==='visit'?'Visit '+W.visit:'';$('#pauseBtn').hidden=$('#interimBtn').hidden=mode!=='visit';renderSteps();var a=$('#app');
  a.innerHTML=mode!=='visit'?rStart():[rPre,rInfo,rIss,rUsed,rClose,rSave][W.step]();$('#credit').textContent=CREDIT;
  var COL=['#d1500d','#2f6fb5','#1f8a7a','#7a5bb5','#3f8f3a','#b5497a'];
  [].forEach.call(document.querySelectorAll('#app .card'),function(c,i){c.classList.add('themed');c.style.setProperty('--sc',COL[i%COL.length])});
@@ -290,6 +291,17 @@ function contHtml(){var L=openIssues();
  '<p class="cert">Open items to complete on the return visit:</p><table>'+TH+rowsFor(L)+'</table>'+
  (W.history.length?'<div class="bar">Earlier visits</div><table><tr><th>Visit</th><th>Date</th><th>Technician</th><th>Summary</th></tr>'+W.history.map(function(h){return '<tr><td>'+h.visit+'</td><td>'+fmt(h.date)+'</td><td>'+esc(h.tech)+'</td><td>'+esc(h.summary)+'</td></tr>'}).join('')+'</table>':'')+
  '<p style="margin:10pt 0 0 8pt;font-size:9pt">To continue: on the SkyWatch Warranty Visit page choose "Load visit file" and select the saved .json file for this visit.</p>'+ADDR+'</div>'}
+/* temporary report while the visit is unfinished: everything entered so far, no signatures, never the completion certificate */
+function interimHtml(){var i=W.info,m=missing(),st='<div class="stat" style="background:#c26a00"><div style="text-align:center">INCOMPLETE<small>Return visit required</small></div></div>';
+ window.__certParts=consumed().length>0;var rows=W.issues.length?rowsFor(W.issues):'<tr><td>'+esc(i.sn)+'</td><td><b>No issues entered yet</b></td><td>'+esc(i.genhrs||'')+'</td><td></td></tr>';window.__certParts=false;
+ return '<div class="pg cert1">'+hdrHtml('INTERIM REPORT &ndash; INCOMPLETE',st)+
+ '<div class="res" style="color:#c26a00">Return visit required. This is not a completion certificate.</div>'+
+ '<p class="cert">Work recorded so far on this warranty troubleshoot visit:</p><table>'+TH+rows+'</table>'+
+ (i.arrive?'<p style="margin-left:8pt"><b>Condition and notes on arrival:</b> '+esc(i.arrive)+'</p>':'')+
+ (W.cert.closeNote?'<p style="margin-left:8pt"><b>Notes:</b> '+esc(W.cert.closeNote)+'</p>':'')+
+ (consumed().length?'<p style="margin-left:8pt"><b>Parts consumed:</b> see the Parts Consumed details page.</p>':'')+
+ (m.length?'<p style="font-size:8pt;color:#a60;margin-left:8pt">Not yet entered: '+m.map(esc).join(', ')+'</p>':'')+ADDR+'</div>'+usedHtml()+
+ ((equipHtml()||photosHtml())?'<div class="pg">'+hdrHtml('Interim (Incomplete): Tower Equipment and Photos','<div></div>')+equipHtml()+photosHtml()+'</div>':'')}
 function doPrint(kind,html){var old=document.title;var st=$('#pgst');if(!st){st=document.createElement('style');st.id='pgst';document.head.appendChild(st)}st.textContent=footCss();$('#print').innerHTML=html;document.title=fname(kind);setTimeout(function(){window.print();setTimeout(function(){document.title=old},1500)},150)}
 
 /* ---------- visit file ---------- */
@@ -595,6 +607,7 @@ new MutationObserver(acctSync).observe(document.getElementById('app'),{childList
 document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.bool==='z1')setTimeout(acctSync,0)});
 document.addEventListener('focusout',function(e){if(e.target.dataset&&e.target.dataset.k==='tech')addName(e.target.value)});
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='interimBtn'){save();doPrint('Interim Report (Incomplete)',interimHtml());return}
  if(b.id==='pauseBtn'){save();var c=JSON.parse(JSON.stringify(W));c.paused=true;download('Carryover - '+fname('Warranty Visit File')+'.json',JSON.stringify(c));alert('Visit paused. Carryover file saved to this device. To continue, choose Load visit file.');return}
  if(b.id==='homeBtn'){if(mode==='visit'){mode='start';render()}else location.href='../';return}
  if(b.dataset.go!==undefined){W.step=+b.dataset.go;save();render();return}
