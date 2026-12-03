@@ -76,7 +76,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 <script>
 (function(){
 'use strict';
-var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.14  ·  12/03/2026';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.15  ·  12/03/2026';
 var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
 var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
 function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
@@ -149,7 +149,7 @@ function rStart(){var v=ls(VIS,{}),ids=Object.keys(v);
  '<button class="pri" style="width:100%;min-height:58px;font-size:18px" data-act="newv">Start a new warranty visit</button>'+
  '<div class="card"><h3>Continue an earlier visit</h3><p class="muted">Load a visit file (.json). A Carryover file reopens the paused visit where you left off. A file saved at the end of a visit starts the return visit: open issues carry forward and the visit number goes up by one.</p><label class="btn" style="display:inline-block;margin:0;color:var(--ink)">Load visit file<input type="file" accept=".json,application/json" hidden id="loadv"></label></div>'+list}
 
-function rPre(){return '<h2>Pre-trip</h2><p class="muted">For your readiness only. It is never part of the report.</p>'+PRE.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(t,ti){var k=t;return '<label class="chk"><input type="checkbox" data-pre="'+k+'"'+(W.pre[k]?' checked':'')+'>'+esc(t)+'</label>'}).join('')+'</div>'}).join('')+
+function rPre(){return '<h2>Pre-trip</h2><p class="muted">For your readiness only. It is never part of the report.</p>'+PRE.map(function(g,gi){return '<div class="card"><h3>'+g[0]+'</h3><div class="row"><button class="sm" data-act="preall" data-g="'+gi+'">Select all</button><button class="sm" data-act="preclr" data-g="'+gi+'">Clear all</button></div>'+g[1].map(function(t,ti){var k=t;return '<label class="chk"><input type="checkbox" data-pre="'+k+'"'+(W.pre[k]?' checked':'')+'>'+esc(t)+'</label>'}).join('')+'</div>'}).join('')+
  bringCard()+'<div class="card"><h3>Add your own item</h3><div class="row"><input type="text" id="preAdd" placeholder="Item" style="flex:1"><button data-act="preadd">Add</button></div></div>'+nav(null,1)}
 
 function rInfo(){var i=W.info,ws=warrState();
@@ -568,7 +568,7 @@ document.addEventListener('change',function(e){var t=e.target;
    if(!d.gear)d.gear=[];if(d.info.deliv&&!d.info.wstart)d.info.wstart=d.info.deliv;W=d;mode='visit';save();render()}catch(err){alert('That file is not a warranty visit file.')}};fr.readAsText(t.files[0]);return}
  if(mode!=='visit')return;
  if(t.dataset.k==='genModel'){W.info.genModel=t.value;save();keep();return}
- if(t.dataset.pre){W.pre[t.dataset.pre]=t.checked;save()}
+ if(t.dataset.pre){W.pre[t.dataset.pre]=t.checked;save();keep()}
  else if(t.dataset.bool){W.info[t.dataset.bool]=t.checked;if(t.dataset.bool==='prefixOn'){if(t.checked&&!/^MFR-1JTC2-0/.test(W.info.sn||''))W.info.sn=PREFIX+(W.info.sn||'');if(!t.checked&&(W.info.sn||'')===PREFIX)W.info.sn='';render()}save()}
  else if(t.dataset.ib){W.issues[+t.dataset.i][t.dataset.ib]=t.checked;save()}
  else if(t.dataset.pk==='stock'){W.issues[+t.dataset.i].parts[+t.dataset.p].stock=t.value;save()}
@@ -581,6 +581,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
  var a=b.dataset.act;if(!a)return;var i=+b.dataset.i;
  if(a==='newv'){W=blank();mode='visit';W.step=1;save();render()}
  else if(a==='openv'){var vs=ls(VIS,{});if(W&&W.id===b.dataset.id){mode='visit';render()}else{alert('Only the most recent visit is kept in full on this device. Use "Load visit file" for older visits.')}}
+ else if(a==='preall'||a==='preclr'){PRE[+b.dataset.g][1].forEach(function(t){W.pre[t]=a==='preall'});save();keep()}
  else if(a==='preadd'){var v=$('#preAdd').value.trim();if(v){PRE[PRE.length-1][1].push(v);render()}}
  else if(a==='addgear'){W.gear.push({t:b.dataset.t,m:'',s:'',ph:[]});save();keep()}
  else if(a==='rmgear'){W.gear.splice(i,1);save();keep()}
