@@ -10959,7 +10959,14 @@ var DIRC={qc:'#3b4a5c',intake:'#1d3b6a',quote:'#2f6f4f',lvss:'#1d5fc4',floor:'#8
 
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-function recent(){try{var L=JSON.parse(lsGet('tscRecent')||'[]');return Array.isArray(L)?L.filter(function(x){return x&&x.k&&x.id;}).slice(0,60):[];}catch(e){return [];}}
+function recent(){var L=[];try{L=JSON.parse(lsGet('tscRecent')||'[]');}catch(e){}L=Array.isArray(L)?L.filter(function(x){return x&&x.k&&x.id;}):[];
+ try{var v=JSON.parse(lsGet('skyWarr.visits')||'{}');Object.keys(v).forEach(function(id){var x=v[id],sn=x.sn==='MFR-1JTC2-0'?'':x.sn;
+  if(!(sn||x.cust||x.rma||x.open)||L.some(function(y){return y.k==='skywatch-warranty'&&y.id===id;}))return;
+  L.push({k:'skywatch-warranty',n:'SkyWatch Warranty Visit',id:id,sn:sn||x.cust||'(no serial)',done:!!x.done,t:+id.slice(1)||0});});}catch(e){}
+ return L.slice(0,60);}
+function skyTop(r){var p=split(r||'home');return p[0]==='home'||((p[0]==='cat'||p[0]==='forms')&&p[1]==='sw');}
+function openWarr(x){return x.k==='skywatch-warranty'&&!x.done;}
+function warrTop(){var R=recent().filter(openWarr);return R.length?'<h2 class="sec">Open warranty visits</h2><div class="grp full" style="margin-bottom:14px">'+R.map(rRow).join('')+'</div>':'';}
 function rHref(e){return (e.k==='skywatch-warranty'?'skywatch/warranty':encodeURIComponent(e.k))+'/#resume='+encodeURIComponent(e.id);}
 function when(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return '';var n=new Date(),tm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
  var day=function(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();},dd=Math.round((day(n)-day(d))/864e5);
@@ -11036,12 +11043,12 @@ function kindsFor(r){var p=split(r||'home'),v=p[0],a=p[1];
  if(v==='intake')return ['qc','intake'];return null;}
 function recentFor(r){var R=recent(),K=kindsFor(r);return K?R.filter(function(x){return K.indexOf(x.k)>=0;}):R;}
 function rRow(x,i){return '<a class="row" style="--fc:'+(DIRC[x.k]||'#5b6575')+'" href="'+rHref(x)+'"><span class="dot">'+(i+1)+'</span><span class="rt"><span class="rsn">'+esc(x.sn||'(no serial)')+'</span>'+rTag(x)+(x.os&&String(x.os)!==String(x.sn)?'<small class="rold">Old serial: '+esc(x.os)+'</small>':'')+'<small>'+esc(x.n)+(x.st?' · '+esc(x.st)+' step':'')+' · '+esc(when(x.t))+'</small></span><span class="ch">›</span></a>';}
-function recentHtml(r){var A=recentFor(r),R=A.slice(0,10).concat(A.slice(10).filter(function(x){return !x.done;})),h='',p=split(r||'home'),nm=(p[0]==='cat'||p[0]==='forms')&&CAT[p[1]]?CAT[p[1]].t+' ':p[0]==='intake'?'LVSS Intake ':'';
+function recentHtml(r){var A=recentFor(r).filter(function(x){return !(skyTop(r)&&openWarr(x));}),R=A.slice(0,10).concat(A.slice(10).filter(function(x){return !x.done;})),h='',p=split(r||'home'),nm=(p[0]==='cat'||p[0]==='forms')&&CAT[p[1]]?CAT[p[1]].t+' ':p[0]==='intake'?'LVSS Intake ':'';
  if(R.length)h+='<h2 class="sec">Last '+(R.length>1?R.length+' '+nm+'reports':nm+'report')+(R.length>10?' opened on this device, including any still open':' opened on this device')+'</h2><div class="grp">'+R.map(rRow).join('')
   +'</div><p class="note">Only reports opened on this tablet or phone show here. Open means the report has not been made yet. Tap one to reopen it where you left off.</p>';
  return h;}
 V.home=function(){var R=recent(),e=R[0],top=R.slice(0,3),stamp=(document.getElementById('updStamp')||{}).textContent||'';
- var h=(stamp?'<p class="s upd" style="margin:0 0 12px">'+esc(stamp)+'</p>':'')+'<div class="homegrid">'
+ var h=(stamp?'<p class="s upd" style="margin:0 0 12px">'+esc(stamp)+'</p>':'')+warrTop()+'<div class="homegrid">'
  +'<button class="cat big th-home full" type="button" data-act="scan"><span class="ic">'+svg('viewfinder')+'</span><span><b>Scan a QR code</b><span class="d">Opens that platform’s forms with serial numbers and revisions carried over</span></span></button>'
  +'<div class="full">'+chipsHtml()+'</div>'
  +'<a class="cat slim th-int" '+L('intake')+'><span class="ic">'+svg('inbox')+'</span><span><b>LVSS Intake</b><span class="d">Short form (quick) or long form (full inspection) for LVSS, eMSC-L and M2S2</span></span></a>'
@@ -11051,8 +11058,8 @@ V.home=function(){var R=recent(),e=R[0],top=R.slice(0,3),stamp=(document.getElem
 V.intake=function(){return '<h1>LVSS Intake</h1><p class="s">LVSS, eMSC-L and M2S2. Choose the short form or the long form for this truck.</p><div class="grid">'+formCard('qc')+formCard('intake')+'</div>';};
 V.service=function(){return '<h1>Platform Service Inspection Forms</h1><p class="s">Choose a platform.</p>'+['lvss','sw'].map(catCard).join('')+'<h2 class="sec">Coming soon</h2>'+['cerberus','argus'].map(soonRow).join('');};
 V.cat=function(k){var c=CAT[k];
- return '<h1>'+esc(c.t)+'</h1><p class="s">'+(c.numbered?(k==='lvss'?'Forms in workflow order. The DD1149 QR scan is at the top; printable blanks are in the Forms folder.':'Forms in workflow order. Printable blanks and the DD1149 are in the Forms folder.'):c.wip?'Not ready for deployment yet.':k==='devices'?'Bench and repair forms for FLIR-owned devices.':'Printable blanks are in the Forms folder.')+'</p><div class="th-'+k+'">'+catBody(k)+'</div>';};
-V.forms=function(k){var c=CAT[k],h='<h1>'+esc(c.t)+' · Forms</h1><p class="s">Printable blank forms for working on paper.</p><div class="th-'+k+'">';
+ return (k==='sw'?warrTop():'')+'<h1>'+esc(c.t)+'</h1><p class="s">'+(c.numbered?(k==='lvss'?'Forms in workflow order. The DD1149 QR scan is at the top; printable blanks are in the Forms folder.':'Forms in workflow order. Printable blanks and the DD1149 are in the Forms folder.'):c.wip?'Not ready for deployment yet.':k==='devices'?'Bench and repair forms for FLIR-owned devices.':'Printable blanks are in the Forms folder.')+'</p><div class="th-'+k+'">'+catBody(k)+'</div>';};
+V.forms=function(k){var c=CAT[k],h=(k==='sw'?warrTop():'')+'<h1>'+esc(c.t)+' · Forms</h1><p class="s">Printable blank forms for working on paper.</p><div class="th-'+k+'">';
  if(k==='lvss')h+='<div class="grid"><a class="f" style="--fc:#1f4e8c" href="atp/" data-act="dd"><span class="ic">'+svg('doc')+'</span><span><b>DD1149 form</b><span class="d">After PIVCO: scan the “DD1149 code – audit passed” on the audit report (or a completed ATP report) to make the DD1149 and attachment – customer and traveler copies</span></span></a></div>'
   +'<h2 class="sec">Blank forms</h2><div class="info">Printable blank versions of the LVSS, eMSC-L and M2S2 forms are coming soon. They’ll be listed here.</div>';
  else if(k==='sw'){var pb=function(w,t,d,sug){return '<a class="f'+(sug?' sug':'')+'" style="--fc:#d1500d" href="skywatch/#print='+w+'" data-prn="'+w+'" role="button"><span class="ic">'+svg('printer')+'</span><span><b>'+t+'</b><span class="d">'+d+'</span></span></a>';};
@@ -11233,5 +11240,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.17 · 12/03/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.20 · 12/03/2026</div>
 </body></html>
