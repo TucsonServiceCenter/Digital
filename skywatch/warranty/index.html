@@ -76,7 +76,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 <script>
 (function(){
 'use strict';
-var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.17  ·  12/03/2026';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.18  ·  12/03/2026';
 var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
 var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
 function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
@@ -174,7 +174,7 @@ function rInfo(){var i=W.info,ws=warrState();
  '<h2>Info</h2>'+
  '<div class="card"><h3>Order and RMA</h3><label class="btn pri" style="display:flex;align-items:center;justify-content:center;margin:0 0 8px;background:var(--blue);color:#fff;font-weight:700">Import Sales Order (PDF or photo)<input type="file" accept="application/pdf,.pdf,image/*" hidden id="soFile"></label><div class="g2"><div>'+field('Sales Order (SO)','so',{caps:1})+'</div><div>'+field('Warranty start date (entered by the tech)','wstart',{type:'date',sc:'warr'})+'<div class="muted" id="wend">'+(warrEnd()?'Warranty end date: '+fmt(warrEnd())+' (1 year, one day short)':'End date fills in automatically')+'</div>'+'</div></div>'+
  '<div id="warrMsg" class="'+ws.c+'" style="margin:6px 0">'+ws.t+'</div>'+
- '<div class="g2"><div>'+field('Mark delivery PO # (if any)','markPo',{caps:1})+'</div><div>'+field('RMA number','rma',{caps:1})+'</div><div>'+field('New Service Order number','svo',{caps:1})+'</div></div>'+
+ '<div class="g2"><div>'+field('RMA number','rma',{caps:1})+'</div><div>'+field('New Service Order number','svo',{caps:1})+'</div></div>'+
  '<label class="chk"><input type="checkbox" data-bool="z1"'+(i.z1?' checked':'')+'>Z1 account indicator</label>'+field('Other account indicator (if not Z1)','acct',{caps:1})+field('Customer PO (optional)','po',{caps:1})+'</div>'+
  '<div class="card"><h3>Customer and tower</h3>'+field('Customer','cust',{caps:1})+'<div class="g2"><div>'+field('Site / location','site',{caps:1})+'</div><div>'+field('Customer contact','contact')+'</div></div>'+
  '<div class="g2"><div>'+field('Contact phone / email','contactInfo')+'</div><div>'+field('Visit date','date',{type:'date',sc:'warr'})+'</div></div>'+
@@ -187,7 +187,7 @@ function rInfo(){var i=W.info,ws=warrState();
  (W.gear.length?'':'<div class="warn">No devices added yet. Tap a button below.</div>')+
  W.gear.map(function(e,n){return '<div class="part"><div class="row" style="justify-content:space-between"><b>'+esc(e.t)+' '+gearNo(n)+'</b><button class="sm" data-act="rmgear" data-i="'+n+'">Remove</button></div><div class="g2"><div><label>Model</label><input type="text" data-gk="m" data-i="'+n+'" value="'+esc(e.m)+'"></div><div><label>Serial number</label><input type="text" data-gk="s" data-i="'+n+'" value="'+esc(e.s)+'"></div></div>'+photoBtn('gear',n)+thumbs(e.ph,'gear',n)+'</div>'}).join('')+
  '<div class="row">'+GEART.map(function(t){return '<button class="pri sm" data-act="addgear" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div></div>'+
- '<div class="card"><h3>Tower snapshot</h3>'+field('Tower software / firmware version','sw')+
+ '<div class="card"><h3>Tower snapshot</h3>'+
  field('Condition and notes on arrival','arrive',{type:'area'})+
  '<label>Photos: tower serial plate and whole tower</label>'+photoBtn('snap')+thumbs(i.snapPh,'snap')+'</div>'+nav(0,2)}
 
@@ -258,7 +258,7 @@ function genTxt(){var i=W.info;return i.genModel==='OTHER'?(i.genModelTxt||''):(
 function hdrHtml(title,status){var i=W.info;
  return '<div><img class="lg" src="'+$('#logo').textContent+'"></div><div class="ttl">'+title+'</div>'+
  '<div class="cust"><b>Customer:</b> &nbsp;'+esc(i.cust)+(i.site?' - '+esc(i.site):'')+'</div>'+
- '<div class="hd"><div class="kv"><b>Customer PO #:</b><span>'+esc(i.po)+'</span>'+(i.markPo?'<b>Mark delivery PO #:</b><span>'+esc(i.markPo)+'</span>':'')+'<b>Teledyne FLIR Sales Order #:</b><span>'+esc(i.so)+'</span><b>Service Order #:</b><span>'+esc(i.svo)+'</span><b>RMA #'+(i.z1?' (Z1)':i.acct?' ('+esc(i.acct.toUpperCase())+')':'')+':</b><span>'+esc(i.rma)+'</span><b>Visit date:</b><span>'+fmt(i.date)+' (visit '+W.visit+')</span></div>'+status+'</div>'+
+ '<div class="hd"><div class="kv"><b>Customer PO #:</b><span>'+esc(i.po)+'</span>'+'<b>Teledyne FLIR Sales Order #:</b><span>'+esc(i.so)+'</span><b>Service Order #:</b><span>'+esc(i.svo)+'</span><b>RMA #'+(i.z1?' (Z1)':i.acct?' ('+esc(i.acct.toUpperCase())+')':'')+':</b><span>'+esc(i.rma)+'</span><b>Visit date:</b><span>'+fmt(i.date)+' (visit '+W.visit+')</span></div>'+status+'</div>'+
  '<hr><div style="margin:-2pt 8pt 6pt;font-size:9pt">Warranty period of performance: '+(i.wstart?fmt(i.wstart):'__________')+' to '+(i.wstart?fmt(warrEnd()):'__________')+'.</div>'}
 function rowsFor(list){var i=W.info,first=true;return list.map(function(x){var tag=[x.cust?'Customer reported':'',x.tech?'Tech identified':''].filter(Boolean).join(', ')||'Reported issue';
  var r='<tr><td style="width:100px">'+esc(i.sn)+'</td><td><b>'+esc(x.text||'(no description)')+'</b> <i>('+tag+')</i></td><td style="width:62px">'+(first?esc(i.genhrs||''):'')+'</td><td style="width:78px">'+(x.res==='rep'?fmt(i.date):'')+'</td></tr>';first=false;
@@ -535,7 +535,7 @@ async function ocr(src,label){
   return ocrItems((r.data&&r.data.words)||[]);
 }
 
-var SOMAP=[['cust','Customer (sold to)','rs_name'],['po','Customer PO # (SO header)','hdr_po'],['markPo','Mark delivery PO # (ship-to)','mark_po'],['so','Teledyne FLIR Sales Order #','so'],['site','Site / location (ship-to address)','eu_addr'],['contact','Customer contact (ship-to POC)','eu_poc']];
+var SOMAP=[['cust','Customer (sold to)','rs_name'],['po','Customer PO # (SO header)','hdr_po'],['so','Teledyne FLIR Sales Order #','so'],['site','Site / location (ship-to address)','eu_addr'],['contact','Customer contact (ship-to POC)','eu_poc']];
 var SOP=null;
 function sstat(t,err){var g=document.getElementById('soToast');if(!t){if(g)g.remove();return}if(!g){g=document.createElement('div');g.id='soToast';g.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:60;padding:12px;border-radius:10px;font-weight:600;text-align:center';document.body.appendChild(g)}g.style.background=err?'#c62828':'#1f5fae';g.style.color='#fff';g.textContent=t;if(err)setTimeout(function(){sstat('')},6000)}
 function status(t,e){sstat(t,e)}

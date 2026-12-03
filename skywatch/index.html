@@ -13419,7 +13419,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const fmtD=s=>{if(!s)return'';const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?`${m[2]}/${m[3]}/${m[1]}`:s};
 
 const TSC_EMAIL='skywatch.support@teledyne.com';
-const HDR_CUST=[['customer','Customer'],['date','Date','date'],['contact','Contact Name'],['address','Tower Location Address'],['phone','Phone Number','tel'],['po','Customer PO #'],['markPo','Mark delivery PO #'],['salesOrder','Teledyne FLIR Sales Order #'],['rma','RMA #'],['serviceOrder','Service Order #'],['tech','Teledyne FLIR Technician (name)']];
+const HDR_CUST=[['customer','Customer'],['date','Date','date'],['contact','Contact Name'],['address','Tower Location Address'],['phone','Phone Number','tel'],['po','Customer PO #'],['salesOrder','Teledyne FLIR Sales Order #'],['rma','RMA #'],['serviceOrder','Service Order #'],['tech','Teledyne FLIR Technician (name)']];
 const HDR_SER=[['towerVin','Tower VIN'],['towerSerial','Tower serial number'],['genSerial','Generator serial number'],['genModel','Generator model'],['genHours','Generator hours']];
 
 /* ---------- record helpers ---------- */
@@ -14215,7 +14215,7 @@ function buildPdf(r,part){const d=pdfNew(),h=r.hdr,st=stats(r),skip=new Set();le
  const cell=(x,yy,w,hh,lab,val)=>{d.setDrawColor(170);d.setLineWidth(.6);d.rect(x,yy,w,hh);d.setFont('helvetica','normal');d.setFontSize(6.8);d.setTextColor(110);d.text(cl(lab),x+4,yy+8);d.setFontSize(9.5);d.setTextColor(0);d.text(wrap(d,val,w-8),x+4,yy+19);};
  const pair=(l1,v1,l2,v2)=>{d.setFontSize(9.5);const a=wrap(d,v1,262).length,b=wrap(d,v2,262).length;const hh=Math.max(26,14+Math.max(a,b)*11);ens(hh);cell(MX,y,CW/2,hh,l1,v1);cell(MX+CW/2,y,CW/2,hh,l2,v2);y+=hh;};
  pair('Customer',h.customer,'Date',fmtD(h.date));pair('Contact Name',h.contact,'Tower Location Address',h.address);pair('Phone Number',h.phone,'Email Address',h.email);
- pair('Customer PO #',h.po,'Teledyne FLIR Sales Order #',h.salesOrder);if(String(h.markPo||'').trim())pair('Mark delivery PO #',h.markPo,'','');pair('RMA #',h.rma,'Service Order #',h.serviceOrder);pair('Teledyne FLIR Technician',h.tech,'Tower Type',r.legacy?'Legacy DC tower':'Standard');
+ pair('Customer PO #',h.po,'Teledyne FLIR Sales Order #',h.salesOrder);pair('RMA #',h.rma,'Service Order #',h.serviceOrder);pair('Teledyne FLIR Technician',h.tech,'Tower Type',r.legacy?'Legacy DC tower':'Standard');
  y+=8;hx(d,'setFillColor','#5b8dd6');d.rect(MX,y,CW,15,'F');d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(255);d.text('Serial Numbers',PW/2,y+11,{align:'center'});y+=15;
  const SL=HDR_SER.map(f=>{const e=r.swap.list.find(z=>z.dev==='hdr:'+f[0]);const nv=e&&(e.nw||'').trim();return [f[1].replace(/\b[a-z]/g,c=>c.toUpperCase())+((r.serPh[f[0]]||[]).length?' (photo in appendix)':'')+(typeof carryPdfTag==='function'?carryPdfTag(r,f[0]):''),nv?`${e.nw} (Old: ${e.old||h[f[0]]||''})`:(h[f[0]]||'')+(f[0]==='genHours'&&typeof hoursPdf==='function'?hoursPdf(r):'')]});
  for(let i=0;i<SL.length;i+=3){for(let j=0;j<3;j++){const q=SL[i+j]||['',''];cell(MX+j*CW/3,y,CW/3,26,q[0],q[1]);}y+=26;}
@@ -15154,7 +15154,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='16a9bb00ed';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='2f2adc508e';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);Promise.resolve().then(function(){return typeof save==='function'?save():0;}).catch(function(){}).then(function(){return fetch(location.pathname,{cache:'reload'});}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -15352,7 +15352,7 @@ html.gpn-lock,html.gpn-lock body{overflow:hidden}
    - Print the trip checklist, a blank pre-trip checklist, or a blank SkyWatch inspection form (all with the author credit footer). */
 (function(){
 if(window.__pmVisit)return;window.__pmVisit=1;
-var JOBF=[['customer','Customer'],['contact','Site contact name'],['phone','Phone number','tel'],['email','Customer email address(es)','email'],['address','Tower location address'],['po','Customer PO #'],['markPo','Mark delivery PO #'],['salesOrder','Teledyne FLIR Sales Order #'],['serviceOrder','Service Order #'],['rma','RMA # (repairs only)']];
+var JOBF=[['customer','Customer'],['contact','Site contact name'],['phone','Phone number','tel'],['email','Customer email address(es)','email'],['address','Tower location address'],['po','Customer PO #'],['salesOrder','Teledyne FLIR Sales Order #'],['serviceOrder','Service Order #'],['rma','RMA # (repairs only)']];
 var TRIPJOB=JOBF.filter(function(f){return f[0]!=='email';});
 var TOWF=[['towerVin','Tower VIN'],['towerSerial','Tower serial number'],['genSerial','Generator serial number'],['genModel','Generator model']];
 /* ---- Generator service-parts library (Rev 59, Ravi 2026-11-04) ----
@@ -16969,7 +16969,7 @@ async function importFile(file){
 }
 
 /* what fills Customer & order: [hdr key, label, parsed key] */
-var MAP=[['customer','Customer (sold to)','rs_name'],['po','Customer PO # (SO header)','hdr_po'],['markPo','Mark delivery PO # (ship-to)','mark_po'],['salesOrder','Teledyne FLIR Sales Order #','so'],['address','Tower Location Address (ship-to)','eu_addr'],['contact','Contact Name (ship-to POC)','eu_poc'],['phone','Phone Number','eu_phone'],['email','Email Address','eu_email']];
+var MAP=[['customer','Customer (sold to)','rs_name'],['po','Customer PO # (SO header)','hdr_po'],['salesOrder','Teledyne FLIR Sales Order #','so'],['address','Tower Location Address (ship-to)','eu_addr'],['contact','Contact Name (ship-to POC)','eu_poc'],['phone','Phone Number','eu_phone'],['email','Email Address','eu_email']];
 function tag(c){var m={ok:['High','#e1f3d8','#27500a'],chk:['Check','#faeeda','#633806'],miss:['Not found','#fcebeb','#791f1f']}[c]||['', '#eee','#333'];return '<span style="font-size:11px;padding:1px 6px;border-radius:6px;margin-left:6px;background:'+m[1]+';color:'+m[2]+'">'+m[0]+'</span>';}
 function same(a,b){return String(a).trim().toLowerCase()===String(b).trim().toLowerCase();}
 function tg(t,bg,fg){return '<span style="font-size:11px;padding:1px 6px;border-radius:6px;margin-left:6px;background:'+bg+';color:'+fg+'">'+t+'</span>';}
@@ -17095,5 +17095,5 @@ document.addEventListener('change',function(e){
 /* Warranty visit tile (Rev 2.11) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pt="warrvisit"]');if(b){e.preventDefault();location.href='warranty/';}});
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.17 · 12/03/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.18 · 12/03/2026</div>
 </body></html>
