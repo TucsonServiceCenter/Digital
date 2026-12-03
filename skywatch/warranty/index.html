@@ -88,7 +88,7 @@ function blank(){return{id:'W'+Date.now(),step:0,visit:1,info:{prefixOn:true,z1:
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var W=ls(KEY,null),mode=W?'visit':'start';
-if(!W)W=blank();if(!W.gear)W.gear=[];
+if(!W)W=blank();if(!W.gear)W.gear=[];if(W.info.deliv&&!W.info.wstart)W.info.wstart=W.info.deliv;
 var saveFail=false;
 function save(){if(mode!=='visit')return;saveFail=!lsSet(KEY,W);var v=ls(VIS,{});v[W.id]={id:W.id,cust:W.info.cust||'',sn:W.info.sn||'',rma:W.info.rma||'',date:W.info.date||'',visit:W.visit,open:openIssues().length};lsSet(VIS,v)}
 function names(){return ls(NAMES,[])}
@@ -98,12 +98,12 @@ function addName(n){n=(n||'').trim();if(!n)return;var a=names().filter(function(
 var PRE=[['Tools',['Laptop / tablet with SkyWatch app','Digital multimeter','CCTV tester','RJ45 patch cable','USB hub','Basic hand tools and nut drivers','Flashlight / headlamp','Phone or tablet for photos']],
  ['Camera / monitor',['Spare under-cab camera (if stocked)','Spare monitor or monitor cable','Camera / video cable and connectors','Spare fuses and connectors']],
  ['Light panel I/O controller',['Spare light panel I/O controller (if stocked)','Harness / connector pigtails','Laptop cable and software to read the controller']],
- ['Paperwork',['Sales Order with CLIN delivery date','RMA number and Z1 account indicator','New Service Order number','Customer contact and site access details','Prior reports for this tower (scan QR or load visit file)']]];
+ ['Paperwork',['Sales Order and the warranty start date','RMA number and Z1 account indicator','New Service Order number','Customer contact and site access details','Prior reports for this tower (scan QR or load visit file)']]];
 
 /* ---------- derived ---------- */
 function openIssues(){return W.issues.filter(function(i){return i.res==='open'||i.res==='return'})}
-function warrEnd(){var d=W.info.deliv;if(!d)return '';var p=d.split('-').map(Number);var e=new Date(p[0]+1,p[1]-1,p[2]);return e.getFullYear()+'-'+('0'+(e.getMonth()+1)).slice(-2)+'-'+('0'+e.getDate()).slice(-2)}
-function warrState(){var e=warrEnd();if(!e)return{t:'Enter the delivery date to confirm the 1-year warranty window.',c:'muted'};var v=W.info.date||today();return v<=e?{t:'In warranty: delivered '+fmt(W.info.deliv)+', 1-year warranty ends '+fmt(e)+'.',c:'ok'}:{t:'Delivery was '+fmt(W.info.deliv)+'; the 1-year warranty ended '+fmt(e)+'. Check coverage before work.',c:'warn'}}
+function warrEnd(){var d=W.info.wstart;if(!d)return '';var p=d.split('-').map(Number);var e=new Date(p[0]+1,p[1]-1,p[2]-1);return e.getFullYear()+'-'+('0'+(e.getMonth()+1)).slice(-2)+'-'+('0'+e.getDate()).slice(-2)}
+function warrState(){var e=warrEnd();if(!e)return{t:'Enter the warranty start date. The end date fills in as 1 year later, one day short.',c:'muted'};var v=W.info.date||today();return v<=e?{t:'In warranty: starts '+fmt(W.info.wstart)+', ends '+fmt(e)+'.',c:'ok'}:{t:'Warranty started '+fmt(W.info.wstart)+' and ended '+fmt(e)+'. Check coverage before work.',c:'warn'}}
 var COV={c:'Covered',n:'Not covered',t:'TBD'},RES={open:'Open',rep:'Repaired',cnr:'Could not replicate',return:'Return visit needed'};
 function covLbl(i){return COV[i.cov]||'Not set'}
 function resLbl(i){return RES[i.res]||'Open'}
@@ -131,9 +131,9 @@ function rPre(){return '<h2>Pre-trip</h2><p class="muted">For your readiness onl
 function rInfo(){var i=W.info,ws=warrState();
  var nm=names();return '<datalist id="nl">'+nm.map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
  '<h2>Info</h2>'+
- '<div class="card"><h3>Order and RMA</h3><div class="g2"><div>'+field('Sales Order (SO)','so',{caps:1})+'</div><div>'+field('Tower delivery date (from SO, CLIN details)','deliv',{type:'date',sc:'warr'})+'</div></div>'+
+ '<div class="card"><h3>Order and RMA</h3><label class="btn pri" style="display:flex;align-items:center;justify-content:center;margin:0 0 8px;background:var(--blue);color:#fff;font-weight:700">Import Sales Order (PDF or photo)<input type="file" accept="application/pdf,.pdf,image/*" hidden id="soFile"></label><div class="g2"><div>'+field('Sales Order (SO)','so',{caps:1})+'</div><div>'+field('Warranty start date (entered by the tech)','wstart',{type:'date',sc:'warr'})+'<div class="muted" id="wend">'+(warrEnd()?'Warranty end date: '+fmt(warrEnd())+' (1 year, one day short)':'End date fills in automatically')+'</div>'+'</div></div>'+
  '<div id="warrMsg" class="'+ws.c+'" style="margin:6px 0">'+ws.t+'</div>'+
- '<div class="g2"><div>'+field('RMA number','rma',{caps:1})+'</div><div>'+field('New Service Order number','svo',{caps:1})+'</div></div>'+
+ '<div class="g2"><div>'+field('Mark delivery PO # (if any)','markPo',{caps:1})+'</div><div>'+field('RMA number','rma',{caps:1})+'</div><div>'+field('New Service Order number','svo',{caps:1})+'</div></div>'+
  '<label class="chk"><input type="checkbox" data-bool="z1"'+(i.z1?' checked':'')+'>RMA assigned Z1 account indicator</label>'+field('Customer PO (optional)','po',{caps:1})+'</div>'+
  '<div class="card"><h3>Customer and tower</h3>'+field('Customer','cust',{caps:1})+'<div class="g2"><div>'+field('Site / location','site',{caps:1})+'</div><div>'+field('Customer contact','contact')+'</div></div>'+
  '<div class="g2"><div>'+field('Contact phone / email','contactInfo')+'</div><div>'+field('Visit date','date',{type:'date',sc:'warr'})+'</div></div>'+
@@ -167,7 +167,7 @@ function rIss(){return '<h2>Issues</h2><p class="muted">Add every issue: reporte
  (W.issues.length?W.issues.map(issCard).join(''):'<div class="card muted">No issues yet. Tap "Add issue".</div>')+
  '<button class="pri" style="width:100%;min-height:54px" data-act="addiss">+ Add issue</button>'+nav(2,4)}
 
-function missing(){var m=[];var i=W.info;if(!i.so)m.push('Sales Order');if(!i.deliv)m.push('Delivery date');if(!i.rma)m.push('RMA number');if(!i.cust)m.push('Customer');if(!i.sn||i.sn===PREFIX)m.push('Tower serial');if(!i.tech)m.push('Technician name');if(!i.genModel)m.push('Generator model');if(!i.genSn)m.push('Generator serial');if(!i.genhrs)m.push('Generator hours');
+function missing(){var m=[];var i=W.info;if(!i.so)m.push('Sales Order');if(!i.wstart)m.push('Warranty start date');if(!i.rma)m.push('RMA number');if(!i.cust)m.push('Customer');if(!i.sn||i.sn===PREFIX)m.push('Tower serial');if(!i.tech)m.push('Technician name');if(!i.genModel)m.push('Generator model');if(!i.genSn)m.push('Generator serial');if(!i.genhrs)m.push('Generator hours');
  W.issues.forEach(function(x,n){var t='Issue '+(n+1);if(!x.text)m.push(t+': description');if(!x.cov)m.push(t+': coverage');if(x.cov==='t'&&!x.tbd)m.push(t+': TBD reason');if(x.res==='cnr'&&!x.cnrNote)m.push(t+': could not replicate note')});return m}
 function status(){return openIssues().length?'OPEN: return visit required':'COMPLETED'}
 function rClose(){var m=missing(),o=openIssues().length;
@@ -217,8 +217,8 @@ function genTxt(){var i=W.info;return i.genModel==='OTHER'?(i.genModelTxt||''):(
 function hdrHtml(title,status){var i=W.info;
  return '<div><img class="lg" src="'+$('#logo').textContent+'"></div><div class="ttl">'+title+'</div>'+
  '<div class="cust"><b>Customer:</b> &nbsp;'+esc(i.cust)+(i.site?' - '+esc(i.site):'')+'</div>'+
- '<div class="hd"><div class="kv"><b>Customer PO #:</b><span>'+esc(i.po)+'</span><b>Teledyne FLIR Sales Order #:</b><span>'+esc(i.so)+'</span><b>Service Order #:</b><span>'+esc(i.svo)+'</span><b>RMA #'+(i.z1?' (Z1)':'')+':</b><span>'+esc(i.rma)+'</span><b>Visit date:</b><span>'+fmt(i.date)+' (visit '+W.visit+')</span></div>'+status+'</div>'+
- '<hr><div style="margin:-2pt 8pt 6pt;font-size:9pt">Tower delivered '+(i.deliv?fmt(i.deliv):'__________')+' (Sales Order CLIN). 1-year manufacturer\'s warranty '+(i.deliv?fmt(i.deliv)+' to '+fmt(warrEnd()):'__________')+'.</div>'}
+ '<div class="hd"><div class="kv"><b>Customer PO #:</b><span>'+esc(i.po)+'</span>'+(i.markPo?'<b>Mark delivery PO #:</b><span>'+esc(i.markPo)+'</span>':'')+'<b>Teledyne FLIR Sales Order #:</b><span>'+esc(i.so)+'</span><b>Service Order #:</b><span>'+esc(i.svo)+'</span><b>RMA #'+(i.z1?' (Z1)':'')+':</b><span>'+esc(i.rma)+'</span><b>Visit date:</b><span>'+fmt(i.date)+' (visit '+W.visit+')</span></div>'+status+'</div>'+
+ '<hr><div style="margin:-2pt 8pt 6pt;font-size:9pt">Warranty period of performance: '+(i.wstart?fmt(i.wstart):'__________')+' to '+(i.wstart?fmt(warrEnd()):'__________')+'.</div>'}
 function rowsFor(list){var i=W.info,first=true;return list.map(function(x){var tag=[x.cust?'Customer reported':'',x.tech?'Tech identified':''].filter(Boolean).join(', ')||'Reported issue';
  var r='<tr><td style="width:100px">'+esc(i.sn)+'</td><td><b>'+esc(x.text||'(no description)')+'</b> <i>('+tag+')</i></td><td style="width:62px">'+(first?esc(i.genhrs||''):'')+'</td><td style="width:78px">'+(x.res==='rep'?fmt(i.date):'')+'</td></tr>';first=false;
  r+='<tr><td></td><td class="sub2" colspan="3">- '+covTxt(x)+': '+resTxt(x)+(x.notes?'. '+esc(x.notes):'')+(partsTxt(x)?'. Parts: '+partsTxt(x):'')+'</td></tr>';return r}).join('')}
@@ -253,9 +253,284 @@ function doPrint(kind,html){var old=document.title;var st=$('#pgst');if(!st){st=
 function download(name,text){var b=new Blob([text],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function summaryNow(){return W.issues.map(function(x,n){return (n+1)+'. '+x.text+' ['+covLbl(x)+'; '+resLbl(x)+']'}).join(' | ')}
 
+
+/* ---------- Import Sales Order (same reader as the SkyWatch inspection form) ---------- */
+var SOParser=(function(){
+function median(a){a=a.slice().sort(function(x,y){return x-y});return a.length?a[Math.floor(a.length/2)]:8}
+function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+var LABELS=['SALES ORDER NO','ORDER DATE','PURCHASE ORDER NO','TERMS OF DELIVERY','SHIP VIA','PAYMENT TERMS','EXPORT','CURRENT DATE'];
+function isLabel(s){var n=norm(s);return LABELS.some(function(l){return n===l||n.indexOf(l)===0})||n.indexOf('ORDER TYPE')===0}
+
+function buildLines(items){
+  items=items.filter(function(i){return i.s&&i.s.trim()});
+  if(!items.length)return{lines:[],mh:8};
+  var mh=median(items.map(function(i){return i.h||8}));
+  var tol=mh*0.55;
+  items.sort(function(a,b){return a.y-b.y||a.x-b.x});
+  var lines=[],cur=null;
+  items.forEach(function(it){
+    if(cur&&Math.abs(it.y-cur.y)<=tol){cur.items.push(it)}else{cur={y:it.y,items:[it]};lines.push(cur)}
+  });
+  lines.forEach(function(l){
+    l.items.sort(function(a,b){return a.x-b.x});
+    var cells=[],c=null;
+    l.items.forEach(function(it){
+      var gap=c?it.x-(c.x+c.w):0;
+      if(c&&gap<=Math.max(mh*1.6,4)){c.s+=(gap>mh*0.15?' ':'')+it.s;c.w=it.x+it.w-c.x}
+      else{c={s:it.s,x:it.x,w:it.w};cells.push(c)}
+    });
+    cells.forEach(function(c){c.s=clean(c.s)});
+    l.cells=cells.filter(function(c){return c.s});
+    l.text=l.cells.map(function(c){return c.s}).join('  ');
+  });
+  return{lines:lines,mh:mh};
+}
+
+function below(lines,li,cell,maxN){
+  for(var k=li+1;k<=Math.min(lines.length-1,li+maxN);k++){
+    var cands=lines[k].cells.filter(function(c){
+      return !isLabel(c.s)&&c.x<cell.x+cell.w+8&&c.x+c.w>cell.x-8});
+    if(cands.length){
+      var cx=cell.x+cell.w/2;
+      cands.sort(function(a,b){return Math.abs(a.x+a.w/2-cx)-Math.abs(b.x+b.w/2-cx)});
+      return cands[0].s;
+    }
+  }
+  return null;
+}
+function headerVal(lines,label){
+  for(var i=0;i<lines.length;i++){
+    for(var j=0;j<lines[i].cells.length;j++){
+      if(norm(lines[i].cells[j].s).indexOf(label)===0){
+        var v=below(lines,i,lines[i].cells[j],3);if(v)return v;
+      }
+    }
+  }
+  return null;
+}
+
+function parseBlock(lines){
+  var out={sold:[],ship:[]};
+  var start=-1,end=lines.length;
+  for(var i=0;i<lines.length;i++){
+    var n=norm(lines[i].text);
+    if(start<0&&n.indexOf('ORDER TYPE')>=0){start=i+1}
+    else if(start>=0&&/^ITEM PART/.test(n)){end=i;break}
+  }
+  if(start<0)return out;
+  var hx=null,hdr=-1;
+  for(var k=start;k<end;k++){
+    var nums=lines[k].cells.filter(function(c){return /^\d{4,8}$/.test(c.s)});
+    if(nums.length>=2){hx=nums[1].x;hdr=k;out.soldNo=nums[0].s;out.shipNo=nums[1].s;break}
+  }
+  if(hx==null)return out;
+  for(var m=hdr+1;m<end;m++){
+    var sold=[],ship=[];
+    lines[m].items.forEach(function(it){
+      var t=clean(it.s);if(!t||/^(SOLD|SHIP|TO)$/.test(t))return;
+      (it.x>=hx-6?ship:sold).push(t);
+    });
+    if(sold.length)out.sold.push(clean(sold.join(' ')));
+    if(ship.length)out.ship.push(clean(ship.join(' ')));
+  }
+  return out;
+}
+
+function splitAddr(arr){
+  var r={name:arr[0]||'',contact:'',phone:'',po:'',street:'',city:''};
+  var rest=[];
+  arr.slice(1).forEach(function(t){
+    var po=t.match(/^PO#?\s*(\S+)/i);
+    if(po){r.po=po[1];return}
+    var cp=t.match(/^(.+?)\s*\/\s*([\d\-\.\(\) ]{7,})$/);
+    if(cp){r.contact=cp[1];r.phone=clean(cp[2]);return}
+    rest.push(t);
+  });
+  rest.forEach(function(t){
+    if(/[A-Z]{2}\s+\d{5}(-\d{4})?$/.test(t))r.city=t;
+    else if(/^\d/.test(t))r.street=t;
+    else if(!r.contact)r.contact=t;
+    else r.street=r.street?r.street+', '+t:t;
+  });
+  r.addr=[r.street,r.city].filter(Boolean).join(', ');
+  return r;
+}
+
+function parseRows(lines,mh){
+  var rows=[],last=null,since=99;
+  var re=/^(\d{1,3}) (\S+) (.+?) (?:(\d{2}\/\d{2}\/\d{4}) )?(?:(\d{2}\/\d{2}\/\d{4}) )?(\d+) ?EA ([\d,]+\.\d{2}) ([\d,]+\.\d{2})$/;
+  for(var i=0;i<lines.length;i++){
+    var t=clean(lines[i].text),m=re.exec(t);
+    if(m){
+      last={item:m[1],part:m[2],desc:m[3],planned:m[4]||'',request:m[5]||'',qty:parseInt(m[6],10),price:m[7],amount:m[8],cust:''};
+      rows.push(last);since=0;continue;
+    }
+    var cm=t.match(/^Customer material:\s*(.+)$/i);
+    if(cm&&last){last.cust=cm[1];since=0;continue}
+    if(last&&since<2&&i>0&&lines[i].y-lines[i-1].y<=mh*2.6&&t.length<45&&!/\d{2}\/\d{2}\/\d{4}|\bEA\b|:/.test(t)&&!/^ORDER ACK/i.test(t)){
+      last.desc+=' '+t;since++;continue;
+    }
+    since=99;
+  }
+  return rows;
+}
+
+function categorize(r){
+  var p=r.part.toUpperCase();
+  if(/EXTWARR/.test(p))return'warranty';
+  if(/GOLD/.test(p))return'gold';
+  if(/FREIGHT|TRAINING/.test(p))return'other';
+  if(/^ISPROJ|^IS-/.test(p))return'other';
+  return'equip';
+}
+
+function parse(pages,source){
+  var all=[],texts=[],lines1=null,mh1=8,rows=[];
+  pages.forEach(function(items,pi){
+    var b=buildLines(items);
+    if(pi===0){lines1=b.lines;mh1=b.mh}
+    texts.push(b.lines.map(function(l){return l.text}).join('\n'));
+    rows=rows.concat(parseRows(b.lines,b.mh));
+  });
+  var text=texts.join('\n\f\n'),f={},ocr=source==='ocr';
+  function put(k,label,v,conf){v=clean(v);f[k]={label:label,value:v,conf:v?(ocr&&conf==='ok'?'chk':conf):'miss'}}
+  function rx(re,g){var m=re.exec(text);return m?m[g||1]:''}
+
+  var firstText=texts[0]||'';
+  function hdr(lbl,fallbackRe){
+    var v=lines1?headerVal(lines1,lbl):null;
+    if(v)return{v:v,c:'ok'};
+    var m=fallbackRe&&fallbackRe.exec(firstText);
+    return m?{v:m[1],c:'chk'}:{v:'',c:'miss'};
+  }
+  var a;
+  a=hdr('SALES ORDER NO',/SALES ORDER NO\.?[\s\S]{0,80}?(\d{7,9})/);put('so','Teledyne SO no.',a.v,a.c);
+  a=hdr('ORDER DATE',/ORDER DATE[\s\S]{0,80}?(\d{1,2}\/\d{1,2}\/\d{4})/);put('order_date','Order date',a.v,a.c);
+  a=hdr('PURCHASE ORDER NO',/PURCHASE ORDER NO\.?[\s\S]{0,80}?(\d{4,})/);put('hdr_po','PO no. on SO header',a.v,a.c);
+  a=hdr('TERMS OF DELIVERY',/(FOB \w+)/);put('terms','Terms of delivery',a.v,a.c);
+  a=hdr('SHIP VIA',/(Standard Delivery)/i);put('ship_via','Ship via',a.v,a.c);
+  a=hdr('PAYMENT TERMS',/(Within \d+ days[^\n]*?net)/i);put('pay','Payment terms',a.v,a.c);
+
+  var blk=lines1?parseBlock(lines1):{sold:[],ship:[]};
+  var rs=splitAddr(blk.sold),eu=splitAddr(blk.ship);
+  var haveBlk=blk.sold.length>0;
+  var bc=haveBlk?'ok':'miss';
+  put('rs_name','Reseller name',rs.name,rs.name.length>=34?'chk':bc);
+  put('rs_contact','Reseller contact',rs.contact,bc);
+  put('rs_addr','Reseller address',rs.addr,bc);
+  put('eu_name','End user name',eu.name,bc);
+  put('eu_addr','End user address',eu.addr,bc);
+
+  var cpo=rx(/CUSTOMER PO NUMBER:\s*(\S+)/i);
+  put('cust_po','Customer PO no.',cpo||eu.po,cpo?'ok':'chk');
+  var mk=rx(/MARK(?:ED)?[ \-]*(?:FOR|DELIVERY)[^\n]{0,30}?PO\s*(?:NO|NUMBER)?\.?\s*#?\s*:?\s*([A-Z0-9\-]{4,})/i);
+  put('mark_po','Mark delivery PO no.',mk||eu.po,mk?'ok':(eu.po?'ok':'miss'));
+  put('cust_po_date','Customer PO date',rx(/Customer purchase order date:\s*(\S+)/i),'ok');
+  put('quote','Quote no.',rx(/QUOTE\s*#:\s*(\S+)/i),'ok');
+  put('ref','Reference A',rx(/Reference A:\s*\n\s*([^\n]+)/i),'ok');
+  put('total','Total order amount (USD)',rx(/TOTAL ORDER AMOUNT \(USD\)\s*([\d,]+\.\d{2})/i),'ok');
+
+  var poc=/EU POC:\s*\n\s*([^\n]+)\n\s*([\d\-\.\(\) ]{7,})\n\s*(\S+@\S+)/i.exec(text);
+  put('eu_poc','End user POC',poc?poc[1]:eu.contact,poc?'ok':'chk');
+  put('eu_phone','End user POC phone',poc?poc[2]:eu.phone,poc?'ok':'chk');
+  put('eu_email','End user POC email',poc?poc[3]:'','ok');
+  put('rs_office','Reseller office phone',rx(/Office:\s*([\d\.\-\(\) ]{7,})/i),'ok');
+  put('rs_email','Reseller buyer email',rx(/Fax:[^\n]*\n\s*(\S+@\S+)/i),'ok');
+  put('sales_rep','Sales rep (reseller)',rx(/Sales Rep:\s*\n\s*([^\n]+)/i),'ok');
+  put('sales_emp','Teledyne sales employee',rx(/Sales Employee 1:\s*([^\n]+)/i),'ok');
+  put('sales_ops','Teledyne sales ops contact',rx(/Sales Ops\. Contact:\s*([^\n]+)/i),'ok');
+
+  var clinG=rx(/\bCLIN[\s:#\-]*([0-9]{4}[A-Z]{0,2})\b/i);
+  put('clin','CLIN (order level)',clinG,'ok');
+
+  var equip={},svc=[],gold={},warnings=[];
+  rows.forEach(function(r){
+    var cat=categorize(r),cl=(r.desc+' '+r.cust).match(/\bCLIN[\s:#\-]*([0-9]{4}[A-Z]{0,2})\b/i);
+    r.clin=cl?cl[1]:'';
+    if(cat==='equip'){
+      var e=equip[r.part];
+      if(!e){e=equip[r.part]={part:r.part,desc:r.desc,qty:0,cust:r.cust,items:[],conf:'ok'};}
+      e.qty+=r.qty;e.items.push(r.item);
+    }else if(cat==='gold'){
+      var g=r.desc.match(/Unit\s*(\d+)\s*Gold\s*Yr\s*(\d+)/i),key=g?'U'+g[1]+'-Y'+g[2]:r.desc;
+      var o=gold[key];
+      if(!o){o=gold[key]={unit:g?g[1]:'',yr:g?g[2]:'',n:0,items:[],planned:r.planned};}
+      o.n+=r.qty;o.items.push(r.item);
+    }else if(cat==='warranty'){
+      var um=r.cust.match(/UNIT\s*(\d+)\s*-?\s*YEAR\s*(\d+)/i);
+      svc.push({clin:r.clin,desc:'Extended warranty'+(um?' - Unit '+um[1]+', Year '+um[2]:(r.cust?' - '+r.cust:'')),qty:r.qty,items:[r.item],date:r.planned,conf:'ok'});
+    }else{
+      svc.push({clin:r.clin,desc:r.desc+(r.cust?' ('+r.cust+')':''),qty:r.qty,items:[r.item],date:r.planned,conf:'ok'});
+    }
+  });
+  Object.keys(gold).forEach(function(k){
+    var o=gold[k],c='ok';
+    if(o.n>3){c='chk';warnings.push('Gold visits Unit '+o.unit+' Yr '+o.yr+' appear '+o.n+' times (items '+o.items.join(', ')+'). The SO may reuse a year label, so check unit and year.')}
+    svc.push({clin:'',desc:'Gold visits - Unit '+o.unit+', Year '+o.yr+' ('+o.n+' visits)',qty:o.n,items:o.items,date:o.planned,conf:c});
+  });
+  var equipList=Object.keys(equip).map(function(k){return equip[k]});
+  if(ocr){equipList.forEach(function(e){e.conf='chk'});svc.forEach(function(s){s.conf='chk'})}
+  return{fields:f,equip:equipList,services:svc,rows:rows,warnings:warnings,text:text,source:source};
+}
+return{parse:parse,buildLines:buildLines};
+})();
+var PDFJS=new URL('../lib/',location.href).href,TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var libP={};
+function loadScript(u){if(!libP[u])libP[u]=new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){delete libP[u];rej(new Error('Could not load the reading library. Connect to the internet and try again.'))};document.head.appendChild(s);});return libP[u];}
+function ensurePdf(){if(window.pdfjsLib)return Promise.resolve();return loadScript(PDFJS+'pdf.min.js').then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';});}
+function ensureTess(){if(window.Tesseract)return Promise.resolve();if(navigator.onLine===false)return Promise.reject(new Error('Photo reading needs an internet connection the first time. Use the PDF, or connect and try again.'));return loadScript(TESS);}
+
+function pdfItems(tc,vp){return tc.items.map(function(it){var h=it.height||Math.abs(it.transform[3])||8;return{s:it.str,x:it.transform[4],y:vp.height-it.transform[5]-h,w:it.width,h:h};});}
+function ocrItems(ws){return ws.map(function(w){return{s:w.text,x:w.bbox.x0,y:w.bbox.y0,w:w.bbox.x1-w.bbox.x0,h:w.bbox.y1-w.bbox.y0};});}
+
+async function ocr(src,label){
+  status('Loading the photo reader (first photo takes longer)...');
+  await ensureTess();
+  var w=await Tesseract.createWorker('eng',1,{logger:function(m){if(m.status==='recognizing text')status('Reading '+label+': '+Math.round(m.progress*100)+'%');}});
+  var r=await w.recognize(src);await w.terminate();
+  return ocrItems((r.data&&r.data.words)||[]);
+}
+
+var SOMAP=[['cust','Customer (sold to)','rs_name'],['po','Customer PO # (SO header)','hdr_po'],['markPo','Mark delivery PO # (ship-to)','mark_po'],['so','Teledyne FLIR Sales Order #','so'],['site','Site / location (ship-to address)','eu_addr'],['contact','Customer contact (ship-to POC)','eu_poc']];
+var SOP=null;
+function sstat(t,err){var g=document.getElementById('soToast');if(!t){if(g)g.remove();return}if(!g){g=document.createElement('div');g.id='soToast';g.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;z-index:60;padding:12px;border-radius:10px;font-weight:600;text-align:center';document.body.appendChild(g)}g.style.background=err?'#c62828':'#1f5fae';g.style.color='#fff';g.textContent=t;if(err)setTimeout(function(){sstat('')},6000)}
+function status(t,e){sstat(t,e)}
+function sameV(a,b){return String(a).trim().toLowerCase()===String(b).trim().toLowerCase()}
+async function importSO(file){
+ try{var pages=[],source='pdf',isPdf=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name||'');
+  if(isPdf){status('Reading PDF...');await ensurePdf();var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   for(var p=1;p<=pdf.numPages;p++){var pg=await pdf.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent(),it=pdfItems(tc,vp);
+    if(it.length<15){source='ocr';var cv=document.createElement('canvas'),v2=pg.getViewport({scale:2.5});cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;it=await ocr(cv,'page '+p)}
+    pages.push(it)}}
+  else{source='ocr';pages.push(await ocr(file,'photo'))}
+  var res=SOParser.parse(pages,source),n=Object.keys(res.fields).filter(function(k){return res.fields[k].value}).length;
+  if(n<3)throw new Error('Could not find order data in this file. Try a clearer photo or the PDF.');
+  status('');
+  var rows=[];SOMAP.forEach(function(m){var d=res.fields[m[2]]||{},nw=String(d.value||'').trim();if(!nw)return;var cur=String(W.info[m[0]]||'').trim();rows.push({k:m[0],label:m[1],cur:cur,so:nw,val:cur?cur:nw})});
+  var ph=res.fields.eu_phone&&res.fields.eu_phone.value,em=res.fields.eu_email&&res.fields.eu_email.value,ci=[ph,em].filter(Boolean).join(' / ');
+  if(ci){var cc=String(W.info.contactInfo||'').trim();rows.push({k:'contactInfo',label:'Contact phone / email (ship-to)',cur:cc,so:ci,val:cc?cc:ci})}
+  SOP={name:file.name||'photo',source:source,rows:rows};showSO()}
+ catch(e){console.error(e);status(e.message||String(e),true)}}
+function modeOfRow(x){return x.val===''?'blank':(x.cur&&sameV(x.val,x.cur)?'prev':(sameV(x.val,x.so)?'so':''))}
+function showSO(){var o=document.getElementById('soPop');if(o)o.remove();o=document.createElement('div');o.id='soPop';o.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px';
+ var h='<div style="background:var(--card);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:14px"><h3 style="margin:0 0 2px;font-size:18px">Sales order imported</h3><p class="muted" style="margin:0 0 6px">'+esc(SOP.name)+' · '+(SOP.source==='pdf'?'PDF text read on this device':'Photo reading: check every value')+'</p>';
+ if(!SOP.rows.length)h+='<p>No order details were found.</p><button class="pri" data-so="close" style="width:100%">Close</button>';
+ else{h+='<p class="muted" style="margin:0 0 6px;font-size:13px">Pick what each field should use, or type over a value. Nothing changes until you tap Done.</p>';
+  SOP.rows.forEach(function(x,i){var m=modeOfRow(x);function bt(id,t,dis){return '<button type="button" data-so="pm" data-i="'+i+'" data-m="'+id+'"'+(dis?' disabled':'')+' style="min-height:36px;padding:0 10px;border:0;border-right:1px solid rgba(128,128,128,.4);border-radius:0;'+(m===id?'background:#1f5fae;color:#fff;font-weight:600':'background:transparent;color:var(--ink)')+(dis?';opacity:.4':'')+'">'+t+'</button>'}
+   h+='<div style="padding:8px 4px;border-top:1px solid var(--line)"><div class="muted" style="font-size:12px;margin-bottom:3px">'+esc(x.label)+(x.cur&&sameV(x.cur,x.so)?' · Matches SO':'')+'</div><div style="display:flex;gap:6px;align-items:center"><input type="text" data-so="val" data-i="'+i+'" value="'+esc(x.val)+'" style="flex:1;min-width:0"><span style="display:flex;border:1px solid rgba(128,128,128,.4);border-radius:8px;overflow:hidden;flex:none">'+bt('prev','Prev',!x.cur)+bt('so','SO',false)+bt('blank','Blank',false)+'</span></div>'+(sameV(x.cur,x.so)?'':'<div class="muted" style="font-size:11px;margin-top:3px">Prev: '+(x.cur?esc(x.cur):'none')+' · SO: '+esc(x.so)+'</div>')+'</div>'});
+  h+='<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button data-so="close" style="flex:1">Cancel</button><button class="pri" data-so="done" style="flex:1">Done</button></div>'}
+ o.innerHTML=h+'</div>';document.body.appendChild(o)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-so]');if(!b||!SOP)return;var a=b.dataset.so;
+ if(a==='pm'){var x=SOP.rows[+b.dataset.i];x.val=b.dataset.m==='prev'?x.cur:b.dataset.m==='so'?x.so:'';showSO()}
+ else if(a==='close'){SOP=null;var o=document.getElementById('soPop');if(o)o.remove()}
+ else if(a==='done'){SOP.rows.forEach(function(x){W.info[x.k]=x.val});SOP=null;var o2=document.getElementById('soPop');if(o2)o2.remove();save();render()}});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.so==='val'&&SOP){SOP.rows[+t.dataset.i].val=t.value}},true);
+document.addEventListener('change',function(e){if(e.target.id==='soFile'&&e.target.files[0]){var f=e.target.files[0];e.target.value='';importSO(f)}});
+
 /* ---------- events ---------- */
 document.addEventListener('input',function(e){var t=e.target;if(mode!=='visit')return;
- if(t.dataset.k){var o=t.closest('#app')&&W.cert&&(t.dataset.k==='closeNote'||t.dataset.k==='sname'||t.dataset.k==='stitle')?W.cert:W.info;var v=t.value;if(t.style.textTransform==='uppercase')v=v.toUpperCase();o[t.dataset.k]=v;if(t.dataset.sc==='warr'){var w=warrState(),m=$('#warrMsg');if(m){m.className=w.c;m.textContent=w.t}}save()}
+ if(t.dataset.k){var o=t.closest('#app')&&W.cert&&(t.dataset.k==='closeNote'||t.dataset.k==='sname'||t.dataset.k==='stitle')?W.cert:W.info;var v=t.value;if(t.style.textTransform==='uppercase')v=v.toUpperCase();o[t.dataset.k]=v;if(t.dataset.sc==='warr'){var w=warrState(),m=$('#warrMsg');if(m){m.className=w.c;m.textContent=w.t}var we=$('#wend');if(we)we.textContent=warrEnd()?'Warranty end date: '+fmt(warrEnd())+' (1 year, one day short)':'End date fills in automatically';}save()}
  else if(t.dataset.gk){W.gear[+t.dataset.i][t.dataset.gk]=t.value;save()}
  else if(t.dataset.ik){W.issues[+t.dataset.i][t.dataset.ik]=t.value;save()}
  else if(t.dataset.pk){var p=W.issues[+t.dataset.i].parts[+t.dataset.p];p[t.dataset.pk]=t.value;save()}});
@@ -263,7 +538,7 @@ document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='loadv'&&t.files[0]){var fr=new FileReader();fr.onload=function(){try{var d=JSON.parse(fr.result);if(!d||!d.info||!d.issues)throw 0;
    d.history=(d.history||[]).concat([{visit:d.visit,date:d.info.date,tech:d.info.tech,summary:(d.issues||[]).map(function(x,n){return (n+1)+'. '+x.text+' ['+(COV[x.cov]||'Not set')+'; '+(RES[x.res]||'Open')+']'}).join(' | ')}]);
    d.visit=(d.visit||1)+1;d.info.date=today();d.sigC='';d.sigT='';d.cert={};d.step=1;d.issues=d.issues.filter(function(x){return x.res==='open'||x.res==='return'}).concat(d.issues.filter(function(x){return !(x.res==='open'||x.res==='return')}));
-   if(!d.gear)d.gear=[];W=d;mode='visit';save();render()}catch(err){alert('That file is not a warranty visit file.')}};fr.readAsText(t.files[0]);return}
+   if(!d.gear)d.gear=[];if(d.info.deliv&&!d.info.wstart)d.info.wstart=d.info.deliv;W=d;mode='visit';save();render()}catch(err){alert('That file is not a warranty visit file.')}};fr.readAsText(t.files[0]);return}
  if(mode!=='visit')return;
  if(t.dataset.k==='genModel'){W.info.genModel=t.value;save();keep();return}
  if(t.dataset.pre){W.pre[t.dataset.pre]=t.checked;save()}
