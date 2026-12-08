@@ -15154,7 +15154,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='750b23ba5e';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='24416bd5bc';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);Promise.resolve().then(function(){return typeof save==='function'?save():0;}).catch(function(){}).then(function(){return fetch(location.pathname,{cache:'reload'});}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -16329,7 +16329,8 @@ renderRec=function(){_renderRec();
  }catch(e){console.error('multi-tower render',e);}};
 
 var _infoHtml=infoHtml;
-infoHtml=function(){var o=_infoHtml();if(inVisit(S.rec))o=o.replace('⏭ Go to the final page – certificate & sign-off','⏭ Go to the last page – service line & finish tower');return infoCard()+o;};
+if(typeof window.tripHtml==='function'){var _tripHtml=window.tripHtml;window.tripHtml=function(){var o=_tripHtml.apply(this,arguments),k='<div class="card"><div class="row"><button data-so="trip"';var i=o.indexOf(k);return i<0?o:o.slice(0,i)+infoCard()+o.slice(i);};}
+infoHtml=function(){var o=_infoHtml();if(inVisit(S.rec))o=o.replace('⏭ Go to the final page – certificate & sign-off','⏭ Go to the last page – service line & finish tower');return infoCard()+'<!--vtEnd-->'+o;};
 
 function infoCard(){var r=S.rec;if(!r||isVc(r))return '';var v=r.visit,yes=!!v;
  var h='<div class="vtq'+((yes||r.multi==='no')?'':' ask')+'" id="vtCard"><h2>Multiple towers at this site?</h2>';
@@ -17047,7 +17048,22 @@ function popDone(){
   var r=S.rec;if(!r||!SOP||r.signed){closeModal();SOP=null;return;}
   r.hdr=r.hdr||{};r.sov=r.sov||{};
   SOP.rows.forEach(function(x){r.hdr[x.k]=x.val;r.sov[x.k]={so:x.so,prev:x.fresh?x.cur:(r.sov[x.k]&&r.sov[x.k].prev)||x.cur};});
-  SOP=null;markDirty();closeModal();render();
+  var rows=SOP.rows;SOP=null;markDirty();closeModal();render();
+  if(r.visit&&!r.vc)soToVisit(r,rows).catch(function(e){console.error('SO to other towers',e);status('Could not copy the sales order to the other towers: '+(e.message||e),true);});
+}
+/* Rev 2.24: on a multi-tower visit the SO details go to every tower of the visit (and an unsigned visit certificate) */
+async function soToVisit(r,rows){
+  var vid=r.visit.id,a=((await dbAll('recs'))||[]).filter(function(x){return x&&x.hdr&&x.id!==r.id&&((x.visit&&!x.vc&&x.visit.id===vid)||(x.vc&&x.vc.id===vid));});
+  var done=[],skip=[];
+  for(var i=0;i<a.length;i++){var t=a[i],nm=t.vc?'certificate':'Tower '+t.visit.i;
+    if(t.signed){skip.push(nm);continue;}
+    t.sov=t.sov||{};
+    rows.forEach(function(x){if(/serial/i.test(x.k))return;var cur=String(t.hdr[x.k]||'').trim();t.sov[x.k]={so:x.so,prev:(t.sov[x.k]&&t.sov[x.k].prev!=null)?t.sov[x.k].prev:cur};t.hdr[x.k]=x.val;});
+    if(r.sovMeta)t.sovMeta=r.sovMeta;t.updated=Date.now();await dbPut('recs',t);if(!t.vc)done.push(nm);}
+  if(!done.length&&!skip.length)return;
+  status('Sales order applied to Tower '+r.visit.i+(done.length?' and '+done.join(', '):'')+(skip.length?'. Not changed (already signed): '+skip.join(', '):'')+'.');
+  setTimeout(function(){status('');},5000);
+  if(S.rec===r)render();
 }
 /* every imported field opens the window when tapped */
 function differs(r,k,cur){var o=r.sov&&r.sov[k];return !!o&&!same(cur,o.so);}
@@ -17077,7 +17093,7 @@ function soCard(){
   return '<div class="card" id="soCard"><h2 style="margin:0 0 4px">Import sales order</h2><p class="muted" style="margin:0 0 8px">Upload the Teledyne order acknowledgement (PDF) or take a photo. A review screen lets you pick Prev, SO or Blank for each field before anything changes.</p><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="pri" data-so="pick" style="flex:1">Import SO (PDF or photo)</button><button data-so="cam" style="flex:1">Take photo</button></div><input type="file" id="soFile" accept=".pdf,application/pdf,image/*" hidden data-nativecam="1"><input type="file" id="soCam" accept="image/*" capture="environment" hidden data-nativecam="1"><div id="soStatus" class="muted" style="margin-top:6px" role="status"></div></div>';
 }
 var _ih=infoHtml;
-infoHtml=function(){return soCard()+_ih.apply(this,arguments);};
+infoHtml=function(){var o=_ih.apply(this,arguments),k='<!--vtEnd-->',i=o.indexOf(k);return i<0?soCard()+o:o.slice(0,i)+soCard()+o.slice(i+k.length);};
 
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-so]');if(!b)return;
@@ -17113,5 +17129,5 @@ document.addEventListener('change',function(e){
 /* Warranty visit tile (Rev 2.11) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pt="warrvisit"]');if(b){e.preventDefault();location.href='warranty/';}});
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.23 · 12/08/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.24 · 12/08/2026</div>
 </body></html>
