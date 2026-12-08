@@ -77,7 +77,7 @@ header.bar{flex-wrap:wrap;row-gap:6px}header.bar b{white-space:nowrap}
 <script>
 (function(){
 'use strict';
-var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.19  ·  12/03/2026';
+var CREDIT='Designed & developed by Ravi Ramsundar  ·  Rev 2.22  ·  12/08/2026';
 var KEY='skyWarr.cur',VIS='skyWarr.visits',NAMES='skyWarr.names',PREFIX='MFR-1JTC2-0';
 var GENS=[['6HDKAV','QD 6000 6 kW diesel'],['7.5HDKAT','QD 7500 7.5 kW diesel'],['8HDKAU','QD 8000 8 kW diesel'],['6HDKAH','QD 6000 6 kW diesel'],['7.5HDKAJ','QD 7500 7.5 kW diesel'],['8HDKAK','QD 8000 8 kW diesel'],['5.0HDKBC','5 kW 60 Hz diesel'],['HDKBB','5.5 kW 60 Hz / 5.0 kW 50 Hz diesel'],['HGJAD','5.5, 5.8 or 7 kW gas, fuel-injected'],['HGJAE','5.5, 6.5 or 7 kW gas or LPG, carburetor']],GEART=['Camera','NVR / DVR / MER','Monitor','Light panel I/O controller','Wireless device'];
 function gearNo(n){var t=W.gear[n].t,c=0;for(var k=0;k<=n;k++)if(W.gear[k].t===t)c++;return c}
@@ -247,7 +247,7 @@ function initSig(){[['sigC','sigC'],['sigT','sigT']].forEach(function(p){var c=$
  c.onpointerup=c.onpointercancel=function(){if(!d)return;d=false;W[p[1]]=c.toDataURL('image/png');save()}})}
 
 /* ---------- print ---------- */
-function fname(kind){var i=W.info;return [i.cust||'Customer','RMA '+(i.rma||'xxxxxxxx'),i.sn||'serial',fmt(i.date).replace(/\//g,'-'),kind].join(' - ')}
+function fname(kind){var i=W.info;return ['SKYWATCH',i.cust||'Customer','RMA '+(i.rma||'xxxxxxxx'),i.sn||'serial',fmt(i.date).replace(/\//g,'-'),kind].join(' - ')}
 var ADDR='<div class="addr"><b>SkyWatch: Tucson Service Center (TSC)</b><br>8165 S Camino De Cafe, Tucson, AZ 85747<br>Customer Support: 520.262.6910 | skywatch.support@teledyne.com</div>';
 var CHK='<svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 18l8 8 14-16" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function footCss(){var i=W.info,q=function(x){return String(x||'').replace(/["\\]/g,'')},t='Tower S/N '+q(i.sn)+'  |  RMA '+q(i.rma)+'  |  SO '+q(i.so)+'  |  '+q(i.cust)+'\\A Teledyne Confidential; Commercially Sensitive Business Data\\A '+q(CREDIT);return '@media print{@page{@bottom-center{content:"'+t+'";white-space:pre;font:7.5px Helvetica,Arial,sans-serif;color:#777;text-align:center;vertical-align:top}}}'}

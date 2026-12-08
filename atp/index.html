@@ -14280,7 +14280,8 @@ function adminExtras(){var t=S.draft;if(!t.cfields)t.cfields=[];if(!t.plats)t.pl
   t.plats.map(function(q,pi){return '<div class="a-it" style="border:1px solid #cfd6e2;border-radius:10px;padding:10px;margin:8px 0"><div class="grid">'+fl('Name','plabel',q.label,'data-pi="'+pi+'"')+fl('Serial prefix','ppfx',q.pfx,'data-pi="'+pi+'" autocapitalize="off"')+fl('Pad','pmin',String(q.min),'data-pi="'+pi+'" inputmode="numeric"')+fl('Letter','pc',q.c,'data-pi="'+pi+'" maxlength="1"'+(q.built?' disabled':''))+
    '<label class="fld">Equipment list<select data-a="pfam" data-pi="'+pi+'"><option value="L"'+(q.fam==='L'?' selected':'')+'>LVSS list</option><option value="E"'+(q.fam==='E'?' selected':'')+'>eMSC-L list</option></select></label></div>'+(q.built?'':'<button class="btn light" data-act="a-delp" data-pi="'+pi+'">Remove platform</button>')+'</div>';}).join('')+
   '<button class="btn light big" style="color:var(--navy)" data-act="a-addp">Add platform</button></section>'+
-  '<section class="a-sec"><h3 style="margin:0 0 4px">Extra header fields</h3><p class="muted">Fields added here appear on the New inspection form and in the report header on the PDF (only when filled in).</p>'+
+  '<section class="a-sec"><h3 style="margin:0 0 4px">Serial number lengths</h3><p class="muted">Number of characters each serial should have. A serial with a different count shows in red on screen and gets an orange * on the report – it never stops the tech. 0 = no check.</p>'+SNLEN.ORDER.filter(function(k){return k!=='skid';}).map(function(k){var o=(t.snlen||{})[k];return '<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="flex:1">'+esc(SNLEN.LBL[k])+'</span><input data-a="snlen" data-sk="'+k+'" type="number" min="0" max="40" inputmode="numeric" value="'+esc(String(o!==undefined&&o!==''?o:SNLEN.DEF[k]))+'" style="width:80px"></div>';}).join('')+'</section>'+
+   '<section class="a-sec"><h3 style="margin:0 0 4px">Extra header fields</h3><p class="muted">Fields added here appear on the New inspection form and in the report header on the PDF (only when filled in).</p>'+
   t.cfields.map(function(f,ci){return '<div class="a-it" style="display:flex;gap:8px;align-items:flex-end;margin:6px 0"><label class="fld" style="flex:1">Field label<input data-a="cflabel" data-ci="'+ci+'" value="'+esc(f.label||'')+'" placeholder="e.g. Customer contract #"></label><button class="btn light" data-act="a-delcf" data-ci="'+ci+'">Remove</button></div>';}).join('')+
   '<button class="btn light big" style="color:var(--navy)" data-act="a-addcf">Add field</button></section>';}
 
@@ -15971,7 +15972,7 @@ function stdName(rma,sn,type,d){var cl2=function(t){return String(t==null?'':t).
  var r=cl2(rma).replace(/^rma[\s#:\-]*/i,'').replace(/\s+/g,''),s=cl2(sn)||'no-serial',m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||''),dt;
  r=rma===null?'':(r?'RMA '+r:'X');
  if(m)dt=m[2]+'-'+m[3]+'-'+m[1].slice(2);else{var n=new Date(),p2=function(x){return String(x).padStart(2,'0')};dt=p2(n.getMonth()+1)+'-'+p2(n.getDate())+'-'+String(n.getFullYear()).slice(2);}
- return (r?r+'-':'')+s+'-'+type+'-'+dt;}
+ return type+'-'+(r?r+'-':'')+s+'-'+dt;} /* form name first (Ravi, 2026-12-08) */
 
 /* ---- master walk order of the devices on a truck (Ravi, 2026-10-24) ----
    DISPLAY / PRINT ORDER AND NAMES ONLY. Storage keys, QR positions and saved records are untouched.
@@ -16054,7 +16055,7 @@ window.offReadiness=readiness;
 })();
 
 /* ===== AUTHOR CREDIT - REQUIRED. Do not remove or alter (see credit_check.py). ===== */
-const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'135'};window.SITE_REV=CREDIT.site;
+const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'136'};window.SITE_REV=CREDIT.site;
 function creditRev(rev){rev=String(rev||'').replace(/\s*\(.*\)\s*$/,'').trim();if(!rev)return '';return /^rev/i.test(rev)?rev:'Rev '+rev;}
 function creditText(rev){const r=CREDIT.site?'Rev '+CREDIT.site:creditRev(rev);return 'Designed & developed by '+CREDIT.by+'  ·  '+(r?r+'  ·  ':'')+CREDIT.built;}
 function creditCurRev(){try{return typeof curTpl==='function'?curTpl().revision:(S.tpl&&S.tpl.revision)}catch(e){return ''}}
@@ -16561,16 +16562,17 @@ function ddReportPdf(d,rec,y,ens0,cell){
   var tbl=function(title,rows){ ens(60); hx(d,'setFillColor','#dbe6f6'); d.rect(MX,y,CW,15,'F'); d.setFont('helvetica','bold'); d.setFontSize(9); d.setTextColor(30); d.text(cl(title),MX+4,y+10.5); y+=15;
     rows.forEach(function(r){ ens(18); d.setDrawColor(170); d.setLineWidth(.6); d.rect(MX,y,CW,17); d.line(MX+170,y,MX+170,y+17); d.line(MX+400,y,MX+400,y+17);
       d.setFont('helvetica','normal'); d.setFontSize(8.8); d.setTextColor(0); d.text(cl(r.l),MX+4,y+11.5);
-      var f=function(txt,bad,xx){ var hl=bad||txt==='N/A'; if(r.gone){ d.setTextColor(90); } else if(hl){ if(xx===226) ddYel(d,MX+171,y+.5,228,16); else ddYel(d,MX+401,y+.5,CW-402,16); ddWarn(d); } else d.setTextColor(0); d.setFont('helvetica',(hl&&!r.gone)?'bold':'normal'); d.text(wrap(d,txt,xx).slice(0,1),xx===226?MX+174:MX+404,y+11.5); };
+      var f=function(txt,bad,xx){ var hl=bad||txt==='N/A'; if(r.gone){ d.setTextColor(90); } else if(hl){ if(xx===226) ddYel(d,MX+171,y+.5,228,16); else ddYel(d,MX+401,y+.5,CW-402,16); ddWarn(d); } else d.setTextColor(0); d.setFont('helvetica',(hl&&!r.gone)?'bold':'normal'); d.text(wrap(d,txt,xx).slice(0,1),xx===226?MX+174:MX+404,y+11.5); if(xx===226&&r.sn){ SNLEN.star(d,MX+174,y+11.5,wrap(d,txt,xx)[0]||''); } };
       f(r.v,r.vbad,226); f(r.p,r.pbad,130); y+=17; }); };
   var srows=[]; var oldv=ddOldTxt(rec);
   srows.push({l:'Platform (new upfit) serial',v:(function(v){return !v?'MISSING':/\d/.test(v)?v:v+' ________';})(ddSerial(rec,'newSerial')),vbad:!/\d/.test(ddSerial(rec,'newSerial')),p:ddPhotos(rec,'newSerial').length?ddPhotos(rec,'newSerial').length+' photo(s)':'NO PHOTO',pbad:!ddPhotos(rec,'newSerial').length});
   srows.push({l:'Replaces old serial',v:oldv||'MISSING',vbad:!oldv,p:'-'});
-  TK_L.slice().reverse().forEach(function(t){ var k=t[0], sv=ddSerial(rec,k), n=ddPhotos(rec,k).length; srows.unshift({l:t[1],v:sv||'MISSING',vbad:!sv,p:n?n+' photo(s)':'-',pbad:false}); });
+  TK_L.slice().reverse().forEach(function(t){ var k=t[0], sv=ddSerial(rec,k), n=ddPhotos(rec,k).length; srows.unshift({l:t[1],v:sv||'MISSING',vbad:!sv,p:n?n+' photo(s)':'-',pbad:false,sn:!!SNLEN.bad(SNK[k]||k,sv)}); });
   DD_DEVS.forEach(function(dv){ var k=dv[0], na=x.na[k], sv=ddSerial(rec,k), n=ddPhotos(rec,k).length, e=swFor(rec,k);
-    srows.push({l:dv[1],v:na?'N/A':(sv||'MISSING')+(e&&e.nw?' (old: '+e.old+')':''),vbad:!na&&!sv,p:na?'-':(n?n+' photo(s)':'NO PHOTO'),pbad:!na&&!n}); if(k==='serverSerial'){ var wk=fmtWinKey(h.winKey); srows.push({l:'Server Windows activation key',v:wk||'MISSING',vbad:!wk,p:'-'}); } });
+    srows.push({l:dv[1],v:na?'N/A':(sv||'MISSING')+(e&&e.nw?' (old: '+e.old+')':''),vbad:!na&&!sv,p:na?'-':(n?n+' photo(s)':'NO PHOTO'),pbad:!na&&!n,sn:!na&&!!SNLEN.bad(SNK[k]||k,sv)}); if(k==='serverSerial'){ var wk=fmtWinKey(h.winKey); srows.push({l:'Server Windows activation key',v:wk||'MISSING',vbad:!wk,p:'-'}); } });
   if(ddUpfit(rec)) srows.push({l:'Client',v:'Removed (upfit)'+(String(h.clientSerial||'').trim()?' (was '+String(h.clientSerial).trim()+')':''),vbad:false,p:'-',gone:true});
   tbl('Serial Numbers',srows);
+  if(srows.some(function(r){return r.sn;})){ ens(14); SNLEN.note(d,MX+4,y+10); y+=12; }
   y+=8;
   var rrows=DD_REV.filter(function(f){ return f[0]!=='v0c'||ddUpfit(rec); }).map(function(f){ var k=f[0]; if(k==='v0c'){ var cv=String(x.rev.v0c||'').trim(); return {l:f[1],v:'Removed (upfit)'+(cv?' (was '+cv+')':''),vbad:false,p:'-',gone:true}; } var na=x.rvna[k], v=String(x.rev[k]||'').trim(), sh=DD_SHARED[k], n=ddRevPhotos(k).length;
     return {l:f[1],v:na?'N/A':((sh?numSep(v):v)||'MISSING'),vbad:!na&&!v,p:na?'-':(sh?(n?'dashboard photo':'-'):(n?n+' photo(s)':'NO PHOTO')),pbad:!na&&!sh&&!n}; });
@@ -16765,6 +16767,10 @@ function rxLine(k){ var p=[]; if(k.fail) p.push(k.fail+' failed'); if(k.blk) p.p
 /* ---- Complete report ---- */
 async function rxComplete(el){
   var rec=S.rec; if(!rec) return true;
+  if(!S.snSkip){ var SB=snBadList(rec), SG=SB.map(function(x){return x.label+'='+x.val;}).join('|'); if(SB.length&&S.snAck!==SG){ var v=await choose('Check these serial numbers','These serial numbers do not have the expected number of characters:\n\n'+SB.map(function(x){return '• '+x.label+': '+x.val+'  ('+SNLEN.msg(x.b)+')';}).join('\n')+'\n\nCheck them against the labels, or proceed. Each one gets an orange * on the report.',[{v:'fix',t:'Go back and check',c:'primary'},{v:'go',t:'Proceed without correction'}]); modalRoot.innerHTML='';
+    if(v==='go'){ S.snAck=SG; S.snSkip=1; try{ return await rxComplete(el); } finally { S.snSkip=0; } }
+    if(v==='fix'){ var bx=document.getElementById('ddBox'); var dt=bx&&bx.closest('details'); if(dt) dt.open=true; setTimeout(function(){ SNLEN.paintAll(); var e=document.querySelector('input.snlen-bad'); if(e) e.scrollIntoView({block:'center'}); },250); }
+    return true; } }
   if(ddTkNeed().length&&!S.tkSkip){ ddTkPrompt(function(){ S.tkSkip=1; rxComplete(el).then(function(){ S.tkSkip=0; }); }); return true; }
   if(dirty()) await save();
   var sm=rxSummary(rec), onReview=S.view==='review';
@@ -17024,7 +17030,8 @@ app.addEventListener('input', function(e){
     else if(a==='pin') t.pin=el.value;
     else if(a==='tools') t.requiredTools=el.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
     else if(a==='opo'||a==='oso'||a==='oto'||a==='oship'){ var oi=+el.dataset.oi; if(Array.isArray(t.orders)&&t.orders[oi]) t.orders[oi][{opo:'po',oso:'so',oto:'to',oship:'ship'}[a]]=el.value; }
-    else if(a==='cflabel'){ var cc=+el.dataset.ci; if(t.cfields&&t.cfields[cc]) t.cfields[cc].label=el.value; }
+    else if(a==='snlen'){ if(!t.snlen) t.snlen={}; t.snlen[el.dataset.sk]=el.value; }
+     else if(a==='cflabel'){ var cc=+el.dataset.ci; if(t.cfields&&t.cfields[cc]) t.cfields[cc].label=el.value; }
     else if(a==='plabel'||a==='ppfx'||a==='pmin'||a==='pc'||a==='pfam'){ var pp=+el.dataset.pi; if(t.plats&&t.plats[pp]) t.plats[pp][{plabel:'label',ppfx:'pfx',pmin:'min',pc:'c',pfam:'fam'}[a]]=el.value; }
     else if(a==='sspares') return;
     S.draftDirty=true; return;
@@ -17093,10 +17100,12 @@ SendTo.init({rec:function(){ return S.rec; },dirty:function(){ markDirty(); save
    var cur=document.body.contains(b)?b:(document.querySelectorAll(SEL)[Math.max(0,idx)]||document.querySelector(SEL));
    if(!cur)return;window.__qrAsked=1;try{cur.click();}finally{setTimeout(function(){window.__qrAsked=0;},50);}});},true);})();
 })();
+/* serial length check needs these from inside this scope (Ravi, Dec 2026) */
+window.__ATP={get rec(){return S.rec;},get tpl(){return S.tpl;},DD:DD,ddSerial:ddSerial,DD_DEVS:DD_DEVS,SW:SW};
 })();
 
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='42c02b8291';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='08d29ce3c0';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -17334,6 +17343,53 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.05 · 11/24/2026</div>
+<script>/* Serial number length check (Ravi, Dec 2026).
+   Text turns red while a serial has the wrong number of characters; it never blocks the tech.
+   Starting counts come from LVSS-100 (Quick Capture 10/29/26); Admin can change them (template field snlen).
+   0 or blank = no check for that device. */
+(function(){'use strict';
+var DEF={vin:17,plate:0,kilo:5,server:10,gps:10,radar:11,pantilt:11,camera:6,gearbox:11,lcu:9,hmi:11,client:11,skid:0,starlink:0,ciscosw:0,ciscorx:0,ciscowifi:0,ciscopim:0};
+var LBL={vin:'Truck VIN',plate:'License plate # (DHS format, space counts)',kilo:'Kilo #',server:'Server',gps:'Trimble GPS',radar:'Radar',pantilt:'Pan/Tilt',camera:'Camera / TFU',gearbox:'Gear box',lcu:'Laptop Control Unit',hmi:'HMI/SMU',client:'Client',skid:'Skid S/N (Jake'+"'"+'s Final)',starlink:'Starlink',ciscosw:'Cisco Switch',ciscorx:'Cisco Receiver',ciscowifi:'Cisco WiFi Module',ciscopim:'Cisco PIM / LTE Module'};
+var ORDER=['vin','plate','kilo','starlink','server','ciscosw','gps','radar','pantilt','camera','gearbox','ciscorx','ciscowifi','ciscopim','lcu','hmi','client','skid'];
+function norm(s){return String(s||'').toLowerCase().replace(/serial number|serial|s\/n|#/g,'').replace(/[^a-z0-9]/g,'');}
+var AL={truckvin:'vin',vin:'vin',licenseplate:'plate',plate:'plate',kilo:'kilo',server:'server',trimblegps:'gps',trimble:'gps',gps:'gps',radar:'radar',pantilt:'pantilt',radarpantilt:'pantilt',camera:'camera',tfu:'camera',cameratfu:'camera',gearbox:'gearbox',laptopcontrolunit:'lcu',lcu:'lcu',hmismu:'hmi',hmi:'hmi',smu:'hmi',systemmanagementunit:'hmi',client:'client',skid:'skid',skidsn:'skid',starlink:'starlink',starlinkantenna:'starlink',ciscoswitch:'ciscosw',ciscoswitchdriverside:'ciscosw',networkenclcisco:'ciscosw',cisco:'ciscosw',ciscoreceiver:'ciscorx',networkenclciscorouter:'ciscorx',ciscowifimodule:'ciscowifi',ciscopimltemodule:'ciscopim',ciscopimlte:'ciscopim',pimlte:'ciscopim'};
+function key(name){var n=norm(name);return AL[n]||(DEF.hasOwnProperty(n)?n:'');}
+function ov(){try{return (window.SNLEN&&SNLEN.ovFn&&SNLEN.ovFn())||{};}catch(e){return {};}}
+function want(k){if(!k)return 0;var o=ov();var v=o[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return Math.max(0,parseInt(v,10)||0);return DEF[k]||0;}
+/* value that should be checked: blank, N/A and NO SN are skipped */
+function skip(v){v=String(v||'').trim();return !v||/^(n\/?a|no\s*sn|not entered|tbd|pending)$/i.test(v);}
+/* returns {k,want,have} when wrong, else null */
+function bad(name,val){var k=key(name),w=want(k);if(!w||skip(val))return null;if(k==='plate'&&!/^dhs\s/i.test(String(val).trim()))return null;/* only DHS-format plates are counted */var h=String(val).trim().length;return h===w?null:{k:k,want:w,have:h};}
+function msg(b){return b.have+' of '+b.want+' characters';}
+/* ---- screen: red text + small count under the field ---- */
+var CSS='.snlen-bad{color:#c62828!important;-webkit-text-fill-color:#c62828!important}.snlen-hint{display:block;font:600 12px system-ui,sans-serif;color:#c62828;margin:2px 0 0 2px}';
+function addCss(){if(document.getElementById('snlenCss'))return;var st=document.createElement('style');st.id='snlenCss';st.textContent=CSS;document.head.appendChild(st);}
+function fid(el){return el.getAttribute('data-b')||el.getAttribute('data-tk')||el.id||'';}
+function paint(el){var nm=SNLEN.nameFn?SNLEN.nameFn(el):null;if(nm===null||nm===undefined)return;var vv=el.value;if(typeof nm==='object'){vv=nm.v;nm=nm.n;}var b=bad(nm,vv);el.classList.toggle('snlen-bad',!!b);
+ var an=(el.closest&&el.closest('.row'))||el,n=an.nextElementSibling,h=(n&&n.classList&&n.classList.contains('snlen-hint')&&n.getAttribute('data-for')===fid(el))?n:null;
+ if(b){if(!h){h=document.createElement('span');h.className='snlen-hint';h.setAttribute('data-for',fid(el));an.insertAdjacentElement('afterend',h);}h.textContent=msg(b);}
+ else if(h)h.remove();}
+function paintAll(){if(!SNLEN.nameFn)return;var l=document.querySelectorAll('input');for(var i=0;i<l.length;i++)paint(l[i]);}
+var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;paintAll();});}
+function start(){addCss();document.addEventListener('input',function(e){if(e.target&&e.target.tagName==='INPUT')paint(e.target);},true);
+ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){soon();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}soon();}
+/* ---- report: orange asterisk after a serial that does not match ---- */
+function star(d,x,y,txt){try{var w=d.getTextWidth(String(txt));var f=d.getFont(),fs=d.getFontSize(),tc=d.getTextColor();d.setFont('helvetica','bold');d.setTextColor(230,120,0);d.text('*',x+w+1.5,y);d.setFont(f.fontName,f.fontStyle);d.setFontSize(fs);d.setTextColor(tc);}catch(e){}}
+function note(d,x,y){try{var fs=d.getFontSize(),tc=d.getTextColor(),f=d.getFont();d.setFont('helvetica','italic');d.setFontSize(8);d.setTextColor(230,120,0);d.text('* Serial number does not have the expected number of characters - check it against the label.',x,y);d.setFont(f.fontName,f.fontStyle);d.setFontSize(fs);d.setTextColor(tc);}catch(e){}}
+/* ---- end of report: list of serials still wrong ---- */
+function list(pairs){var out=[];(pairs||[]).forEach(function(p){var b=bad(p[0],p[1]);if(b)out.push({name:p[0],val:String(p[1]).trim(),b:b});});return out;}
+window.SNLEN={DEF:DEF,LBL:LBL,ORDER:ORDER,key:key,want:want,bad:bad,msg:msg,list:list,star:star,note:note,paint:paint,paintAll:paintAll,nameFn:null,ovFn:null};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+var SNK={vin:'vin',kilo:'kilo',plate:'plate',cameraSerial:'camera',radarSerial:'radar',lcuSerial:'laptop control unit',radarPtSerial:'pan tilt',starlinkSerial:'starlink',ciscoEnclSerial:'cisco switch',ciscoModSerial:'cisco wifi module',pimSerial:'cisco pim / lte module',serverSerial:'server',ciscoRtrSerial:'cisco receiver',smuSerial:'hmi/smu',gpsSerial:'trimble gps',gearSerial:'gearbox',clientSerial:'client'};
+window.SNK=SNK;
+SNLEN.ovFn=function(){try{return (__ATP.tpl||{}).snlen||{};}catch(e){return {};}};
+SNLEN.nameFn=function(el){try{var id=el.id||'';if(id.indexOf('nf-')===0)return SNK[id.slice(3)]||null;if(!__ATP.rec)return null;var k=el.getAttribute('data-h');if(k)return SNK[k]||null;var w=el.getAttribute('data-sw'),m;
+ if(w&&(m=/^(\d+)\.nw$/.exec(w))){var e=__ATP.SW(__ATP.rec).list[+m[1]];if(!e)return null;return SNK[e.dev]||e.t||'';}return null;}catch(x){return null;}};
+window.snBadList=function(rec){var out=[],x=__ATP.DD(rec);var L=[['vin','Truck VIN'],['kilo','Kilo #'],['plate','License plate #']].concat(__ATP.DD_DEVS.map(function(d){return [d[0],d[1]];}));
+ L.forEach(function(f){var k=f[0];if(x.na[k])return;var v=__ATP.ddSerial(rec,k),b=SNLEN.bad(SNK[k]||k,v);if(b)out.push({label:f[1],val:String(v).trim(),b:b});});return out;};
+</script>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.22 · 12/08/2026</div>
 </body>
 </html>
