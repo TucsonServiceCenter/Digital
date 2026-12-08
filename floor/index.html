@@ -13995,7 +13995,7 @@ function stdName(rma,sn,type,d){var cl2=function(t){return String(t==null?'':t).
  var r=cl2(rma).replace(/^rma[\s#:\-]*/i,'').replace(/\s+/g,''),s=cl2(sn)||'no-serial',m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||''),dt;
  r=rma===null?'':(r?'RMA '+r:'X');
  if(m)dt=m[2]+'-'+m[3]+'-'+m[1].slice(2);else{var n=new Date(),p2=function(x){return String(x).padStart(2,'0')};dt=p2(n.getMonth()+1)+'-'+p2(n.getDate())+'-'+String(n.getFullYear()).slice(2);}
- return type+'-'+(r?r+'-':'')+s+'-'+dt;} /* form name first (Ravi, 2026-12-08) */
+ return String(type).replace(/-/g,' ')+' - '+(r?r+' - ':'')+s+' - '+dt;} /* FORM NAME - RMA (or X) - serial - date (Ravi, 2026-12-08) */
 
 /* ---- master walk order of the devices on a truck (Ravi, 2026-10-24) ----
    DISPLAY / PRINT ORDER AND NAMES ONLY. Storage keys, QR positions and saved records are untouched.
@@ -14360,7 +14360,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
 function curTpl(){return TPL}
 
 /* ===== AUTHOR CREDIT - REQUIRED. Do not remove or alter (see credit_check.py). ===== */
-const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'136'};window.SITE_REV=CREDIT.site;
+const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'137'};window.SITE_REV=CREDIT.site;
 function creditRev(rev){rev=String(rev||'').replace(/\s*\(.*\)\s*$/,'').trim();if(!rev)return '';return /^rev/i.test(rev)?rev:'Rev '+rev;}
 function creditText(rev){const r=CREDIT.site?'Rev '+CREDIT.site:creditRev(rev);return 'Designed & developed by '+CREDIT.by+'  ·  '+(r?r+'  ·  ':'')+CREDIT.built;}
 function creditCurRev(){try{return typeof curTpl==='function'?curTpl().revision:(S.tpl&&S.tpl.revision)}catch(e){return ''}}
@@ -14483,7 +14483,7 @@ document.addEventListener('focusout',e=>{histCommit(e.target);setTimeout(()=>{if
 document.addEventListener('change',e=>histCommit(e.target),true);
 ['scroll','resize'].forEach(ev=>window.addEventListener(ev,histPlace,true));if(window.visualViewport){visualViewport.addEventListener('resize',histPlace);visualViewport.addEventListener('scroll',histPlace);}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='04939ac457';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='43c3dbf834';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -14833,5 +14833,5 @@ window.snGate=async function(b){if(S.snSkip){S.snSkip=0;return true;}var SB=snBa
 window.snAdminHtml=function(){var o=(S.settings&&S.settings.snlen)||{};return '<div class="card"><h2>Serial number lengths</h2><p class="muted">Number of characters each serial should have. A serial with a different count shows in red on screen and gets an orange * on the report – it never stops the tech. 0 = no check. Saved on this tablet.</p>'+SNLEN.ORDER.filter(function(k){return SN_KEYS.indexOf(k)>=0;}).map(function(k){var v=o[k]!==undefined&&o[k]!==''?o[k]:SNLEN.DEF[k];return '<div class="row" style="flex-wrap:nowrap;align-items:center;margin:4px 0"><div style="flex:1">'+esc(SNLEN.LBL[k])+'</div><input data-snl="'+k+'" type="number" min="0" max="40" inputmode="numeric" value="'+esc(String(v))+'" style="width:80px"></div>';}).join('')+'<div class="row" style="margin-top:6px"><span style="flex:1"></span><button class="pri" data-act="snlsave">Save lengths</button></div></div>';};
 document.addEventListener('click',async function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-act="snlsave"]');if(!b)return;var o={};document.querySelectorAll('input[data-snl]').forEach(function(i){o[i.getAttribute('data-snl')]=i.value;});await setting('snlen',o);S.settings.snlen=o;alert('Saved on this tablet.');},true);
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.22 · 12/08/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.23 · 12/08/2026</div>
 </body></html>
