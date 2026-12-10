@@ -1048,7 +1048,7 @@ const SET=[
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.26 · 12/10/2026', REVNUM='2.26';
+const CREDIT='TSC Digital Inspection Site · Rev 2.27 · 12/10/2026', REVNUM='2.27';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1123,9 +1123,9 @@ function modelLabel(r){return (T.models.find(m=>m.id===r.model)||{label:r.model}
 /* ---------- UI (same look and controls as the LVSS checksheets) ---------- */
 const LOGO=(document.getElementById('logo')||{}).textContent||'';
 const secOf=l=>l.kind==='ext'||l.kind==='flag'?'ext':l.kind==='int'?'int':l.kind==='leak'?'leak':l.kind==='ft'?l.blk:l.kind==='fin'?'fin':'hld';
-const SECS=[{id:'ext',t:'External inspection'},{id:'int',t:'Internal inspection',cols:[['TFU',['After']],['SCU',['After']]]},{id:'leak',t:'TFU leak check'}]
+const SECS=[{id:'ext',t:'External inspection'}]
  .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,cols:[['TFU',T.stages],['SCU',T.stages]]})))
- .concat([{id:'fin',t:'Final inspection',cols:[['',['OUT','Final']]]},{id:'hld',t:'HLD appendix',cols:[['',T.stages]]}]);
+ .concat([{id:'int',t:'Internal inspection',cols:[['TFU',['After']],['SCU',['After']]]},{id:'leak',t:'TFU leak check'},{id:'fin',t:'Final inspection',cols:[['',['OUT','Final']]]},{id:'hld',t:'HLD appendix',cols:[['',T.stages]]}]);
 const STEPS=['Info','Inspect','Settings','Punch List','Report'];
 function credit(){return '<div class="credit" style="margin:18px 0 26px;text-align:center;font-size:11px;color:#9aa3b0">'+esc(CREDIT)+'</div>';}
 function getPath(p){return p.split('.').reduce((o,k)=>o&&o[k],S.rec);}
@@ -1529,7 +1529,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='7c2e94b1d6';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='e85dcf9c7c';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1657,5 +1657,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.26 · 12/10/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.27 · 12/10/2026</div>
 </body></html>
