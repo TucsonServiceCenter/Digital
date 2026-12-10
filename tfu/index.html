@@ -1058,7 +1058,7 @@ const SET=[
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.30 · 12/10/2026', REVNUM='2.30';
+const CREDIT='TSC Digital Inspection Site · Rev 2.31 · 12/10/2026', REVNUM='2.31';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1184,6 +1184,8 @@ function infoHtml(){const r=S.rec;let h='';
  h+='<div class="card"><h3>Unit</h3><label class="f">Model</label><div class="chips">'+T.models.map(m=>'<button class="chip'+(r.model===m.id?' on':'')+'" data-act="model" data-v="'+m.id+'">Star SAFIRE '+esc(m.label)+'</button>').join('')+'</div>'+
   '<div class="grid">'+inp('hdr.rma','RMA No',{h:'rma'})+inp('hdr.so','Service Order',{h:'so'})+inp('hdr.date','Date',{type:'date'})+inp('hdr.tech','Technician',{h:'tech'})+inp('hdr.emp','Employee #',{h:'emp',num:1})+'</div></div>';
  h+='<div class="card"><h3>Inventory as received</h3>'+invRows('in',true)+'</div>';
+ h+='<div class="card"><h3>Customer Reported Issues</h3><textarea data-k="v.in.custIssues" placeholder="What the customer says is wrong (from the RMA or the customer)…" style="min-height:90px">'+esc(r.v.in.custIssues||'')+'</textarea></div>';
+ h+='<div class="card"><h3>Observed Issues</h3><textarea data-k="v.in.obsIssues" placeholder="What you see when the unit comes in…" style="min-height:90px">'+esc(r.v.in.obsIssues||'')+'</textarea></div>';
  h+='<div class="card"><h3>Functional inspection</h3>'+tgl('noPower','Unable to apply power, information not obtainable')+(r.tg.noPower?'':'<div class="grid" style="margin-top:8px">'+sysVals('in')+'</div><div class="grid">'+yn('v.in.cfgDoc','Configuration settings document?')+(r.v.in.cfgDoc==='Yes'?inp('v.in.cfgPn','If yes, part number'):'')+yn('v.in.fdl','Fault Data Log archived')+'</div>')+'</div>';
  h+='<div class="card"><h3>Incoming comments</h3>'+tgl('incFault','Unable to complete incoming checklist due to system fault')+'<textarea data-k="v.in.comments" placeholder="Damage, missing items, customer complaint…" style="margin-top:8px">'+esc(r.v.in.comments||'')+'</textarea></div>';
  h+='<p class="muted">No field is to be left blank: open fields show <span class="wtxt">orange</span>, but nothing stops you from moving on.</p>';
@@ -1354,7 +1356,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'tg':{r.tg[b.dataset.k]=!r.tg[b.dataset.k];save();render(true);break;}
  case 'model':{r.model=b.dataset.v;save();render(true);break;}
  case 'chip':{const t=document.getElementById(b.dataset.t);if(t){t.value=b.dataset.v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}break;}
- case 'copyin':{const v=await ask('Copy “as received” values?','Every as-shipped setting is replaced with the as-received value. Then change only what is different.',[['no','Cancel'],['yes','Copy','pri']]);if(v==='yes'){Object.keys(r.v.in).forEach(k=>{if(/^(cfgDoc|cfgPn|fdl|comments|leak5|leak120|tfuRevNA|scuRevNA|tfu(Pn|Sn|Rev)|scu(Pn|Sn|Rev)|abm(Pn|Sn|Rev)|cool|coolOn|irT|sysH|swPn|swVer|swCfg)$/.test(k))return;r.v.out[k]=r.v.in[k];});save();render(true);toast('Copied');}break;}
+ case 'copyin':{const v=await ask('Copy “as received” values?','Every as-shipped setting is replaced with the as-received value. Then change only what is different.',[['no','Cancel'],['yes','Copy','pri']]);if(v==='yes'){Object.keys(r.v.in).forEach(k=>{if(/^(custIssues|obsIssues|cfgDoc|cfgPn|fdl|comments|leak5|leak120|tfuRevNA|scuRevNA|tfu(Pn|Sn|Rev)|scu(Pn|Sn|Rev)|abm(Pn|Sn|Rev)|cool|coolOn|irT|sysH|swPn|swVer|swCfg)$/.test(k))return;r.v.out[k]=r.v.in[k];});save();render(true);toast('Copied');}break;}
  case 'sameinv':{(r.tg.noScu?['tfu']:['tfu','scu']).forEach(k=>['Pn','Sn','Rev'].forEach(f=>{r.v.out[k+f]=r.v.in[k+f]||(f==='Rev'&&r.v.in[k+'RevNA']?'N/A':'');}));if(isHld(r))['Pn','Sn','Rev'].forEach(f=>r.v.out['abm'+f]=r.v.in['abm'+f]||'');save();render(true);break;}
  case 'sig':openSig(b.dataset.k);break;
  case 'sigclr':{r.sig[b.dataset.k].img='';save();render(true);break;}
@@ -1448,6 +1450,8 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  sect('INVENTORY','As received / as shipped');
  const iw=(CW-40)/6;const invR=k=>(k==='scu'&&r.tg.noScu)?[{t:'SCU',b:1},'N/A','N/A','N/A','N/A','N/A','N/A']:[{t:k.toUpperCase(),b:1},V(vi[k+'Pn']),V(vi[k+'Sn']),(k!=='abm'&&vi[k+'RevNA'])?'N/A':V(vi[k+'Rev']),V(vo[k+'Pn']),V(vo[k+'Sn']),V(vo[k+'Rev'])];
  table([{t:'',w:40},{t:'Rcvd Part Number',w:iw},{t:'Rcvd Serial Number',w:iw},{t:'Rcvd Rev',w:iw},{t:'Shipped Part Number',w:iw},{t:'Shipped Serial Number',w:iw},{t:'Shipped Rev',w:iw}],[invR('tfu'),invR('scu')].concat(isHld(r)?[invR('abm')]:[]));
+ {const ci=(vi.custIssues||'').trim(),oi=(vi.obsIssues||'').trim();sect('CUSTOMER REPORTED AND OBSERVED ISSUES');
+  table([{t:'Customer Reported Issues',w:CW/2},{t:'Observed Issues',w:CW/2}],[[{t:ci||'None recorded'},{t:oi||'None recorded'}]],{rh:28});}
  const LW=CW-50;const one=(l)=>[l.t,cellVal(r,l,'R')];
  sect('EXTERNAL INSPECTION',r.tg.incFault?'Unable to complete incoming checklist due to system fault':'');
  table([{t:'Item',w:LW},{t:'Result',w:50,m:1}],T.ext.map(l=>one(LBY[l[0]])));
@@ -1572,7 +1576,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='5e0a2f3b5d';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='b0c36d5bf0';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1700,5 +1704,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.30 · 12/10/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.31 · 12/10/2026</div>
 </body></html>
