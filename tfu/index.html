@@ -427,6 +427,15 @@ html[data-theme=dark] .zone{border-color:#2b3947}html[data-theme=dark] .chip.on{
 
 .zone.zoff{display:flex;align-items:center;gap:10px;min-height:44px;opacity:.5;background:repeating-linear-gradient(45deg,rgba(130,140,155,.12) 0 8px,transparent 8px 16px);font-size:15px}
 .zone.zoff span{color:var(--mut);font-weight:600}
+
+.big small{display:block;font-size:13px;font-weight:600;margin-top:3px;opacity:.9}
+button.intb{color:#c62828!important;border:2px solid #c62828!important;font-weight:900;letter-spacing:.02em}
+button.intb small{color:var(--ink);font-weight:500;letter-spacing:0}
+.intcard{border:2px solid #c62828!important}
+.intlab{color:#c62828;font-weight:900;font-size:18px;letter-spacing:.03em;margin-bottom:6px}
+.custlab{color:var(--blue);font-weight:800;font-size:16px;margin-bottom:6px}
+.intnote{color:#c62828;font-weight:700;margin:4px 0 0}
+@media screen{html[data-theme=dark] button.intb{color:#ff6b6b!important;border-color:#ff6b6b!important}html[data-theme=dark] .intlab,html[data-theme=dark] .intnote{color:#ff6b6b}html[data-theme=dark] .intcard{border-color:#ff6b6b!important}}
 </style></head><body>
 <div id="app"></div>
 <script id="logo" type="text/plain">data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABwAfMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooqC7u7eytJbm6mSGCJSzyO2FUDqSaAC7u4LK1lubqVIYIlLySO2FUDqSa+a/HPx01i71povC9ybPTocqspjUtOf7x3A4HoPz9s34q/FafxhcvpemPJFokTcdmuCP4m9vQfieenltAHef8Ll8ff9B9/wDvxH/8TR/wuXx9/wBB9/8AvxH/APE1wdFAHef8Ll8ff9B9/wDvxH/8TR/wuXx9/wBB9/8AvxH/APE1wdFAHef8Ll8ff9B9/wDvxH/8TR/wuXx9/wBB9/8AvxH/APE1wdaeg6BqPiXV4NM0u3M9zK2AB0Ud2Y9gPWgDvNA+I/xO8S6xBpel6vLNczHAAgjwo7sx28AetfSOmPJ4d0exg1/Whd388ixedIFTzJW6KigdP8MmuS0XRvDfwW8HS319Mr3bqPOnC/PO/aNB6eg/E147p/jnU/HPxi8P3t6xS3S/Rbe2B+WJd36k9zQB9P3N/aNe/wBlG7EN7LCZI0BAfbnBZc9cGvnv4geJfid4D1gwT69LNYSkm1uhbx4ceh+Xhh3FX/2gdSu9I8X+HL+wuJILqC3d45Izgg7hXWeEfF+hfF7wvNoWvQRLqIj/AH0HTdj/AJaxn1H6fSgDxT/hcvj7/oPv/wB+I/8A4mj/AIXL4+/6D7/9+I//AImqfxA+H+peBNYMFwDNYSkm1uwvEg9D6MO4rj6AO8/4XL4+/wCg+/8A34j/APiaP+Fy+Pv+g+//AH4j/wDia4OigDvP+Fy+Pv8AoPv/AN+I/wD4mj/hcvj7/oPv/wB+I/8A4muDooA9M0X44+MbHVYJ9Qvv7QtVb97bvGi7l74IAINfTXhnxLpnirRYdT0qcSwyD5l/ijburDsRXwzXU+B/HOp+BtZW8sWMkDkC4tmPySr/AEPoe1AH2tRWH4V8VaX4u0WPU9Lm3xtxJGeHiburDsa3KACiiigArD8ZzS2/gnXJoZHjljsZmR0JBUhDggjoa3KQgEEEAg9QaAPh0+MPE2f+Rh1X/wADJP8AGkPjDxMP+Zh1X/wMk/xr7f8As8H/ADxj/wC+RXxd8SQB8SfEIAwBfSYA+tAFI+L/ABMP+Zh1X/wMk/xr1j4Aa7q+q+NNQh1DVL27iXT2ZUnnZwD5iDOCevP6123wBijf4ZoXjRj9sl5Kg+lepLFGhykaqfUDFAHx/wCPPFPiC18fa9Bb65qUUMd7IqRpdOqqN3QAHisiHXvGlzF5sGq67LGTjck8rD8waX4if8lG8Q/9f8v/AKEa+ivgJ/yS62/6+pv/AEKgD53/ALX8df8AP/4h/wC/s1fV3giW6f4baTLdvM10bFTI0pO8tjuTzmupqG6/49Jv+ubfyoA+JJfGHiUTOB4g1UAMf+XyT/Gvr7wDPLdeANAnnleWaSwiZ5HYszEqMkk9TXxNN/r5P94/zr7V+HX/ACTnw7/2Dof/AEEUAdPXzn8f9d1fS/GVjDp+qXtpE1irFIJ2QE725wDX0ZXzH+0d/wAjxp//AGD1/wDQ3oA89t/Evi+7LC21nWpivUR3MrY/I1P/AGv46/5//EP/AH9mr0z9mr/kMa//ANe8X/oTV9F0AeUfAa51e58L6m2szXsswvcIbtmLBdi9N3bOa8q+L3iTXLD4m6tbWes6hbwIY9scVy6qP3angA4r6sr4/wDjT/yVfWfrF/6LWgDEg8QeMrpC9vq2uTKDgmO4lYA/gafB458ZaTc5XxBq0UqHlJbhyPxVjj8xXuP7N3/Imar/ANhA/wDotKvfHrwxa6j4Hl1lYUF7p7owlA+YxswUqT6c5/CgBnwj+K0vjGR9H1ny11WNN8cqDaJ1HXjsw68dvpXM/Hxdd0LWrHV9N1bULezvIzE6Q3LqiSL7A4GVP/jpryXwHqr6L480O+R9uy8jVz/sMdrf+Osa+qvid4a/4SrwFqNiibrmNPtFtxz5ic4H1GR+NAHi3wS8dan/AMJyNM1bU7q6g1CIxxi4nZ9sg+ZcZPGQCPxFfS1zcRWltLcTuEhiQu7HoqgZJr4R06+n0jVbW+gYrPbTLKh9GU5H8q+l/i343gHwmt5rKXD69GixgHkRsoZ/0+U/WgDwnXviD4h1fX7+/g1nUbaGednjhjuXVUXPAABxwMV9K+BtN1LSfhcH1O8up9RuLaS6keeVmdCy5VQSeMDH45r5w+F3hc+K/HlhZum60hb7Rc+nlpzg/U4X8a+vtWAGh3wAwBbSY/75NAHxT/wmHibP/Iw6r/4GSf416P8ABXx5qUfjqPTtW1S6urfUEMKfaJ2cLIOVxk8Z5H4ivHgMtj1rQlivvDmv7CTFe2M4II7OpyCPboaAPuuUnyXI4+U18Qz+MPEonkA8QaqAGPS8k9frX2R4f1qHxF4Vs9XgI2XduJCM/dbHK/gcj8K+HZ/+PiT/AHz/ADoA+5vDjvN4X0mSV2eR7KFmZjkklBkk18e6x4u8SR65qCJr+qKi3MgVRdyAAbjx1r7B8L/8ino3/XjB/wCi1r4l1v8A5D+o/wDX1L/6EaANeLXfG08Syxanr0kbdGSaYg/iDTv7X8df8/8A4h/7+zV9P/CD/kleg/8AXFv/AENq7igDM0BpX8OaW0xYym0iLlz8xbYM5980Vp0UAFFFQXl5b2NnLdXMyQwQqXkkc4CgdSaAC7vLextJbm6mSGCJS8kjnCqB1JNfLHxV+K0/jG5fTNMd4dFibjs1wR/E3t6D8T7J8VfirP4xun0zTHeHRYW4HRrlh/E3t6D8T7eXkknJoAKKKKACiiigAoorU8P+H9R8TaxBpemW7TXEx7dFHdmPYD1oANA8P6l4l1eDTNLtzNcSnAHZR3Zj2A9a+ntH0fw18FfBsl7fSq926/vpwP3lw/ZEHp6D8TSaTpHhr4KeDJLy9lV7x1HnTAfvLiTsiD09vxNfOnjbxvqnjfW2vr5ykK5W3tlPyQr6D1Pqe9AC+N/HGp+ONaa+vnKQpkW9sp+WJf6n1PenfDb/AJKT4d/6/o/51y1dT8Nv+Sk+Hf8Ar+j/AJ0Aej/tKf8AIe0L/r1k/wDQhXjWnajd6VqEF9ZXEkFzA26ORDypr2X9pT/kPaF/16yf+hCvD6APqXwj4v0L4v8AhibQdegiXURH++h6b8dJYj2I647e4rwr4gfD/UfAmsGCcGaxlJNtdAcSD0Pow7iuZ07UbvS7+C9srh7e4gffHIhwVNfTPhDxhofxe8MTeH9fhjXUgn72Lpvx/wAtYz2I9O30oA+XKK7D4gfD/UfAmsm3nBmsZSTbXQHEg9D6MO4rj6ACiiigAooooA6XwX411TwTrSX+nyFkYgT27H5Jl9D7+h7V9deEfF+l+MdFTUtNmyOBLCx+eFv7rD+veviCuh8IeMNU8G60mo6dL6CaFj8kyf3WH9e1AH29RXN+DPGml+NdFXUNPkwwws9ux+eF/Q+3oe9dJQAUUUUAFfFXxK/5KV4i/wCv6T+dfatfFXxK/wCSleIv+v6T+dAH0H+z/wD8kxT/AK/Jf6V6lXlv7P8A/wAkxT/r8l/pXqVAHxN8RP8Ako3iH/r/AJf/AEI1o+Gfip4o8J6Kml6VcW6WqOzgSQBzljk8ms74if8AJRvEP/X/AC/+hGvcPgt4Q8O6z8Ore71LRbG7uWuJVMs0IZiAeBk0Aeb/APC+/HWf+Puz/wDAVa+pi5k0tnY5Zocn/vmsT/hXfg3/AKFnS/8AwGWt+4UJYyqowBGQB+FAHwVN/r5P94/zr7V+HX/JOfDv/YOh/wDQRXxVN/r5P94/zr7V+HX/ACTnw7/2Dof/AEEUAdPXzH+0d/yPGn/9g9f/AEN6+nK+Y/2jv+R40/8A7B6/+hvQBwHhHxvrXgma5m0WWKN7lQsnmRB8gEkdfrXVf8L78d/8/dn/AOAq1q/ADQNJ17VNaj1bTra9SKGMxrPGGCksc4zXu3/Cu/Bv/Qs6X/4DLQBW+GPiC/8AFHgOx1bU3R7uZpA5RAo+V2A4HsBXzd8af+Sr6z9Yv/Ra19badptlpNklnp9rFa2yZ2xRLtUZOTgfWvkn40/8lX1n6xf+i1oA9Z/Zu/5EzVf+wgf/AEWldp8WFDfC3xAD2ts/+PCuL/Zu/wCRM1X/ALCB/wDRaV2HxenWD4V68W/ihVB+LqKAPkDT2KanasOqzIR+Yr70T5owT3FfBmmxmXVrOMDJedFAHuwr7zQYQD0GKAPjr4seGD4X+IF9bxx7bW5P2q3442vnI/Bgw/CuZv8AXL7UdM03T7iUtb6cjpbr6BmLH9T+QFfQ/wC0RoEV34Us9bGFnsZxET/eR+MfgQPzNfPHh/SzrniHTtKD7DeXMcG/+7uYDP60AfR37P8A4W/srwnNrdxHi41Nv3eRyIV4H5nJ/KvUtX/5Al//ANe8n/oJqWxsoNOsLeytYxHb28axRoOygYAqLV/+QLf/APXvJ/6CaAPg9f8AWD616z8dPDf9n6vpeuwpiHUbRFkIH/LVFA/Vdv5GvJl++PrX1x8TfDX/AAknwpljjj3XVnbpdw8c5RckD6ruFAHH/s9+JvtOhal4dmf57XNxACf4G4Yfg2D/AMCr55n/AOPiT/fP866b4d+Iz4V8a2GoOxW3ZjDcD/pm42kn6ZB/CuZn5nkI5BY/zoA+5fC//Ip6N/14wf8Aota+Jdb/AOQ/qP8A19S/+hGvtrwv/wAino3/AF4wf+i1r4l1v/kP6j/19S/+hGgDrtC+MHi7w7ottpOn3NslpbKVjD26sQCSev41uaV8cvG93rFjbS3doY5riONwLVQcFgDXqPwu8FeGNT+G+jXl9oOn3FzLExeWWBWZjvYcmuyi+H/hCGVJYvDemJIjBlZbdQQR0NAHQ80UuKKAIbu7t7G0lurqZIbeFS8kjnAUDqTXyv8AFX4q3HjG7fTNMd4dEhfgdGuCP4m9vQfifb0f4paB8RfGlydO03T44NEibIU3cYa4I/ibnp6D+vTzH/hRPj3/AKBtv/4Fx/40AebUV6T/AMKI8e/9A23/APAuP/Gj/hRHj3/oG2//AIFx/wCNAHm1Fek/8KI8e/8AQNt//AuP/Gj/AIUR49/6Btv/AOBcf+NAHm1Fek/8KI8e/wDQNt//AALj/wAacnwH8dl1DafbKCcbjdJgfkaAOI8P+H9R8TazBpel27TXMx49FHdmPYD1r6d0rSfDXwT8GSXt5Isl7IoEs2P3lxJ2RB2H/wCs0aZpfhr4JeDHu7uVZb2QASy4/eXMnZEHYf8A6zXzl408a6p421t7/UJMRrlYLdT8kK+g9/U96AHeNvG2qeN9be/v32xLlbe3U/JCnoPf1Pf8q5miigArqfht/wAlJ8O/9f0f865aup+G3/JSfDv/AF/R/wA6APR/2lP+Q9oX/XrJ/wChCvD69w/aU/5D2hf9esn/AKEK8PoAKtafqF3pd9De2U7wXMLh45EOCpqrRQB9ReEPGGh/F3wzN4f8QQxDU1T95GOPMx0ljPYj07fSvC/H3gDUvAmsm2uA01lKSba6A4kX0Pow7iuasL+60y9hvLKd4LmFw8cqHDKRX0v4Q8YaH8XfDUvh3xFDENTCfvIxx5mOksZ7MO47fSgD5for1XVfgF4vt9Tni02KC8tFb91OZ0QsvbIJ4NU/+FEePf8AoG2//gXH/jQB5tRXpP8Awojx7/0Dbf8A8C4/8aP+FEePf+gbb/8AgXH/AI0AebUV6T/wojx7/wBA23/8C4/8aP8AhRHj3/oG2/8A4Fx/40Acn4U8V6p4Q1qPUtMm2uvEkbfclXurD0/lX114I8caX440Zb2xcJMgAuLZj88Tf1Hoe9fOP/CiPHv/AEDbf/wLj/xrZ8NfDD4oeE9Zh1PS7SCOWPhlN3GVkXurDPINAH07RVLS7i8uNOgkv7L7HdMv72DzA4Ru+GHBFXaACvir4lf8lK8Rf9f0n86+1a+f/FnwH17X/Fmqatb6lp8cN3cNKiSF9wBPfC0Add+z/wD8kxT/AK/Jf6V6lXG/DLwjeeCfCK6RfTwzTCd5d8OduGx6geldlQB8TfET/ko3iH/r/l/9CNev/CL4keFfDPgKDTdX1QW90s8rmPynbgnjkAiq/ij4C6/rvinVNVg1PTkiu7l5kVy+4AnODhayP+GcPEn/AEFtL/OT/wCJoA9a/wCF0+Af+g6P/AeT/wCJrqrDWLHX/D39p6bP59pPG5jk2kZxkHg89Qa+e/8AhnDxJ/0FtL/OT/4mvcvBHhu58M+BLLQbqWKS4gjdGePO07mYjGee9AHxVN/r5P8AeP8AOvpLwh8a/B+i+D9I0y7mvBcWtpHDIFtyRuVQDg5rkn/Zy8SPIzDVtM5JPV//AImm/wDDOHiT/oLaX+cn/wATQB6lp3xv8G6rqdpp1rNeG4upkgiDWxA3MQBk59TXlX7Rv/I8ad/2D1/9DetXw98AfEGj+JdK1ObU9OeKzvIrh1QvlgjhiB8vXiup+Knwo1fx54htdRsL2zgjhthCVnLZJDMc8A+tAHm3wP8AF+h+EdS1ebW70WqXEMaxnYzbiCSegPrXtH/C6fAP/QdH/gPJ/wDE15L/AMM4eJP+gtpf5yf/ABNH/DOHiT/oLaX+cn/xNAHvfhrxjoXi+O4fRL4XS2xUSny2XaWzj7wHoa+XfjT/AMlX1n6xf+i1r3j4SfDzUfh/barFqF1bXBvHiZDAW42hs5yB/erk/H3wU1zxb40v9atNQsIYbgptSUvuGFC84HtQBj/BPx94a8JeGdQtNa1EW08t55qKY3bK7FGeAe4NRfGH4s6V4n0VNB0B5JoHlElxOyFAwXkKAeevJPsKr/8ADOHiT/oLaX+cn/xNXLD9m3VGnX+0NetIos8/Z4mdj+eBQBwvwn8OTeI/iFpiLGTb2kou52xwqocgH6sAPxr7GFc54P8ABGjeCdMNnpULbnIM08hzJKR3J/oOK6SgDzP49f8AJLbr/r5h/wDQq+cPh7/yUbw3/wBhKD/0MV9W/Enwrd+M/B02jWU8MM0ksbh5s7cKc9ga8q8MfAXX9D8VaTqs+p6c8VndxzuiF9zBWBIGV68UAfQdUtX/AOQLf/8AXvJ/6Cau1XvoGudPubdCA0sTICegJBFAHwUv3x9a+8tPAbSbVSAQYEBB7/KK+ch+zj4kDA/2tpnB9X/+Jr6StImgs4YWILRxqpI9higD4s+IHhw+FfG+p6UFKwpKXg9425X9Dj8K5nOa+qviv8Kbnx1qNhf6bc21tcxRmKYz7sOucr0B6Zb8687/AOGcPEn/AEFtL/OT/wCJoA+g/C//ACKejf8AXjB/6LWviXW/+Q/qP/X1L/6Ea+4dItJNO0SwspCrPbW0cTFehKqAcflXz9qH7PHiK81K6uU1XTAs0zyAEvkAkn+7QB0/w3+KXg/Qvh/pGmajq4hu4I2WSPyXO0lmPUDHeuq/4XT4B/6Do/8AAeT/AOJryX/hnDxJ/wBBbS/zk/8AiaP+GcPEn/QW0v8AOT/4mgD6P0/ULfVNPt7+zk8y2uIxJE+MblIyDzRVLwxpcuieF9L0ud0eW0tkhdkztJUYyKKANeiiigAooooAKKKKACiiigD5O+PF9dXHxNvLSWd3gtoohDGT8sYaNWOB7k15jXo3xz/5Kzqv/XOD/wBFLXnNABRRRQAV1Pw2/wCSk+Hf+v6P+dctXU/Db/kpPh3/AK/o/wCdAHo/7Sn/ACHtC/69ZP8A0IV4fXuH7Sn/ACHtC/69ZP8A0IV4fQAUUUUAFdL8PWZfiL4c2sVJ1KAEg9i4BH5VzVdJ8Pv+Si+G/wDsJ2//AKMWgD7booooAKKKKACiiigAooooAKKKO1ABRXhPxN+L/iPwf42udH06Kxa2jjjdTNEWbLLk8hhXH/8ADQ3jL/nhpf8A34b/AOKoA+pqK+Wf+GhvGX/PDS/+/Df/ABVeuaz461aw+C9r4uhS2OoywQyMrIfLy7AHjPv60AelUV82eHfjt4s1bxLpmnXEOnCG6uo4XKQsDtZgDj5vevpMdKACijtXzJrfx48Yafr2o2UC6d5VvcyRJutyThWIGfm9qAPpuiuL+FvijUPF/gqLV9TEIuXnkQ+Sm1cKcDjJrxrWPj34tsNbv7OGHTTHBcyRIWhbOFYgZ+b2oA+maK+Wf+GhvGX/ADw0v/vw3/xVXtL/AGi/EEV2h1PTLG5tyfmEIaNwPYkkfpQB9MUVkeGvEen+KtCt9W0yQvbzDowwyMOqsOxFa9ABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAfI3xz/AOSs6r/1zg/9FLXnNejfHP8A5Kzqv/XOD/0Utec0AFFFFABXrXwX+Hmp6x4gs/EcwNtpljMJEkYczuP4VHp6n8Po34U/CKfxXNHrGtRvDoqNlEPDXRHYei+p79vUfUVtawWdtHbW0KQwRKFSNFwqgdABQB5J8cPh/qXimwtdX0r99cafGyvagfNIhOcr6kenevmFlKsVYEEHBBr7+rxL4ufB5dXWfxD4cgC34y9zaIMCf1ZR/f8Abv8AXqAfNtFOdGR2VlKsDggjBBptABXSfD7/AJKL4b/7Cdv/AOjFrm66T4ff8lF8N/8AYTt//Ri0AfbdFFFABRRRQAUUUUAFFFFABRRRQB8lfHf/AJKpe/8AXCH/ANAFdP8AAjwf4f8AE2laxLrWlwXrwzxrGZM/KCpz0Ncx8d/+SqXv/XCH/wBAFW/hN8T9J8AafqVvqNne3DXUqOhtwpAABHO5h60Ae8f8Ko8C/wDQtWf/AI9/jWF8Y7C20v4N3ljZQrDawGBIo16KokXAFZP/AA0h4Y/6BOr/APfEf/xda3xhvY9S+C1xfRKyx3K20yq3UBmUjPvzQB82+Cf+R60H/r/h/wDQxX3DXw94J/5HrQf+v+H/ANDFfcNABXwt4p/5G7Wv+v8An/8ARjV9018LeKf+Ru1r/r/n/wDRjUAfTfwD/wCSXW//AF9Tf+hV8xeJf+Rq1f8A6/Zv/QzX078A/wDkl1v/ANfU3/oVfMXiX/katX/6/Zv/AEM0AfQ/wv8Ah54T1z4caXf6joltcXUyv5krFgzYdh2PoK8a+KnhS18HeOLjTbDcLN40nhVjkoGzxn2INerfDj4seEfDfw903TNSv5UvLdX3xpbu3V2IwQMdCK8f+IHio+N/GV1q0MLpC+2K3jb7wRRgZ9zyfxoA9a/ZqvpXsfEFgxJhilhmUejOGB/9AFe815V8CvB154Z8LXF7qMLQ3epSK4iYYZY1Hy5HYnLHHoRXqtABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAfI3xz/AOSs6r/1zg/9FLXnNejfHP8A5Kzqv/XOD/0UtedAZPSgAAr2P4T/AAek8QNDrviCFo9KB3Q27cNc+59E/nV34S/B1tSMHiDxLAVsuHtrNxgzejP6L6Dv9Ov0YiLGgRFCqBgADgCgBIoo4IkihjWONAFVFGAoHQAU+iigAooooA8Z+LfwhTXUm1/w/CqakoLXFsowLj1I/wBv+f16/NMsTxStHIjI6EhlYYII9a+/K8e+LXwij8Rxy65oMQj1ZRumgXhbkf0f+dAHzDXSfD7/AJKL4b/7Cdv/AOjFrn5oZIJnhljZJEYqysMEEdQRXQfD7/kovhv/ALCdv/6MWgD7booooAKKKKACiiigAooooAKKKKAPkr47/wDJVL3/AK4Q/wDoAqT4W/C20+INhqNxcanNZm0lRAI4w27IJ7n2qP48f8lUvf8ArhD/AOgCvQ/2av8AkCa9/wBfMX/oJoAT/hmrTP8AoYrv/wAB1/xro/i/ZDTfgpPYK5dbZLaEMRgsFZRn9K9Qrzn45f8AJKdS/wCukP8A6MFAHzJ4J/5HrQf+v+H/ANDFfcNfDng10i8baHJI6oi30JZmOABvHJNfaX/CQaL/ANBew/8AAlP8aANGvhbxT/yN2tf9f8//AKMavt621TT72Qx2l9bTuBkrFMrED1wDXxD4p/5G7Wv+v+f/ANGNQB9N/AP/AJJdb/8AX1N/6FXzF4l/5GrV/wDr9m/9DNfTvwD/AOSXW/8A19Tf+hV8xeJf+Rq1f/r9m/8AQzQB3vhj4Jax4p8K2uuWWp2Ua3IYpDKGBGGI5IB9K5OT/hIPh14pltzi01G1YZJRZAe4IyCMH1r6d+DP/JKNF/3ZP/RjV4x+0Qip8RbcqAC+nRlvf53FAHs/wq8eP478NPcXMaR39pJ5VwEGFbjIYDtnnj1Brva8A/ZofK+JEz0Nucf9/K9/oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD5H+OIz8WtUH/TOD/wBFLXb/AAl+DYYweIfE9v8ALw9rYyDr6O4/kv516GfhpYX/AMSr7xZquy5z5X2S3IyqFUUb29TkcD8fp3oGBigAACjA6CloooAKKKKACiiigAooooA8j+LHwkh8URSazokSx6yi5kjHC3QHr6P6Hv0NeCeB7eW1+Jvh+CeN45o9VgV0cYZSJBkEdq+164LxR8NbDWPFej+JrPZbalZXkM05AwtwisCc/wC0AOD+B9gDvaKKKACiiigAooooAKKKKACg9KKKAPmb4y+DvEms/Ea7vdN0LULu2aGICWGBmUkKAeQK7j4A6Bq+g6RrUerabdWLyzxtGtxEULAKckZr2GigArhPjDpl9q/w21Cy060murl3iKxQoWY4cE8D2ru6KAPij/hXPjP/AKFfVv8AwFf/AAo/4V140/6FbVv/AAFf/CvteigD56+BHhXxBoXjK+udV0a9soXsGRXuIWRS3mIcZPfg/lXnviPwF4uuPE+qzQ+GtWkikvJnR1tHIYFyQQcdK+x6KAPPPgtpd/o/w7gs9Ssp7O4W4lYxTxlGAJ4ODXz54g+H/i+48R6pND4a1SSOS7lZHW2YhlLkgjivsaigDi/hRp95pXw30my1C1ltrqJX3xSoVZcuxGQfY15h8ePBuva14tsb/SdKu76I2Yic28RfYVdjzj/er6DooA8I+AWga94e1fWY9W0e+sormCMo9xCyKWVjxkjr81e70UUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//2Q==</script>
@@ -1048,7 +1057,7 @@ const SET=[
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.27 · 12/10/2026', REVNUM='2.27';
+const CREDIT='TSC Digital Inspection Site · Rev 2.28 · 12/10/2026', REVNUM='2.28';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1123,10 +1132,15 @@ function modelLabel(r){return (T.models.find(m=>m.id===r.model)||{label:r.model}
 /* ---------- UI (same look and controls as the LVSS checksheets) ---------- */
 const LOGO=(document.getElementById('logo')||{}).textContent||'';
 const secOf=l=>l.kind==='ext'||l.kind==='flag'?'ext':l.kind==='int'?'int':l.kind==='leak'?'leak':l.kind==='ft'?l.blk:l.kind==='fin'?'fin':'hld';
-const SECS=[{id:'ext',t:'External inspection'}]
- .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,cols:[['TFU',T.stages],['SCU',T.stages]]})))
- .concat([{id:'int',t:'Internal inspection',cols:[['TFU',['After']],['SCU',['After']]]},{id:'leak',t:'TFU leak check'},{id:'fin',t:'Final inspection',cols:[['',['OUT','Final']]]},{id:'hld',t:'HLD appendix',cols:[['',T.stages]]}]);
-const STEPS=['Info','Inspect','Settings','Punch List','Report'];
+/* incoming = INC boxes (and external inspection); outgoing = OUT + Final boxes, internal inspection, leak check, final inspection */
+const phaseOf=(l,c)=>(l.kind==='ext'||l.kind==='flag')?'in':(l.kind==='ft'||l.kind==='hldt')?(c.stage===0?'in':'out'):'out';
+const SECS_IN=[{id:'ext',t:'External inspection',ph:'in'}]
+ .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,ph:'in',cols:[['TFU',['INC']],['SCU',['INC']]]})))
+ .concat([{id:'hld',t:'HLD appendix',ph:'in',cols:[['',['INC']]]}]);
+const SECS_OUT=T.blocks.map(b=>({id:b.id,t:b.t,blk:b,ph:'out',cols:[['TFU',['OUT','Final']],['SCU',['OUT','Final']]]}))
+ .concat([{id:'int',t:'Internal inspection',ph:'out',cols:[['TFU',['After']],['SCU',['After']]]},{id:'leak',t:'TFU leak check',ph:'out'},{id:'fin',t:'Final inspection',ph:'out',cols:[['',['OUT','Final']]]},{id:'hld',t:'HLD appendix',ph:'out',cols:[['',['OUT','Final']]]}]);
+const secsOf=ph=>ph==='in'?SECS_IN:SECS_OUT;
+const STEPS=['Info','Incoming','Outgoing','Settings','Punch List','Report'];
 function credit(){return '<div class="credit" style="margin:18px 0 26px;text-align:center;font-size:11px;color:#9aa3b0">'+esc(CREDIT)+'</div>';}
 function getPath(p){return p.split('.').reduce((o,k)=>o&&o[k],S.rec);}
 function setPath(o,p,v){const k=p.split('.');for(let i=0;i<k.length-1;i++){o=o[k[i]]||(o[k[i]]={});}o[k[k.length-1]]=v;}
@@ -1139,8 +1153,8 @@ const chk=(path,label)=>swt(!!getPath(path),'chk',path,label);
 function phIds(own){const r=S.rec;if(own==='hdr')return r.hp;const x=stOf(r,own);return x.ph||(x.ph=[]);}
 function savedTxt(){return savedAt?'✓ Saved '+new Date(savedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'✓ Saved';}
 function topbar(title,sub,form){return '<div class="top"><div class="bar"><img alt="Teledyne FLIR" src="'+LOGO+'"><div class="brand">'+esc(title)+'<small id="subT">'+esc(sub)+'</small></div>'+
- (form?'<button id="saveInd" class="save" data-act="savenow" style="color:#1b8a3a">'+savedTxt()+'</button><button class="cmpl" data-act="step" data-s="4">✔ Complete report</button><button data-act="home">Forms list</button>':'<a href="../" class="homelnk">⌂ All forms</a>')+'</div>';}
-function stepDone(r,i){if(i===0)return !!(r.hdr.rma&&r.v.in.tfuSn);if(i===1){const c=counts(r);return c.tot&&!c.todo;}if(i===4)return !!r.done;return false;}
+ (form?'<button id="saveInd" class="save" data-act="savenow" style="color:#1b8a3a">'+savedTxt()+'</button><button class="cmpl" data-act="step" data-s="5">✔ Complete report</button><button data-act="home">Forms list</button>':'<a href="../" class="homelnk">⌂ All forms</a>')+'</div>';}
+function stepDone(r,i){if(i===0)return !!(r.hdr.rma&&r.v.in.tfuSn);if(i===1||i===2){const ph=i===1?'in':'out',c=counts(r,(l,cl)=>phaseOf(l,cl)===ph);return c.tot&&!c.todo;}if(i===5)return !!r.done;return false;}
 
 /* ---------- home ---------- */
 function stageProg(r,st){const c=counts(r,(l,cl)=>cl.stage===st&&(l.kind==='ft'||l.kind==='hldt'||l.kind==='fin'));return (c.tot-c.todo)+'/'+c.tot;}
@@ -1159,7 +1173,7 @@ function homeHtml(){const q=(S.q||'').trim().toLowerCase();let list=Object.value
 /* ---------- form ---------- */
 function formHtml(){const r=S.rec;
  let h=topbar(r.hdr.rma?'RMA '+r.hdr.rma:'TFU / Camera',(r.v.in.tfuSn?'TFU S/N '+r.v.in.tfuSn+' · ':'')+'Star SAFIRE '+modelLabel(r),true)+'<div class="steps">'+STEPS.map((t,i)=>'<button data-act="step" data-s="'+i+'" class="'+(i===S.tab?'on ':'')+(stepDone(r,i)?'dn':'')+'">'+(i+1)+'. '+t+'</button>').join('')+'</div></div><div class="wrap" id="body">';
- h+=[infoHtml,inspectHtml,settingsHtml,punchHtml,reportHtml][S.tab]();
+ h+=[infoHtml,incomingHtml,outgoingHtml,settingsHtml,punchHtml,reportHtml][S.tab]();
  return h+credit()+'</div>';}
 function navBtns(prev,next){return '<div class="nav2">'+(prev?'<button data-act="step" data-s="'+(S.tab-1)+'">← Previous: '+prev+'</button>':'')+(next?'<button class="pri" data-act="step" data-s="'+(S.tab+1)+'">Next: '+next+' →</button>':'')+'</div>';}
 /* 1. Info */
@@ -1170,54 +1184,61 @@ function infoHtml(){const r=S.rec;let h='';
  h+='<div class="card"><h3>Functional inspection</h3>'+tgl('noPower','Unable to apply power, information not obtainable')+(r.tg.noPower?'':'<div class="grid" style="margin-top:8px">'+sysVals('in')+'</div><div class="grid">'+yn('v.in.cfgDoc','Configuration settings document?')+(r.v.in.cfgDoc==='Yes'?inp('v.in.cfgPn','If yes, part number'):'')+yn('v.in.fdl','Fault Data Log archived')+'</div>')+'</div>';
  h+='<div class="card"><h3>Incoming comments</h3>'+tgl('incFault','Unable to complete incoming checklist due to system fault')+'<textarea data-k="v.in.comments" placeholder="Damage, missing items, customer complaint…" style="margin-top:8px">'+esc(r.v.in.comments||'')+'</textarea></div>';
  h+='<p class="muted">No field is to be left blank: open fields show <span class="wtxt">orange</span>, but nothing stops you from moving on.</p>';
- return h+navBtns('','Inspect');}
-/* 2. Inspect: one section at a time, like the LVSS checksheets */
-function secCounts(r,sid){return counts(r,l=>secOf(l)===sid);}
-function secLabel(r,s,i){const c=secCounts(r,s.id);const ni=s.blk&&s.blk.ni&&r.tg['ni_'+s.blk.id];if(s.id==='hld'&&!isHld(r))return (i+1)+'. '+s.t+'  ·  NOT HLD';return (i+1)+'. '+s.t+'  ·  '+(ni?'not installed':(c.tot-c.todo)+'/'+c.tot+(c.x?' · '+c.x+' fail':''));}
-function inspectHtml(){const r=S.rec,si=Math.min(S.sec||0,SECS.length-1),s=SECS[si];let n=0;
- let h='<p class="muted" style="margin:0 0 8px">Tap the box: 1 = Pass ✓, 2 = Fail ✗, 3 = N/A, 4 = blank. Tap again any time to change it. Grey boxes are not recorded at that stage (greyed on the paper form).</p>';
- h+='<div class="jump"><label class="f" for="secJump">Jump to section</label><select id="secJump">'+SECS.map((x,i)=>'<option value="'+i+'"'+(i===si?' selected':'')+'>'+esc(secLabel(r,x,i))+'</option>').join('')+'</select></div>';
+ return h+navBtns('','Incoming');}
+/* 2 + 3. Incoming and Outgoing: one section at a time, like the LVSS checksheets */
+function secCounts(r,s){return counts(r,(l,c)=>secOf(l)===s.id&&phaseOf(l,c)===s.ph);}
+function secLabel(r,s,i){const c=secCounts(r,s);const ni=s.blk&&s.blk.ni&&r.tg['ni_'+s.blk.id];if(s.id==='hld'&&!isHld(r))return (i+1)+'. '+s.t+'  ·  NOT HLD';return (i+1)+'. '+s.t+'  ·  '+(ni?'not installed':(c.tot-c.todo)+'/'+c.tot+(c.x?' · '+c.x+' fail':''));}
+const shows=(l,ph)=>l.cells.some(c=>phaseOf(l,c)===ph)||(l.kind==='ft'&&false);
+function phaseHtml(ph){const r=S.rec,L=secsOf(ph),si=Math.min(S.sec||0,L.length-1),s=L[si];let n=0;const it=(l,num)=>shows(l,ph)?itemHtml(l,num,ph):'';
+ let h='<div class="secn" style="background:none;padding:0 0 4px"><b>'+(ph==='in'?'Incoming checks':'Outgoing checks')+'</b> – '+(ph==='in'?'as the unit arrives (INC boxes).':'after the repair (OUT and Final boxes), then internal inspection, leak check and final inspection.')+'</div>';
+ h+='<p class="muted" style="margin:0 0 8px">Tap the box: 1 = Pass ✓, 2 = Fail ✗, 3 = N/A, 4 = blank. Tap again any time to change it. Grey boxes are not recorded at that stage (greyed on the paper form).</p>';
+ h+='<div class="jump"><label class="f" for="secJump">Jump to section</label><select id="secJump">'+L.map((x,i)=>'<option value="'+i+'"'+(i===si?' selected':'')+'>'+esc(secLabel(r,x,i))+'</option>').join('')+'</select></div>';
  h+='<div class="secb">';
- if(s.id==='ext'){T.ext.forEach(l=>h+=itemHtml(LBY[l[0]],++n));h+='<div class="sub">Check if it applies</div>';T.flags.forEach(l=>h+=flagHtml(l,++n));}
- else if(s.id==='int'){h+='<div class="secn">Performed after repair, before any final cover installation.<div>'+tgl('intNR','Internal inspection not required – covers not removed')+'</div></div>'+colHead(s);T.int.forEach(l=>h+=itemHtml(LBY[l[0]],++n));if(!r.tg.intNR)h+='<div class="card" style="margin-top:10px">'+sigBlock('ii')+'</div>';}
- else if(s.id==='leak'){h+='<div class="secn">Refer to TP95001250-PRG. Prior to the final checklist; repeat if covers are removed. Purge 60 minutes, then record the pressure at 5 and 120 minutes.</div><div class="card"><div class="grid">'+inp('v.in.leak5','Pressure at 5 min',{u:'PSI',num:1})+inp('v.in.leak120','Pressure at 120 min',{u:'PSI',num:1})+'<div class="fld"><label class="f">Differential</label><div class="calc" id="leakD">'+diff(r.v.in.leak5,r.v.in.leak120)+'</div></div></div></div>'+itemHtml(LBY.leak,++n);}
+ if(s.id==='ext'){T.ext.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));h+='<div class="sub">Check if it applies</div>';T.flags.forEach(l=>h+=flagHtml(l,++n));}
+ else if(s.id==='int'){h+='<div class="secn">Performed after repair, before any final cover installation.<div>'+tgl('intNR','Internal inspection not required – covers not removed')+'</div></div>'+colHead(s);T.int.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));if(!r.tg.intNR)h+='<div class="card" style="margin-top:10px">'+sigBlock('ii')+'</div>';}
+ else if(s.id==='leak'){h+='<div class="secn">Refer to TP95001250-PRG. Prior to the final checklist; repeat if covers are removed. Purge 60 minutes, then record the pressure at 5 and 120 minutes.</div><div class="card"><div class="grid">'+inp('v.in.leak5','Pressure at 5 min',{u:'PSI',num:1})+inp('v.in.leak120','Pressure at 120 min',{u:'PSI',num:1})+'<div class="fld"><label class="f">Differential</label><div class="calc" id="leakD">'+diff(r.v.in.leak5,r.v.in.leak120)+'</div></div></div></div>'+itemHtml(LBY.leak,++n,ph);}
  else if(s.blk){const b=s.blk;if(b.ni)h+='<div class="secn">'+tgl('ni_'+b.id,b.ni)+(b.subs&&!r.tg['ni_'+b.id]?b.subs.map(x=>tgl('ni_'+x[0],x[1])).join(''):'')+'</div>';
-  h+=colHead(s);b.lines.forEach(l=>h+=itemHtml(LBY[l[0]],++n));if(b.id==='las'&&!r.tg.ni_las)h+='<div class="card" style="margin-top:10px">'+sigBlock('lf')+'</div>';}
- else if(s.id==='fin'){h+='<div class="secn">Completed by the tech doing the final check.</div>'+colHead(s);T.fin.forEach(l=>h+=itemHtml(LBY[l[0]],++n));h+='<div class="card" style="margin-top:10px">'+sigBlock('fi')+'</div>';}
+  h+=colHead(s);b.lines.forEach(l=>{++n;h+=it(LBY[l[0]],n);});if(ph==='out'&&b.id==='las'&&!r.tg.ni_las)h+='<div class="card" style="margin-top:10px">'+sigBlock('lf')+'</div>';}
+ else if(s.id==='fin'){h+='<div class="secn">Completed by the tech doing the final check.</div>'+colHead(s);T.fin.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));h+='<div class="card" style="margin-top:10px">'+sigBlock('fi')+'</div>';}
  else if(s.id==='hld'){if(!isHld(r))h+='<div class="card"><h3>NOT HLD</h3><p class="muted">This unit is a 380-HD, so the report prints the HLD appendix as “NOT HLD”.</p><button data-act="model" data-v="hld">This is a 380-HLD</button></div>';
-  else{h+='<div class="card"><h3>ABM inventory as received</h3>'+invRow('in','abm','ABM',false)+'</div><div class="card"><h3>ABM leak check</h3><div class="grid">'+inp('v.hld.abm5','Pressure after 5 minutes',{u:'PSI',num:1})+inp('v.hld.abm120','Pressure after 120 minutes',{u:'PSI',num:1})+'<div class="fld"><label class="f">Differential</label><div class="calc" id="abmD">'+diff(r.v.hld.abm5,r.v.hld.abm120)+'</div></div></div></div>'+itemHtml(LBY.abmleak,++n);
-   h+='<div class="sub">HLD specific tests</div>'+colHead(s);T.hldt.forEach(l=>h+=itemHtml(LBY[l[0]],++n));
+  else if(ph==='in'){h+='<div class="card"><h3>ABM inventory as received</h3>'+invRow('in','abm','ABM',false)+'</div><div class="sub">HLD specific tests</div>'+colHead(s);T.hldt.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));}
+  else{h+='<div class="card"><h3>ABM leak check</h3><div class="grid">'+inp('v.hld.abm5','Pressure after 5 minutes',{u:'PSI',num:1})+inp('v.hld.abm120','Pressure after 120 minutes',{u:'PSI',num:1})+'<div class="fld"><label class="f">Differential</label><div class="calc" id="abmD">'+diff(r.v.hld.abm5,r.v.hld.abm120)+'</div></div></div></div>'+itemHtml(LBY.abmleak,++n,ph);
+   h+='<div class="sub">HLD specific tests</div>'+colHead(s);T.hldt.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));
    h+='<div class="card" style="margin-top:10px"><h3>HLD system settings <span class="muted">· * Factory Menu required</span></h3><b>Mechanical Alignment Correction *</b><div class="grid">'+['ir','eo'].map(x=>['az','el'].map(a=>inp('v.hld.mac'+x+a,(x==='ir'?'IR':'EO')+' NFOV/SNFOV '+a.toUpperCase()+' Correction',{u:'µRad',num:1})).join('')).join('')+'</div>'+
     '<div class="fovr"><b>ABS Gimbal Position *</b><div class="grid">'+[['oaz','Outer AZ Position'],['oel','Outer EL Position'],['iaz','Inner AZ Position'],['iel','Inner EL Position']].map(z=>inp('v.hld.abs'+z[0],z[1],{u:'°',num:1})).join('')+'</div></div>'+
     '<div class="fovr"><b>Manual Boresight *</b>'+['WFOV','MFOV','NFOV/SNFOV','UNFOV'].map((f,i)=>'<div style="margin-top:6px"><span class="muted">'+f+'</span><div class="grid4">'+[['irh','IR H'],['irv','IR V'],['eoh','EO H'],['eov','EO V']].map(z=>inp('v.hld.mb'+i+z[0],z[1],{num:1})).join('')+'</div></div>').join('')+'</div></div>';}}
- h+='</div><div class="nav2">'+(si>0?'<button data-act="sec" data-i="'+(si-1)+'">← Previous section</button>':'<button data-act="step" data-s="0">← Previous: Info</button>')+(si<SECS.length-1?'<button class="pri" data-act="sec" data-i="'+(si+1)+'">Section done → next</button>':'<button class="pri" data-act="step" data-s="2">Next: Settings →</button>')+'</div>';
+ const prevStep=S.tab-1,nextStep=S.tab+1;
+ h+='</div><div class="nav2">'+(si>0?'<button data-act="sec" data-i="'+(si-1)+'">← Previous section</button>':'<button data-act="step" data-s="'+prevStep+'">← Previous: '+STEPS[prevStep]+'</button>')+(si<L.length-1?'<button class="pri" data-act="sec" data-i="'+(si+1)+'">Section done → next</button>':'<button class="pri" data-act="step" data-s="'+nextStep+'">'+(ph==='in'?'Incoming done → Outgoing':'Next: '+STEPS[nextStep])+' →</button>')+'</div>';
  return h;}
+const incomingHtml=()=>phaseHtml('in'),outgoingHtml=()=>phaseHtml('out');
 /* column labels over the boxes */
 function colHead(s){if(!s.cols)return '';return '<div class="it t4 colh"><div></div><div></div><div></div><div class="bxs">'+s.cols.map(g=>'<span class="bg">'+(g[0]?'<em>'+g[0]+'</em>':'')+g[1].map(t=>'<i>'+t+'</i>').join('')+'</span>').join('')+'</div></div>';}
 const BOXT={p:'✓',x:'✗',na:'N/A'},BOXC={p:'pass',x:'fail',na:'na'};
-function boxesFor(l){const r=S.rec,auto=autoNA(r,l);
+function boxesFor(l,ph){const r=S.rec,auto=autoNA(r,l);
  const one=(k,dis)=>{if(dis)return '<span class="box gx" aria-hidden="true"></span>';if(r.tg.noScu&&scuCell(l,k))return '<span class="box gx scuna" title="No SCU">N/A</span>';const v=cellVal(r,l,k);return '<button class="box '+(BOXC[v]||'')+(auto?' auto':'')+'" data-act="tog" data-id="'+l.id+'" data-c="'+k+'"'+(auto?' disabled':'')+'>'+(BOXT[v]||'')+'</button>';};
- if(l.kind==='ft'){return '<span class="bg">'+[0,1,2].map(i=>one('T'+i,l.mask[i]==='G')).join('')+'</span><span class="bg">'+[0,1,2].map(i=>one('S'+i,l.mask[3+i]==='G')).join('')+'</span>';}
+ const st=ph==='in'?[0]:[1,2];
+ if(l.kind==='ft'){return '<span class="bg">'+st.map(i=>one('T'+i,l.mask[i]==='G')).join('')+'</span><span class="bg">'+st.map(i=>one('S'+i,l.mask[3+i]==='G')).join('')+'</span>';}
  if(l.kind==='int')return '<span class="bg">'+one('T')+'</span><span class="bg">'+one('S')+'</span>';
  if(l.kind==='fin')return '<span class="bg">'+one('O')+one('F')+'</span>';
- if(l.kind==='hldt')return '<span class="bg">'+one('0')+one('1')+one('2')+'</span>';
+ if(l.kind==='hldt')return '<span class="bg">'+st.map(i=>one(String(i))).join('')+'</span>';
  return '<span class="bg">'+one('R')+'</span>';}
-function itemHtml(l,n){const r=S.rec,x=stOf(r,l.id),auto=autoNA(r,l);const fail=l.cells.some(c=>cellVal(r,l,c.k)==='x');const open=fail||x.noteOpen||x.note;
- let h='<div class="it t4'+(fail?' fail':'')+(auto?' isna':'')+'" id="r-'+l.id+'" data-id="'+l.id+'"><div class="n">'+n+'</div><div class="tx">'+(fail?'<div class="arw"><i>➜</i> Failed - note what failed and the fix</div>':'')+'<span>'+esc(l.t)+'</span>'+(auto?'<div class="autona">N/A: '+esc(auto)+'</div>':'')+
-  (l.kind==='hldt'&&l.unit&&!auto?'<div class="meas">'+[0,1,2].map(st=>'<label>'+T.stages[st]+' <input data-k="v.hld.'+l.id+'_'+st+'" inputmode="decimal" autocomplete="off" value="'+esc(r.v.hld[l.id+'_'+st]||'')+'"> '+esc(l.unit)+'</label>').join('')+'</div>':'')+'</div>'+
-  '<button class="ic" data-act="det" data-id="'+l.id+'" title="Notes">✎</button><div class="bxs">'+boxesFor(l)+'</div>';
+function itemHtml(l,n,ph){const r=S.rec,x=stOf(r,l.id),auto=autoNA(r,l);const fail=l.cells.some(c=>phaseOf(l,c)===ph&&cellVal(r,l,c.k)==='x');const open=fail||x.noteOpen||x.note;
+ const st=ph==='in'?[0]:[1,2];
+ let h='<div class="it t4'+(fail?' fail':'')+(auto?' isna':'')+'" id="r-'+l.id+'" data-id="'+l.id+'" data-ph="'+ph+'"><div class="n">'+n+'</div><div class="tx">'+(fail?'<div class="arw"><i>➜</i> Failed - note what failed and the fix</div>':'')+'<span>'+esc(l.t)+'</span>'+(auto?'<div class="autona">N/A: '+esc(auto)+'</div>':'')+
+  (l.kind==='hldt'&&l.unit&&!auto?'<div class="meas">'+st.map(s=>'<label>'+T.stages[s]+' <input data-k="v.hld.'+l.id+'_'+s+'" inputmode="decimal" autocomplete="off" value="'+esc(r.v.hld[l.id+'_'+s]||'')+'"> '+esc(l.unit)+'</label>').join('')+'</div>':'')+'</div>'+
+  '<button class="ic" data-act="det" data-id="'+l.id+'" title="Notes">✎</button><div class="bxs">'+boxesFor(l,ph)+'</div>';
  if(open)h+='<div class="pnl"><textarea data-note="1" data-id="'+l.id+'" placeholder="'+(fail?'What failed, parts replaced, the fix…':'Notes for this item…')+'">'+esc(x.note||'')+'</textarea></div>';
  return h+'</div>';}
 function flagHtml(l,n){const r=S.rec,v=((r.st[l[0]]||{}).c||{}).R||'';return '<div class="it t4'+(v==='y'?' blk':'')+'" id="r-'+l[0]+'"><div class="n">'+n+'</div><div class="tx"><span>'+esc(l[1])+'</span></div><div></div><div class="bxs"><span class="bg yn">'+[['y','Yes'],['n','No']].map(o=>'<button class="chip'+(v===o[0]?' on':'')+(v?'':' bl')+'" data-act="setv" data-k="st.'+l[0]+'.c.R" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</span></div></div>';}
-function repaintItem(id){const el=document.getElementById('r-'+id);if(!el)return;const l=LBY[id];const n=el.querySelector('.n').textContent;const w=document.createElement('div');w.innerHTML=itemHtml(l,n);const nn=w.firstChild;el.replaceWith(nn);hydrate(nn);
- const sj=$('#secJump');if(sj){const i=+sj.value;sj.options[i].textContent=secLabel(S.rec,SECS[i],i);}}
-/* 3. Settings */
+function repaintItem(id){const el=document.getElementById('r-'+id);if(!el)return;const l=LBY[id];const n=el.querySelector('.n').textContent,ph=el.dataset.ph||'in';const w=document.createElement('div');w.innerHTML=itemHtml(l,n,ph);const nn=w.firstChild;el.replaceWith(nn);hydrate(nn);
+ const sj=$('#secJump');if(sj){const i=+sj.value,L=secsOf(ph);sj.options[i].textContent=secLabel(S.rec,L[i],i);}}
+/* 4. Settings */
 function settingsHtml(){const r=S.rec,side=S.side||'in';let h='<div class="chips seg">'+[['in','As received'],['out','As shipped']].map(z=>'<button class="chip'+(side===z[0]?' on':'')+'" data-act="side" data-v="'+z[0]+'">'+z[1]+'</button>').join('')+'</div>';
  h+='<p class="muted">'+(side==='in'?'System settings as received. * = Factory Menu required. Platform Packet Status Frame is in the PROTOCOLS menu.':'System settings as shipped, completed by the tech doing the final check. * = Factory Menu required.')+'</p>';
  if(side==='out')h+='<div class="row" style="margin-bottom:10px"><button data-act="copyin">📋 Copy all values from “as received”</button></div>';
  h+=setHtml(side)+zonesHtml(side);
  if(side==='out')h+='<div class="card"><h3>Control unit</h3>'+yn('v.out.ctrl','Use customer preferred control unit',[['UHCU','UHCU'],['LCU','LCU']])+'<div class="grid">'+inp('v.out.ccpn','Controlled Configuration Part No.')+'</div></div>';
- return h+navBtns('Inspect','Punch List');}
+ return h+navBtns('Outgoing','Punch List');}
 function setHtml(side){const r=S.rec,p='v.'+side+'.';let h='';
  SET.forEach(g=>{h+='<div class="card"><h3>'+esc(g.g)+'</h3>';
   if(g.tbl)g.tbl.rows.forEach(rw=>{h+='<div class="fovr"><b>'+esc(rw[1])+'</b><div class="grid">'+g.tbl.cols.map((c,i)=>inp(p+rw[0]+'_'+i,c)).join('')+'</div></div>';});
@@ -1235,15 +1256,15 @@ function zonesHtml(side){const r=S.rec,v=r.v[side],p='v.'+side+'.';let h='<div c
  return h+'</div>';}
 /* 4. Punch list */
 function punchHtml(){const r=S.rec;const fails=[],open=[];
- LINES.forEach(l=>{if(l.kind==='flag')return;l.cells.forEach(c=>{const v=cellVal(r,l,c.k);const lab=l.kind==='ft'?c.lab+' '+T.stages[c.stage]:l.kind==='int'?c.lab:l.kind==='fin'||l.kind==='hldt'?c.lab:'';if(v==='x')fails.push([l,lab]);else if(!v)open.push([l,lab]);});});
- const si=l=>SECS.findIndex(s=>s.id===secOf(l));
+ LINES.forEach(l=>{if(l.kind==='flag')return;l.cells.forEach(c=>{const v=cellVal(r,l,c.k);const lab=l.kind==='ft'?c.lab+' '+T.stages[c.stage]:l.kind==='int'?c.lab:l.kind==='fin'||l.kind==='hldt'?c.lab:'';const ph=phaseOf(l,c);if(v==='x')fails.push([l,lab,ph]);else if(!v)open.push([l,lab,ph]);});});
+ const PH={in:'Incoming',out:'Outgoing'},secT=(l,ph)=>(secsOf(ph).find(s=>s.id===secOf(l))||{t:''}).t;
  let h='<div class="card"><h3>Failed items ('+fails.length+')</h3>'+(fails.length?'':'<p class="muted" style="margin:0">No failed items.</p>');
- fails.forEach(([l,lab])=>{const x=r.st[l.id]||{};h+='<button class="pl" data-act="goto" data-id="'+l.id+'"><span class="m x">✗</span><span><b>'+esc(SECS[si(l)].t)+(lab?' · '+lab:'')+'</b><br>'+esc(l.t)+(x.note?'<br><span class="muted">Note: '+esc(x.note)+'</span>':'<br><span class="wtxt">No note yet</span>')+'</span></button>';});
+ fails.forEach(([l,lab,ph])=>{const x=r.st[l.id]||{};h+='<button class="pl" data-act="goto" data-id="'+l.id+'" data-ph="'+ph+'"><span class="m x">✗</span><span><b>'+PH[ph]+' · '+esc(secT(l,ph))+(lab?' · '+lab:'')+'</b><br>'+esc(l.t)+(x.note?'<br><span class="muted">Note: '+esc(x.note)+'</span>':'<br><span class="wtxt">No note yet</span>')+'</span></button>';});
  h+='</div><div class="card"><h3>Still blank ('+open.length+')</h3>'+(open.length?'':'<p class="muted" style="margin:0">Every box is filled.</p>');
- SECS.forEach((s,i)=>{const n=open.filter(o=>secOf(o[0])===s.id).length;if(n)h+='<button class="pl" data-act="sec" data-i="'+i+'"><span class="m e">'+n+'</span><span><b>'+esc(s.t)+'</b><br><span class="muted">'+n+' blank box'+(n>1?'es':'')+' – tap to open the section</span></span></button>';});
+ ['in','out'].forEach(ph=>secsOf(ph).forEach((s,i)=>{const n=open.filter(o=>o[2]===ph&&secOf(o[0])===s.id).length;if(n)h+='<button class="pl" data-act="sec" data-t="'+(ph==='in'?1:2)+'" data-i="'+i+'"><span class="m e">'+n+'</span><span><b>'+PH[ph]+' · '+esc(s.t)+'</b><br><span class="muted">'+n+' blank box'+(n>1?'es':'')+' – tap to open the section</span></span></button>';}));
  const miss=missingFields(r);if(miss.length)h+='<p class="wtxt" style="margin:10px 0 0">Blank fields: '+esc(miss.join(', '))+'</p>';
  return h+'</div>'+navBtns('Settings','Report');}
-/* 5. Report */
+/* 6. Report */
 function reportHtml(){const r=S.rec;if(S.pdf)return doneInner();let h='';
  h+='<div class="card"><h3>Inventory as shipped</h3><div class="row" style="margin-bottom:8px"><button data-act="sameinv">Same as received</button></div>'+invRows('out',false)+'</div>';
  h+='<div class="card"><h3>System values (outgoing)</h3><div class="grid">'+sysVals('out')+'</div></div>';
@@ -1251,7 +1272,7 @@ function reportHtml(){const r=S.rec;if(S.pdf)return doneInner();let h='';
  h+='<div class="card"><h3>Notes (optional)</h3><textarea data-k="notes" placeholder="General notes for the report">'+esc(r.notes||'')+'</textarea></div>';
  h+='<div class="card" id="revcard">'+revInner()+'</div>';
  h+='<div class="card"><h3>Outgoing sign-off</h3>'+sigBlock('t')+sigBlock('in')+sigBlock('qa')+'<p class="muted" style="margin-top:10px">'+esc(T.coc)+'</p><p class="muted">'+esc(T.dgr)+'</p></div>';
- h+='<button class="pri big" data-act="finish">✔ Complete and make the report</button>';
+ h+='<div class="card"><h3>Make the report</h3><button class="big intb" data-act="finish" data-m="int">🔒 FOR INTERNAL USE ONLY<small>Full report with settings and readings (ITAR). Print or download only – not for email.</small></button><div style="height:10px"></div><button class="pri big custb" data-act="finish" data-m="cust">✉ For email to customer<small>Results, sign-offs and Certificate of Conformance. No settings, laser zones or readings.</small></button></div>';
  return h+'<div style="height:10px"></div>'+navBtns('Punch List','');}
 function diff(a,b){const x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)?(Math.round((x-y)*1000)/1000)+' PSI':'—';}
 function invRow(side,k,lab,revNA){const p='v.'+side+'.'+k;
@@ -1260,7 +1281,7 @@ function invRow(side,k,lab,revNA){const p='v.'+side+'.'+k;
  return '<div class="fovr"><b>'+lab+'</b><div class="grid">'+inp(p+'Pn','Part Number',{h:k+'pn'})+inp(p+'Sn','Serial Number',{h:k+'sn'})+(na?'<div class="fld"><label class="f">Rev Level</label><div class="calc">N/A</div></div>':inp(p+'Rev','Rev Level'))+'</div>'+(revNA&&side==='in'?chk('v.in.'+k+'RevNA',lab+' rev level N/A'):'')+'</div>';}
 function invRows(side,revNA){return invRow(side,'tfu','TFU',revNA)+invRow(side,'scu','SCU',revNA)+(side==='out'&&isHld(S.rec)?invRow('out','abm','ABM',false):'');}
 function sysVals(side){const o=side==='out';return inp('v.'+side+'.cool','Cool Down Time',{u:'minutes',num:1})+inp('v.'+side+'.coolOn','Cooler on Time',{u:'hours',num:1})+inp('v.'+side+'.irT','IR Detector Temperature',{u:'K',num:1})+inp('v.'+side+'.sysH','System Hours'+(o?' (verify S/W matches mech)':''),{u:'hours',num:1})+inp('v.'+side+'.swPn','Software Kit Part No.'+(o?' (ensure compatibility, e.g. w/PEDU)':''))+inp('v.'+side+'.swVer','Software Version')+inp('v.'+side+'.swCfg','Software Config');}
-function revInner(){const r=S.rec,c=counts(r);return '<h3 style="margin-bottom:6px">Result: '+({PASS:'all pass',FAIL:'has failures',INCOMPLETE:'not complete yet'})[result(r)]+'</h3><div class="kpis"><div class="kpi"><b>'+c.p+'</b>Pass</div><div class="kpi"><b style="color:var(--fail)">'+c.x+'</b>Fail</div><div class="kpi"><b>'+c.na+'</b>N/A</div><div class="kpi'+(c.todo?' todo':'')+'"><b>'+c.todo+'</b>Blank</div></div>'+(c.x||c.todo?'<button data-act="step" data-s="3">Open the punch list</button>':'');}
+function revInner(){const r=S.rec,c=counts(r);return '<h3 style="margin-bottom:6px">Result: '+({PASS:'all pass',FAIL:'has failures',INCOMPLETE:'not complete yet'})[result(r)]+'</h3><div class="kpis"><div class="kpi"><b>'+c.p+'</b>Pass</div><div class="kpi"><b style="color:var(--fail)">'+c.x+'</b>Fail</div><div class="kpi"><b>'+c.na+'</b>N/A</div><div class="kpi'+(c.todo?' todo':'')+'"><b>'+c.todo+'</b>Blank</div></div>'+(c.x||c.todo?'<button data-act="step" data-s="4">Open the punch list</button>':'');}
 function missingFields(r){const m=[],h=r.hdr,vi=r.v.in,vo=r.v.out;
  [['rma','RMA No'],['so','Service Order'],['tech','Technician'],['emp','Employee #']].forEach(z=>{if(!h[z[0]])m.push(z[1]);});
  [['tfuSn','TFU serial (received)'],['scuSn','SCU serial (received)'],['tfuPn','TFU part number (received)'],['scuPn','SCU part number (received)']].forEach(z=>{if(r.tg.noScu&&/^scu/.test(z[0]))return;if(!vi[z[0]])m.push(z[1]);});
@@ -1280,7 +1301,7 @@ function render(keep){const y=window.scrollY;const app=$('#app');
 function stickT(){const tp=$('.top');if(tp)document.documentElement.style.setProperty('--stickT',Math.round(tp.getBoundingClientRect().bottom)+'px');}
 window.addEventListener('resize',stickT);
 function paintSaved(){const b=$('#saveInd');if(b){b.textContent=savedTxt();b.style.color='#1b8a3a';}}
-function openRec(id){S.rec=fix(RECS[id]);S.tab=0;S.sec=0;S.pdf=null;S.view='form';try{history.pushState({tfu:1},'');}catch(e){}render();}
+function openRec(id){S.rec=fix(RECS[id]);S.tab=0;S.sec=0;S.secs={};S.pdf=null;S.view='form';try{history.pushState({tfu:1},'');}catch(e){}render();}
 function goHome(){flush();S.view='home';S.rec=null;S.pdf=null;render();}
 function openNew(){const q={model:null,rma:'',so:''};const s=document.createElement('div');s.className='modal';
  const draw=()=>{s.innerHTML='<div><h3>New inspection</h3><label class="f">Model</label><div class="chips">'+T.models.map(m=>'<button class="chip'+(q.model===m.id?' on':'')+'" data-q="model" data-v="'+m.id+'">Star SAFIRE '+esc(m.label)+'</button>').join('')+'</div><div class="grid" style="margin-top:8px"><div><label class="f" for="nRma">RMA No</label><input id="nRma" autocomplete="off" autocapitalize="characters" value="'+esc(q.rma)+'"></div><div><label class="f" for="nSo">Service Order</label><input id="nSo" autocomplete="off" autocapitalize="characters" value="'+esc(q.so)+'"></div></div><div class="acts"><button data-q="cancel">Cancel</button><button class="pri" data-q="go" '+(q.model?'':'disabled')+'>Start inspection</button></div></div>';};
@@ -1289,7 +1310,7 @@ function openNew(){const q={model:null,rma:'',so:''};const s=document.createElem
   if(k==='cancel'){s.remove();return;}
   if(k==='model'){q.model=b.dataset.v;draw();return;}
   if(k==='go'){const dup=Object.values(RECS).find(x=>q.rma&&x.hdr.rma&&x.hdr.rma.toLowerCase()===q.rma.toLowerCase());if(dup&&!confirm('RMA '+q.rma+' is already on this tablet. Start another one anyway?'))return;
-   const r=newRec(q.model,{rma:q.rma,so:q.so});remember('rma',q.rma);remember('so',q.so);s.remove();RECS[r.id]=r;S.rec=r;S.tab=0;S.sec=0;S.view='form';save();flush();try{history.pushState({tfu:1},'');}catch(e){}render();}});}
+   const r=newRec(q.model,{rma:q.rma,so:q.so});remember('rma',q.rma);remember('so',q.so);s.remove();RECS[r.id]=r;S.rec=r;S.tab=0;S.sec=0;S.secs={};S.view='form';save();flush();try{history.pushState({tfu:1},'');}catch(e){}render();}});}
 /* signature pad */
 function openSig(k){const r=S.rec,s=document.createElement('div');s.className='modal';s.innerHTML='<div class="wide"><h3>'+esc(SIGS[k])+'</h3><canvas class="sigbox" id="sgc" width="900" height="300"></canvas><div class="acts"><button id="sgx">Clear</button><button id="sgcan">Cancel</button><button class="pri" id="sgok">Save signature</button></div></div>';document.body.appendChild(s);
  const c=$('#sgc',s),g=c.getContext('2d');let drawing=false,ink=false,lx=0,ly=0;g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0a2a8f';
@@ -1314,9 +1335,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'restore':doRestore();break;
  case 'home':goHome();break;
  case 'savenow':flush();paintSaved();break;
- case 'step':S.tab=parseInt(b.dataset.s,10);if(S.tab!==4)S.pdf=null;render();break;
- case 'sec':S.tab=1;S.sec=parseInt(b.dataset.i,10);render();break;
- case 'goto':{S.tab=1;S.sec=SECS.findIndex(s=>s.id===secOf(LBY[b.dataset.id]));render();const el=document.getElementById('r-'+b.dataset.id);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--blue)';setTimeout(()=>el.style.outline='',1600);}break;}
+ case 'step':{S.secs=S.secs||{};S.secs[S.tab]=S.sec||0;S.tab=parseInt(b.dataset.s,10);S.sec=S.secs[S.tab]||0;if(S.tab!==5)S.pdf=null;render();break;}
+ case 'sec':{if(b.dataset.t)S.tab=parseInt(b.dataset.t,10);S.sec=parseInt(b.dataset.i,10);render();break;}
+ case 'goto':{const ph=b.dataset.ph||'in';S.tab=ph==='in'?1:2;S.sec=secsOf(ph).findIndex(s=>s.id===secOf(LBY[b.dataset.id]));render();const el=document.getElementById('r-'+b.dataset.id);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--blue)';setTimeout(()=>el.style.outline='',1600);}break;}
  case 'tog':togCell(b.dataset.id,b.dataset.c);break;
  case 'det':{const x=stOf(r,b.dataset.id);x.noteOpen=!x.noteOpen||!!x.note;repaintItem(b.dataset.id);const t=$('#r-'+b.dataset.id+' textarea');if(t&&x.noteOpen)t.focus();break;}
  case 'side':S.side=b.dataset.v;render();break;
@@ -1329,7 +1350,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'sameinv':{(r.tg.noScu?['tfu']:['tfu','scu']).forEach(k=>['Pn','Sn','Rev'].forEach(f=>{r.v.out[k+f]=r.v.in[k+f]||(f==='Rev'&&r.v.in[k+'RevNA']?'N/A':'');}));if(isHld(r))['Pn','Sn','Rev'].forEach(f=>r.v.out['abm'+f]=r.v.in['abm'+f]||'');save();render(true);break;}
  case 'sig':openSig(b.dataset.k);break;
  case 'sigclr':{r.sig[b.dataset.k].img='';save();render(true);break;}
- case 'finish':finish();break;
+ case 'finish':finish(b.dataset.m);break;
  case 'email':doEmail();break;
  case 'share':doShare();break;
  case 'print':doPrint();break;
@@ -1352,26 +1373,27 @@ window.addEventListener('popstate',()=>{if(S.view==='form'){try{history.pushStat
 window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
 
 /* ---------- finish, send ---------- */
-function fileName(r){return ('TFU Camera Repair - '+(r.hdr.rma?'RMA '+r.hdr.rma:'X')+' - '+(r.v.out.tfuSn||r.v.in.tfuSn||'NO SN')+' - '+mdy2(Date.now())+'.pdf').replace(/[\\\/:*?"<>|]/g,'-');}
-async function finish(){const r=S.rec,c=counts(r),miss=missingFields(r);const items=[];
+function fileName(r,mode){return ((mode==='int'?'INTERNAL USE ONLY - ':'')+'TFU Camera Repair - '+(r.hdr.rma?'RMA '+r.hdr.rma:'X')+' - '+(r.v.out.tfuSn||r.v.in.tfuSn||'NO SN')+' - '+mdy2(Date.now())+'.pdf').replace(/[\\\/:*?"<>|]/g,'-');}
+async function finish(mode){mode=mode==='int'?'int':'cust';const r=S.rec,c=counts(r),miss=missingFields(r);const items=[];
  if(c.todo)items.push(c.todo+' checklist box'+(c.todo>1?'es':'')+' still open (printed highlighted yellow)');if(miss.length)items.push(miss.length+' blank field'+(miss.length>1?'s':'')+': '+miss.slice(0,5).join(', ')+(miss.length>5?'…':''));
  if(items.length){const v=await ask('Make the report anyway?','<p>Still open:</p><ul>'+items.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul><p class="muted">None of this blocks the report. Open items print highlighted.</p>',[['back','Go back'],['go','Make the report','pri']]);if(v!=='go')return;}
- toast('Making the report…');
- try{S.pdf=await buildPdf(r);}catch(e){console.error(e);toast('Could not make the PDF: '+(e&&e.message||e));return;}
- r.done=Date.now();flush();S.tab=4;render();window.scrollTo(0,0);}
-function doneInner(){const r=S.rec,c=counts(r),res=result(r);
- return '<div class="card"><h3>The report is ready</h3><p style="margin:0 0 6px"><b>'+esc(S.pdf.name)+'</b></p><div class="kpis"><div class="kpi"><b>'+c.p+'</b>Pass</div><div class="kpi"><b style="color:var(--fail)">'+c.x+'</b>Fail</div><div class="kpi"><b>'+c.na+'</b>N/A</div><div class="kpi'+(c.todo?' todo':'')+'"><b>'+c.todo+'</b>Blank</div></div>'+(res==='FAIL'?'<p class="wtxt" style="margin:0">Has failures – TSC is always copied.</p>':'')+'</div>'+
- SendTo.card(r)+
- '<div class="card"><button class="emailbig" data-act="email">✉ Email the report<small>Saves the PDF, then opens your mail app with To / Cc and subject filled in</small></button><div style="height:8px"></div><div class="row"><button class="big" style="flex:1" data-act="share">⇪ Share</button><button class="big" style="flex:1" data-act="print">🖨 Print</button><button class="big" style="flex:1" data-act="download">⬇ Download</button></div><div style="height:8px"></div><button class="big" data-act="backedit">‹ Back to edit the report</button></div>';}
+ toast(mode==='int'?'Making the internal report…':'Making the customer report…');
+ try{S.pdf=await buildPdf(r,mode);S.pdf.mode=mode;}catch(e){console.error(e);toast('Could not make the PDF: '+(e&&e.message||e));return;}
+ r.done=Date.now();flush();S.tab=5;render();window.scrollTo(0,0);}
+function doneInner(){const r=S.rec,c=counts(r),res=result(r),INT=S.pdf.mode==='int';
+ const head='<div class="card'+(INT?' intcard':'')+'">'+(INT?'<div class="intlab">🔒 FOR INTERNAL USE ONLY</div>':'<div class="custlab">✉ For email to customer</div>')+'<h3>The report is ready</h3><p style="margin:0 0 6px"><b>'+esc(S.pdf.name)+'</b></p><div class="kpis"><div class="kpi"><b>'+c.p+'</b>Pass</div><div class="kpi"><b style="color:var(--fail)">'+c.x+'</b>Fail</div><div class="kpi"><b>'+c.na+'</b>N/A</div><div class="kpi'+(c.todo?' todo':'')+'"><b>'+c.todo+'</b>Blank</div></div>'+(INT?'<p class="intnote">This report has ITAR technical data. Do not email it. Print it or save it to the tablet only.</p>':(res==='FAIL'?'<p class="wtxt" style="margin:0">Has failures – TSC is always copied.</p>':''))+'</div>';
+ if(INT)return head+'<div class="card"><div class="row"><button class="big" style="flex:1" data-act="print">🖨 Print</button><button class="big" style="flex:1" data-act="download">⬇ Download</button></div><div style="height:8px"></div><button class="big custb" data-act="finish" data-m="cust">✉ Make the report for email to customer</button><div style="height:8px"></div><button class="big" data-act="backedit">‹ Back to edit the report</button></div>';
+ return head+SendTo.card(r)+
+ '<div class="card"><button class="emailbig" data-act="email">✉ Email the report<small>Saves the PDF, then opens your mail app with To / Cc and subject filled in</small></button><div style="height:8px"></div><div class="row"><button class="big" style="flex:1" data-act="share">⇪ Share</button><button class="big" style="flex:1" data-act="print">🖨 Print</button><button class="big" style="flex:1" data-act="download">⬇ Download</button></div><div style="height:8px"></div><button class="big intb" data-act="finish" data-m="int">🔒 Make the FOR INTERNAL USE ONLY report</button><div style="height:8px"></div><button class="big" data-act="backedit">‹ Back to edit the report</button></div>';}
 function mailParts(){const r=S.rec,res=result(r),c=counts(r);const subj='Star SAFIRE '+modelLabel(r)+' Service Acceptance Test - '+(r.hdr.rma?'RMA '+r.hdr.rma:'')+' - S/N '+(r.v.out.tfuSn||r.v.in.tfuSn||'?')+' - '+res;
  const body='Star SAFIRE '+modelLabel(r)+' Service Acceptance Test and Certificate of Conformance.\n'+(r.hdr.rma?'RMA '+r.hdr.rma+'\n':'')+(r.hdr.so?'Service Order '+r.hdr.so+'\n':'')+'TFU S/N '+(r.v.out.tfuSn||r.v.in.tfuSn||'?')+'\nResult: '+res+' ('+c.p+' pass, '+c.x+' fail, '+c.na+' N/A, '+c.todo+' open).\nTechnician: '+(r.sig.t.name||r.hdr.tech||'?')+'\n\nThe report is attached as a PDF.';return {subj,body};}
-async function doEmail(){const r=S.rec,m=mailParts();SendTo.remember(r);doDownload();toast('PDF saved to Downloads – attach it to the email that opens next');await new Promise(z=>setTimeout(z,1200));location.href=SendTo.mailto(r,m.subj,m.body+'\n\n(Attach the downloaded PDF: '+S.pdf.name+')');}
-async function doShare(){const f=new File([S.pdf.blob],S.pdf.name,{type:'application/pdf'});const m=mailParts();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:m.subj,text:m.body});return;}}catch(e){if(e&&e.name==='AbortError')return;}toast('Sharing is not available here – use Email or Download');}
+async function doEmail(){if(S.pdf&&S.pdf.mode==='int'){toast('The internal report cannot be emailed');return;}const r=S.rec,m=mailParts();SendTo.remember(r);doDownload();toast('PDF saved to Downloads – attach it to the email that opens next');await new Promise(z=>setTimeout(z,1200));location.href=SendTo.mailto(r,m.subj,m.body+'\n\n(Attach the downloaded PDF: '+S.pdf.name+')');}
+async function doShare(){if(S.pdf&&S.pdf.mode==='int'){toast('The internal report cannot be shared');return;}const f=new File([S.pdf.blob],S.pdf.name,{type:'application/pdf'});const m=mailParts();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:m.subj,text:m.body});return;}}catch(e){if(e&&e.name==='AbortError')return;}toast('Sharing is not available here – use Email or Download');}
 function doDownload(){const u=URL.createObjectURL(S.pdf.blob),a=document.createElement('a');a.href=u;a.download=S.pdf.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 function doPrint(){const u=URL.createObjectURL(S.pdf.blob);const w=window.open(u,'_blank');if(!w)location.href=u;}
 
 /* ---------- PDF ---------- */
-async function buildPdf(r){
+async function buildPdf(r,mode){const CU=mode!=='int';
  const J=window.jspdf.jsPDF,d=new J({unit:'pt',format:'letter',compress:true}),W=612,H=792,M=32,CW=W-2*M,BOT=H-58;let y=0,pg=0;
  const tx=(t,x,yy,o)=>d.text(Array.isArray(t)?t.map(String):String(t),x,yy,o||{});
  const sz=n=>d.setFontSize(n),bold=()=>d.setFont('helvetica','bold'),norm=()=>d.setFont('helvetica','normal');
@@ -1382,6 +1404,7 @@ async function buildPdf(r){
   if(LOGO){try{d.addImage(LOGO,'JPEG',M,20,110,24.7);}catch(e){}}
   bold();sz(13);tx('STAR SAFIRE 380-HD/HLD',W-M,30,{align:'right'});sz(9.5);tx('Service Acceptance Test and Certificate of Conformance',W-M,43,{align:'right'});norm();
   sz(8);tx('RMA '+(r.hdr.rma||'____')+'   ·   Service Order '+(r.hdr.so||'____')+'   ·   '+modelLabel(r),W-M,54,{align:'right'});
+  if(!CU){bold();sz(10);d.setTextColor(200,0,0);tx('FOR INTERNAL USE ONLY',W/2,14,{align:'center'});d.setTextColor(0);norm();}
   d.setDrawColor(0);d.setLineWidth(.6);d.line(M,60,W-M,60);d.setLineWidth(.4);y=68;}
  function need(h){if(y+h>BOT)page();}
  function sect(t,sub){need(40);d.setFillColor(...NAVY);d.rect(M,y,CW,15,'F');bold();sz(9.5);d.setTextColor(255);tx(t,M+5,y+10.5);if(sub){norm();sz(7.5);tx(sub,W-M-5,y+10.5,{align:'right'});}d.setTextColor(0);norm();y+=18;}
@@ -1411,13 +1434,13 @@ async function buildPdf(r){
  sect('EXTERNAL INSPECTION',r.tg.incFault?'Unable to complete incoming checklist due to system fault':'');
  table([{t:'Item',w:LW},{t:'Result',w:50,m:1}],T.ext.map(l=>one(LBY[l[0]])));
  table([{t:'Check if it applies',w:LW},{t:'Yes / No',w:50}],T.flags.map(l=>{const v=((r.st[l[0]]||{}).c||{}).R;return [l[1],{t:v==='y'?'YES':v==='n'?'No':'',blank:!v,red:v==='y',b:v==='y'}];}));
- sect('FUNCTIONAL INSPECTION / SYSTEM VALUES',r.tg.noPower?'Incoming: unable to apply power, information not obtainable':'');
+ if(!CU){sect('FUNCTIONAL INSPECTION / SYSTEM VALUES',r.tg.noPower?'Incoming: unable to apply power, information not obtainable':'');
  const np=!!r.tg.noPower;const sv=(lab,k,u)=>[lab+(u?' ('+u+')':''),np?'N/A':V(vi[k]),V(vo[k])];
  table([{t:'Value',w:CW*.4},{t:'As received',w:CW*.3},{t:'As shipped',w:CW*.3}],[sv('Cool Down Time','cool','minutes'),sv('Cooler on Time','coolOn','hours'),sv('IR Detector Temperature','irT','K'),sv('System Hours','sysH','hours'),sv('Software Kit Part No.','swPn'),sv('Software Version','swVer'),sv('Software Config','swCfg'),
-  ['Configuration settings document?',np?'N/A':V(vi.cfgDoc&&(vi.cfgDoc+(vi.cfgDoc==='Yes'&&vi.cfgPn?' – P/N '+vi.cfgPn:''))),''],['Fault Data Log archived',np?'N/A':V(vi.fdl),''],['Control unit (customer preferred)','',V(vo.ctrl)],['Controlled Configuration Part No.','',V(vo.ccpn)]]);
+  ['Configuration settings document?',np?'N/A':V(vi.cfgDoc&&(vi.cfgDoc+(vi.cfgDoc==='Yes'&&vi.cfgPn?' – P/N '+vi.cfgPn:''))),''],['Fault Data Log archived',np?'N/A':V(vi.fdl),''],['Control unit (customer preferred)','',V(vo.ctrl)],['Controlled Configuration Part No.','',V(vo.ccpn)]]);}
  if((vi.comments||'').trim()){sect('INCOMING COMMENTS');sz(8.5);const l=wrap(vi.comments,CW);need(l.length*10+6);tx(l,M,y+8);y+=l.length*10+8;}
- /* settings */
- sect('SYSTEM SETTINGS','* Factory Menu required · as received / as shipped');
+ /* settings (internal report only) */
+ if(!CU){sect('SYSTEM SETTINGS','* Factory Menu required · as received / as shipped');
  const rows=[];const sval=(side,k,t)=>{const v=r.v[side];if(t==='chk')return v[k]?'Disabled':'—';if(t==='tna'&&v[k+'NA'])return 'N/A';return V(v[k]);};
  SET.forEach(g=>{rows.push({sub:g.g});
   if(g.tbl)g.tbl.rows.forEach(rw=>g.tbl.cols.forEach((c,i)=>rows.push([rw[1]+' – '+c,V(vi[rw[0]+'_'+i]),V(vo[rw[0]+'_'+i])])));
@@ -1428,13 +1451,13 @@ async function buildPdf(r){
  if(vi.zna&&vo.zna)table([{t:'',w:CW}],[['All zones N/A (received and shipped)']],{head:false});
  else{const zc=(side,z,c)=>{const v=r.v[side];if(v.zna||v['z'+z+'na'])return 'N/A';if(v.zone1&&z>0)return 'N/A (1 zone)';const a=v['z'+z+c+'az'],e=v['z'+z+c+'el'];return {t:(a||'—')+' / '+(e||'—'),blank:!a||!e};};const zr=[];
   for(let z=0;z<16;z++){zr.push([{t:'Zone '+z,b:1},'Received'].concat(T.corners.map(c=>zc('in',z,c[0]))));zr.push(['','Shipped'].concat(T.corners.map(c=>zc('out',z,c[0]))));}
-  table([{t:'Zone',w:36},{t:'',w:44}].concat(T.corners.map(c=>({t:c[1],w:(CW-80)/4}))),zr,{rh:12});}
+  table([{t:'Zone',w:36},{t:'',w:44}].concat(T.corners.map(c=>({t:c[1],w:(CW-80)/4}))),zr,{rh:12});}}
  /* internal + leak */
  sect('INTERNAL INSPECTION','After repair, before any final cover installation');
  if(r.tg.intNR)table([{t:'',w:CW}],[['Internal inspection not required – covers not removed']],{head:false});
  else{table([{t:'Item',w:CW-100},{t:'TFU After',w:50,m:1},{t:'SCU After',w:50,m:1}],T.int.map(l=>[l[1],cellVal(r,LBY[l[0]],'T'),cellVal(r,LBY[l[0]],'S')]));sigRow(['ii']);}
  sect('TFU LEAK CHECK','Refer to TP95001250-PRG');
- table([{t:'5 min (PSI)',w:CW*.25},{t:'120 min (PSI)',w:CW*.25},{t:'Differential',w:CW*.25},{t:'Result',w:CW*.25,m:1}],[[V(vi.leak5),V(vi.leak120),diff(vi.leak5,vi.leak120),cellVal(r,LBY.leak,'R')]]);
+ if(CU)table([{t:'Item',w:CW-50},{t:'Result',w:50,m:1}],[[LBY.leak.t,cellVal(r,LBY.leak,'R')]]);else table([{t:'5 min (PSI)',w:CW*.25},{t:'120 min (PSI)',w:CW*.25},{t:'Differential',w:CW*.25},{t:'Result',w:CW*.25,m:1}],[[V(vi.leak5),V(vi.leak120),diff(vi.leak5,vi.leak120),cellVal(r,LBY.leak,'R')]]);
  /* function tests */
  const fw=34;const ftCols=[{t:'Item',w:CW-6*fw},{t:'TFU INC',w:fw,m:1},{t:'TFU OUT',w:fw,m:1},{t:'TFU Final',w:fw,m:1},{t:'SCU INC',w:fw,m:1},{t:'SCU OUT',w:fw,m:1},{t:'SCU Final',w:fw,m:1}];
  let firstFt=true;
@@ -1449,6 +1472,8 @@ async function buildPdf(r){
  /* HLD */
  sect('HLD APPENDIX',isHld(r)?'':'NOT HLD');
  if(!isHld(r))table([{t:'',w:CW}],[['NOT HLD – 380-HD unit']],{head:false});
+ else if(CU){table([{t:'Item',w:CW-50},{t:'Result',w:50,m:1}],[[LBY.abmleak.t,cellVal(r,LBY.abmleak,'R')]]);
+  table([{t:'HLD specific tests',w:CW-120},{t:'INC',w:40,m:1},{t:'OUT',w:40,m:1},{t:'Final',w:40,m:1}],T.hldt.map(l=>{const L=LBY[l[0]];return [l[1],cellVal(r,L,'0'),cellVal(r,L,'1'),cellVal(r,L,'2')];}));}
  else{table([{t:'ABM leak check: 5 min (PSI)',w:CW*.25},{t:'120 min (PSI)',w:CW*.25},{t:'Differential',w:CW*.25},{t:'Result',w:CW*.25,m:1}],[[V(vh.abm5),V(vh.abm120),diff(vh.abm5,vh.abm120),cellVal(r,LBY.abmleak,'R')]]);
   table([{t:'HLD specific tests',w:CW-120-120},{t:'Measured INC / OUT / Final',w:120},{t:'INC',w:40,m:1},{t:'OUT',w:40,m:1},{t:'Final',w:40,m:1}],T.hldt.map(l=>{const L=LBY[l[0]];return [l[1],l[2]?[0,1,2].map(s=>vh[l[0]+'_'+s]||'—').join(' / ')+' '+l[2]:'',cellVal(r,L,'0'),cellVal(r,L,'1'),cellVal(r,L,'2')];}));
   table([{t:'HLD system settings *',w:CW*.6},{t:'Value',w:CW*.4}],[{sub:'Mechanical Alignment Correction *'}].concat(['ir','eo'].flatMap(s=>['az','el'].map(a=>[(s==='ir'?'IR':'EO')+' NFOV/SNFOV '+a.toUpperCase()+' Correction (µRad)',V(vh['mac'+s+a])]))).concat([{sub:'ABS Gimbal Position *'}]).concat([['oaz','Outer AZ Position'],['oel','Outer EL Position'],['iaz','Inner AZ Position'],['iel','Inner EL Position']].map(z=>[z[1]+' (°)',V(vh['abs'+z[0]])])).concat([{sub:'Manual Boresight * (IR H, IR V, EO H, EO V)'}]).concat(['WFOV','MFOV','NFOV/SNFOV','UNFOV'].map((f,i)=>[f,{t:['irh','irv','eoh','eov'].map(z=>vh['mb'+i+z]||'—').join(' / ')}])),{rh:12});}
@@ -1466,8 +1491,8 @@ async function buildPdf(r){
   if(sg.img){try{d.addImage(sg.img,'PNG',x+6,y+12,Math.min(w-12,150),30);}catch(e){}}
   d.line(x+6,y+46,x+w-6,y+46);sz(7.5);tx(wrap([sg.name||'',sg.emp?'Emp # '+sg.emp:'',sg.date?isoToMdy(sg.date):''].filter(Boolean).join('   '),w-10)[0]||'',x+6,y+57);});y+=72;}
  /* footers */
- const N=d.getNumberOfPages();for(let p=1;p<=N;p++){d.setPage(p);sz(6.3);norm();d.setTextColor(90);tx(wrap(T.itar,CW),W/2,H-40,{align:'center'});sz(7.5);d.setTextColor(0);tx('Based on '+T.doc+' · filled on a tablet · '+CREDIT,M,H-16);tx('Page '+p+' of '+N,W-M,H-16,{align:'right'});}
- return {blob:d.output('blob'),name:fileName(r)};}
+ const N=d.getNumberOfPages();for(let p=1;p<=N;p++){d.setPage(p);if(!CU){sz(6.3);norm();d.setTextColor(90);tx(wrap(T.itar,CW),W/2,H-40,{align:'center'});bold();sz(8);d.setTextColor(200,0,0);tx('FOR INTERNAL USE ONLY',W/2,H-26,{align:'center'});norm();}sz(7.5);d.setTextColor(0);tx((CU?'Customer copy · ':'')+'Based on '+T.doc+' · filled on a tablet · '+CREDIT,M,H-16);tx('Page '+p+' of '+N,W-M,H-16,{align:'right'});}
+ return {blob:d.output('blob'),name:fileName(r,mode)};}
 
 /* ---------- init ---------- */
 SendTo.init({rec:()=>S.rec,get:r=>r&&r.hdr?r.hdr.custEmail:'',set:(r,v)=>{r.hdr.custEmail=v;},dirty:()=>save()});
@@ -1477,7 +1502,7 @@ init();
 /* launcher "recent reports" + #resume=<id> (shared tscRecent script) */
 window.__tscAd={ready:()=>S.view==='home'&&!!document.querySelector('[data-act="new"]'),
  cur:()=>{if(S.view!=='form'||!S.rec)return null;const r=S.rec;return {id:r.id,sn:(r.hdr.rma?'RMA '+r.hdr.rma:'')+(r.v.in.tfuSn?(r.hdr.rma?' · ':'')+'TFU '+r.v.in.tfuSn:'')||'Untitled',st:STEPS[S.tab]||'',done:!!r.done,t:+r.updated||0,pos:{t:S.tab,s:S.sec||0,y:Math.round(window.scrollY)}};},
- open:(id,p)=>{if(!RECS[id])return false;S.rec=fix(RECS[id]);S.tab=p.t||0;S.sec=p.s||0;S.pdf=null;S.view='form';render();return true;},
+ open:(id,p)=>{if(!RECS[id])return false;S.rec=fix(RECS[id]);S.tab=p.t||0;S.sec=p.s||0;S.secs={};S.pdf=null;S.view='form';render();return true;},
  say:t=>toast(t)};
 </script>
 <script>
@@ -1529,7 +1554,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='e85dcf9c7c';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='c2935dbe20';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1657,5 +1682,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.27 · 12/10/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.28 · 12/10/2026</div>
 </body></html>
