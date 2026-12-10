@@ -1057,7 +1057,7 @@ const SET=[
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.28 · 12/10/2026', REVNUM='2.28';
+const CREDIT='TSC Digital Inspection Site · Rev 2.29 · 12/10/2026', REVNUM='2.29';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1271,7 +1271,7 @@ function reportHtml(){const r=S.rec;if(S.pdf)return doneInner();let h='';
  h+='<div class="card"><h3>Non-warranty repairs</h3><div class="grid">'+inp('hdr.salesOrder','Sales Order',{opt:1})+inp('hdr.po','Purchase Order',{opt:1})+'</div></div>';
  h+='<div class="card"><h3>Notes (optional)</h3><textarea data-k="notes" placeholder="General notes for the report">'+esc(r.notes||'')+'</textarea></div>';
  h+='<div class="card" id="revcard">'+revInner()+'</div>';
- h+='<div class="card"><h3>Outgoing sign-off</h3>'+sigBlock('t')+sigBlock('in')+sigBlock('qa')+'<p class="muted" style="margin-top:10px">'+esc(T.coc)+'</p><p class="muted">'+esc(T.dgr)+'</p></div>';
+ h+='<div class="card"><h3>Outgoing sign-off</h3>'+sigBlock('t')+sigBlock('in')+'<p class="muted" style="margin-top:10px">'+esc(T.coc)+'</p><p class="muted">'+esc(T.dgr)+'</p></div>';
  h+='<div class="card"><h3>Make the report</h3><button class="big intb" data-act="finish" data-m="int">🔒 FOR INTERNAL USE ONLY<small>Full report with settings and readings (ITAR). Print or download only – not for email.</small></button><div style="height:10px"></div><button class="pri big custb" data-act="finish" data-m="cust">✉ For email to customer<small>Results, sign-offs and Certificate of Conformance. No settings, laser zones or readings.</small></button></div>';
  return h+'<div style="height:10px"></div>'+navBtns('Punch List','');}
 function diff(a,b){const x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)?(Math.round((x-y)*1000)/1000)+' PSI':'—';}
@@ -1485,7 +1485,7 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  /* outgoing sign-off */
  sect('OUTGOING');
  table([{t:'Non-warranty repairs: Sales Order',w:CW/2},{t:'Purchase Order',w:CW/2}],[[V(r.hdr.salesOrder,1),V(r.hdr.po,1)]]);
- sigRow(['t','in','qa']);
+ sigRow(['t','in']);
  need(60);sz(7.5);const coc=wrap(T.coc,CW);tx(coc,M,y+8);y+=coc.length*9+6;bold();tx(wrap(T.dgr,CW),M,y+6);norm();y+=16;
  function sigRow(keys){const w=CW/keys.length;need(74);keys.forEach((k,i)=>{const x=M+i*w,sg=r.sig[k]||{};d.rect(x,y,w,66);bold();sz(7.5);tx(wrap(SIGS[k],w-8)[0],x+4,y+9);norm();
   if(sg.img){try{d.addImage(sg.img,'PNG',x+6,y+12,Math.min(w-12,150),30);}catch(e){}}
@@ -1554,7 +1554,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='c2935dbe20';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='19afd7479a';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1682,5 +1682,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.28 · 12/10/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.29 · 12/10/2026</div>
 </body></html>
