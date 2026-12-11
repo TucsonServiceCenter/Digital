@@ -1078,7 +1078,7 @@ const SET=[
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.36 · 12/11/2026', REVNUM='2.32';
+const CREDIT='TSC Digital Inspection Site · Rev 2.37 · 12/11/2026', REVNUM='2.37';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1470,7 +1470,8 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  {const res=result(r),fi=incFound(r);bold();sz(10);d.setTextColor(...(res==='PASS'?[0,120,45]:res==='FAIL'?[200,25,25]:[150,100,0]));tx('REPAIR RESULT: '+res,M,y+8);d.setTextColor(0);norm();sz(7.5);tx('Result is from the outgoing checks.'+(fi?' '+fi+' issue'+(fi>1?'s were':' was')+' found on incoming (INC column) – the reason for the repair, not a failure.':''),M+170,y+8);y+=16;}
  sect('INVENTORY','As received / as shipped');
  const iw=(CW-40)/6;const invR=k=>(k==='scu'&&r.tg.noScu)?[{t:'SCU',b:1},'N/A','N/A','N/A','N/A','N/A','N/A']:[{t:k.toUpperCase(),b:1},V(vi[k+'Pn']),V(vi[k+'Sn']),(k!=='abm'&&vi[k+'RevNA'])?'N/A':V(vi[k+'Rev']),V(vo[k+'Pn']),V(vo[k+'Sn']),V(vo[k+'Rev'])];
- table([{t:'',w:40},{t:'Rcvd Part Number',w:iw},{t:'Rcvd Serial Number',w:iw},{t:'Rcvd Rev',w:iw},{t:'Shipped Part Number',w:iw},{t:'Shipped Serial Number',w:iw},{t:'Shipped Rev',w:iw}],[invR('tfu'),invR('scu')].concat(isHld(r)?[invR('abm')]:[]));
+ table([{t:'',w:40},{t:'Rcvd Part Number',w:iw},{t:'Rcvd Serial Number',w:iw},{t:'Rcvd Rev',w:iw},{t:'Shipped Part Number',w:iw},{t:'Shipped Serial Number',w:iw},{t:'Shipped Rev',w:iw}],[invR('tfu')].concat(r.tg.noScu?[]:[invR('scu')]).concat(isHld(r)?[invR('abm')]:[]));
+ if(r.tg.noScu){sz(7.5);tx('SCU: N/A – no SCU with this unit. SCU columns are left out of this report.',M,y+2);y+=10;}
  {const ci=(vi.custIssues||'').trim(),oi=(vi.obsIssues||'').trim();sect('CUSTOMER REPORTED AND OBSERVED ISSUES');
   table([{t:'Customer Reported Issues',w:CW/2},{t:'Observed Issues',w:CW/2}],[[{t:ci||'None recorded'},{t:oi||'None recorded'}]],{rh:28});}
  const LW=CW-50;const one=(l)=>[l.t,cellVal(r,l,'R')];
@@ -1498,16 +1499,16 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  /* internal + leak */
  sect('INTERNAL INSPECTION','After repair, before any final cover installation');
  if(r.tg.intNR)table([{t:'',w:CW}],[['Internal inspection not required – covers not removed']],{head:false});
- else{table([{t:'Item',w:CW-100},{t:'TFU After',w:50,m:1},{t:'SCU After',w:50,m:1}],T.int.map(l=>[l[1],cellVal(r,LBY[l[0]],'T'),cellVal(r,LBY[l[0]],'S')]));sigRow(['ii']);}
+ else{if(r.tg.noScu)table([{t:'Item',w:CW-50},{t:'TFU After',w:50,m:1}],T.int.map(l=>[l[1],cellVal(r,LBY[l[0]],'T')]));else table([{t:'Item',w:CW-100},{t:'TFU After',w:50,m:1},{t:'SCU After',w:50,m:1}],T.int.map(l=>[l[1],cellVal(r,LBY[l[0]],'T'),cellVal(r,LBY[l[0]],'S')]));sigRow(['ii']);}
  sect('TFU LEAK CHECK','Refer to TP95001250-PRG');
  if(CU)table([{t:'Item',w:CW-50},{t:'Result',w:50,m:1}],[[LBY.leak.t,cellVal(r,LBY.leak,'R')]]);else table([{t:'5 min (PSI)',w:CW*.25},{t:'120 min (PSI)',w:CW*.25},{t:'Differential',w:CW*.25},{t:'Result',w:CW*.25,m:1}],[[V(vi.leak5),V(vi.leak120),diff(vi.leak5,vi.leak120),cellVal(r,LBY.leak,'R')]]);
  /* function tests */
- const fw=34;const ftCols=[{t:'Item',w:CW-6*fw},{t:'TFU INC',w:fw,m:1},{t:'TFU OUT',w:fw,m:1},{t:'TFU Final',w:fw,m:1},{t:'SCU INC',w:fw,m:1},{t:'SCU OUT',w:fw,m:1},{t:'SCU Final',w:fw,m:1}];
+ const fw=34,NS=!!r.tg.noScu,ftKeys=NS?['T0','T1','T2']:['T0','T1','T2','S0','S1','S2'];const ftCols=NS?[{t:'Item',w:CW-3*fw},{t:'TFU INC',w:fw,m:1},{t:'TFU OUT',w:fw,m:1},{t:'TFU Final',w:fw,m:1}]:[{t:'Item',w:CW-6*fw},{t:'TFU INC',w:fw,m:1},{t:'TFU OUT',w:fw,m:1},{t:'TFU Final',w:fw,m:1},{t:'SCU INC',w:fw,m:1},{t:'SCU OUT',w:fw,m:1},{t:'SCU Final',w:fw,m:1}];
  let firstFt=true;
- T.blocks.forEach(b=>{if(firstFt){sect('COMPONENT / FUNCTION EVALUATION AND INSPECTION');firstFt=false;}
+ T.blocks.forEach(b=>{const rows=b.lines.filter(l=>!NS||l[2].slice(0,3)!=='GGG');if(!rows.length)return;if(firstFt){sect('COMPONENT / FUNCTION EVALUATION AND INSPECTION',NS?'SCU N/A – TFU columns only':'');firstFt=false;}
   const ni=b.ni&&r.tg['ni_'+b.id];const subNi=b.subs?b.subs.filter(s=>r.tg['ni_'+s[0]]).map(s=>s[1]):[];
   need(60);bold();sz(9);tx(b.t.toUpperCase()+(ni?'  –  '+b.ni.toUpperCase():subNi.length?'  –  '+subNi.join(', '):''),M,y+8);norm();y+=12;
-  table(ftCols,b.lines.map(l=>{const L=LBY[l[0]];return [l[1]].concat(['T0','T1','T2','S0','S1','S2'].map((k,i)=>L.mask[i]==='G'?'grey':cellVal(r,L,k)));}),{hh:20});
+  table(ftCols,rows.map(l=>{const L=LBY[l[0]];return [l[1]].concat(ftKeys.map((k,i)=>L.mask[i]==='G'?'grey':cellVal(r,L,k)));}),{hh:20});
   if(b.id==='las'&&!ni)sigRow(['lf']);});
  /* final */
  sect('FINAL INSPECTION','Completed by the tech doing the final check');
@@ -1547,6 +1548,7 @@ window.__tscAd={ready:()=>S.view==='home'&&!!document.querySelector('[data-act="
  cur:()=>{if(S.view!=='form'||!S.rec)return null;const r=S.rec;return {id:r.id,sn:(r.hdr.rma?'RMA '+r.hdr.rma:'')+(r.v.in.tfuSn?(r.hdr.rma?' · ':'')+'TFU '+r.v.in.tfuSn:'')||'Untitled',st:STEPS[S.tab]||'',done:!!r.done,t:+r.updated||0,pos:{t:S.tab,s:S.sec||0,y:Math.round(window.scrollY)}};},
  open:(id,p)=>{if(!RECS[id])return false;S.rec=fix(RECS[id]);S.tab=p.t||0;S.sec=p.s||0;S.secs={};S.pdf=null;S.view='form';render();return true;},
  say:t=>toast(t)};
+
 </script>
 <script>
 /* ===== Return to last opened report (all forms, Ravi 2026-11-02) =====
@@ -1597,7 +1599,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='361d963bb7';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='d1ccc18bd2';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1725,5 +1727,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.36 · 12/11/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.37 · 12/11/2026</div>
 </body></html>
