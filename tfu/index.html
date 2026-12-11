@@ -1062,23 +1062,17 @@ const T={
  dgr:'Ship per IATA Dangerous Goods Regulations (DGR) classification UN 3091, Lithium metal batteries contained in equipment.',
  itar:'WARNING - This document contains technical data whose export or disclosure to Non-U.S. Persons, wherever located, is restricted by the International Traffic in Arms Regulations (ITAR) (22 C.F.R. Sections 120-130). This document may not be exported without the prior authorization of the U.S. Department of State.'
 };
-/* system settings: one list, recorded as received (v.in) and as shipped (v.out). [key,label,type,unit,opts]  * = Factory Menu required */
-const SET=[
- {g:'Serial communications',tbl:{cols:['Protocol','Baud Rate','Data Bits','Parity','Stop Bits','Flow Control','Platform Packet Status Frame'],rows:[['c1','Com #1 RS422'],['c2','Com #2 RS422']]}},
- {g:'Other interfaces',f:[['arinc','ARINC 429'],['mil','MIL STD 1553B'],['rt','RT Address'],['eth','Ethernet','sel','',['N/A','Serial Type A','Cursor On Target']],['ethpps','Ethernet – Platform Packet Status Frame']]},
- {g:'Video',f:[['privid','Pri Vid Channel'],['dfmt','Digital Format'],['vrouter','Video Router *'],['inv','TFU Inverted?','yn'],['symA1','Analog #1 symbology disabled','chk'],['symA2','Analog #2 symbology disabled','chk'],['symA3','Analog #3 symbology disabled','chk'],['symD1','Digital #1 symbology disabled','chk'],['symD2','Digital #2 symbology disabled','chk'],['symD3','Digital #3 symbology disabled','chk']]},
- {g:'Network and MTI',f:[['ip','TFU IP Address'],['mask','TFU Netmask'],['gw','TFU Gateway'],['mtiip','MTI Server IP'],['mtiport','MTI Server Port'],['mtien','MTI Enabled','yn']]},
- {g:'Alignment and positions',f:[['azal','AZ Alignment','n','°'],['antx','Antenna Offset X','n','cm'],['anty','Antenna Offset Y','n','cm'],['antz','Antenna Offset Z','n','cm'],['stowaz','Stow Position AZ','n','°'],['stowel','Stow Position EL','n','°'],['cageaz','Cage Position AZ','n','°'],['cageel','Cage Position EL','n','°'],['goiaz','Gimbal Offset Inner AZ *','n','°'],['goiel','Gimbal Offset Inner EL *','n','°'],['gooel','Gimbal Offset Outer EL *','n','°'],['imuh','IMU Offset Heading *','n','°'],['imup','IMU Offset Pitch *','n','°']]},
- {g:'UHCU and AUX',f:[['uhcu1','UHCU Comm1','tna'],['uhcu2','UHCU Comm2','tna'],['aux1','AUX 1'],['aux2','AUX 2'],['aux3','AUX 3'],['aux4','AUX 4'],['aux5','AUX 5'],['aux6','AUX 6']]},
- {g:'Blending offsets *',blend:1}
-];
+/* Settings step (since Rev 2.38): two checks, Pass / Fail / N/A with notes; they count toward the outgoing result */
+const SETCHK=[
+ ['g1','Used customer-controlled settings document (if applicable)'],
+ ['g2','Baud rate double-checked (Serial type A, 115200, etc.)']];
 
 'use strict';
 /* TFU / Camera Repair - Star SAFIRE 380-HD/HLD Service Acceptance Test - core.
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.37 · 12/11/2026', REVNUM='2.37';
+const CREDIT='TSC Digital Inspection Site · Rev 2.38 · 12/11/2026', REVNUM='2.38';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1121,6 +1115,7 @@ const LINES=(()=>{const a=[];
  T.ext.forEach(l=>a.push({kind:'ext',id:l[0],t:l[1],page:'inc',cells:[{k:'R',lab:''}]}));
  T.flags.forEach(l=>a.push({kind:'flag',id:l[0],t:l[1],page:'inc',cells:[{k:'R',lab:''}]}));
  T.int.forEach(l=>a.push({kind:'int',id:l[0],t:l[1],page:'int',cells:[{k:'T',lab:'TFU'},{k:'S',lab:'SCU'}]}));
+ SETCHK.forEach(l=>a.push({kind:'set',id:l[0],t:l[1],page:'set',cells:[{k:'R',lab:''}]}));
  a.push({kind:'leak',id:'leak',t:'TFU leak check: purged 60 minutes, pressure recorded at 5 and 120 minutes, differential within the limit in TP95001250-PRG',page:'int',cells:[{k:'R',lab:''}]});
  T.blocks.forEach(b=>b.lines.forEach(l=>{const cells=[];['T','S'].forEach((u,ui)=>[0,1,2].forEach(st=>{if(l[2][ui*3+st]==='.')cells.push({k:u+st,lab:u==='T'?'TFU':'SCU',unit:u,stage:st});}));a.push({kind:'ft',id:l[0],t:l[1],mask:l[2],sub:l[3]||'',blk:b.id,page:b.page,cells});}));
  T.fin.forEach(l=>a.push({kind:'fin',id:l[0],t:l[1],only:l[2]||'',page:'fin',cells:[{k:'O',lab:'OUT',stage:1},{k:'F',lab:'Final',stage:2}]}));
@@ -1154,7 +1149,7 @@ function modelLabel(r){return (T.models.find(m=>m.id===r.model)||{label:r.model}
 
 /* ---------- UI (same look and controls as the LVSS checksheets) ---------- */
 const LOGO=(document.getElementById('logo')||{}).textContent||'';
-const secOf=l=>l.kind==='ext'||l.kind==='flag'?'ext':l.kind==='int'?'int':l.kind==='leak'?'leak':l.kind==='ft'?l.blk:l.kind==='fin'?'fin':'hld';
+const secOf=l=>l.kind==='set'?'set':l.kind==='ext'||l.kind==='flag'?'ext':l.kind==='int'?'int':l.kind==='leak'?'leak':l.kind==='ft'?l.blk:l.kind==='fin'?'fin':'hld';
 /* incoming = INC boxes (and external inspection); outgoing = OUT + Final boxes, internal inspection, leak check, final inspection */
 const phaseOf=(l,c)=>(l.kind==='ext'||l.kind==='flag')?'in':(l.kind==='ft'||l.kind==='hldt')?(c.stage===0?'in':'out'):'out';
 const SECS_IN=[{id:'ext',t:'External inspection',ph:'in'}]
@@ -1258,37 +1253,23 @@ function itemHtml(l,n,ph){const r=S.rec,x=stOf(r,l.id),auto=autoNA(r,l);const fa
 function flagHtml(l,n){const r=S.rec,v=((r.st[l[0]]||{}).c||{}).R||'';return '<div class="it t4'+(v==='y'?' blk':'')+'" id="r-'+l[0]+'"><div class="n">'+n+'</div><div class="tx"><span>'+esc(l[1])+'</span></div><div></div><div class="bxs"><span class="bg yn">'+[['y','Yes'],['n','No']].map(o=>'<button class="chip'+(v===o[0]?' on':'')+(v?'':' bl')+'" data-act="setv" data-k="st.'+l[0]+'.c.R" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</span></div></div>';}
 function repaintItem(id){const el=document.getElementById('r-'+id);if(!el)return;const l=LBY[id];const n=el.querySelector('.n').textContent,ph=el.dataset.ph||'in';const w=document.createElement('div');w.innerHTML=itemHtml(l,n,ph);const nn=w.firstChild;el.replaceWith(nn);hydrate(nn);
  const sj=$('#secJump');if(sj){const i=+sj.value,L=secsOf(ph);sj.options[i].textContent=secLabel(S.rec,L[i],i);}}
-/* 4. Settings */
-function settingsHtml(){const r=S.rec,side=S.side||'in';let h='<div class="chips seg">'+[['in','As received'],['out','As shipped']].map(z=>'<button class="chip'+(side===z[0]?' on':'')+'" data-act="side" data-v="'+z[0]+'">'+z[1]+'</button>').join('')+'</div>';
- h+='<p class="muted">'+(side==='in'?'System settings as received. * = Factory Menu required. Platform Packet Status Frame is in the PROTOCOLS menu.':'System settings as shipped, completed by the tech doing the final check. * = Factory Menu required.')+'</p>';
- if(side==='out')h+='<div class="row" style="margin-bottom:10px"><button data-act="copyin">📋 Copy all values from “as received”</button></div>';
- h+=setHtml(side)+zonesHtml(side);
- if(side==='out')h+='<div class="card"><h3>Control unit</h3>'+yn('v.out.ctrl','Use customer preferred control unit',[['UHCU','UHCU'],['LCU','LCU']])+'<div class="grid">'+inp('v.out.ccpn','Controlled Configuration Part No.')+'</div></div>';
- return h+navBtns('Outgoing','Punch List');}
-function setHtml(side){const r=S.rec,p='v.'+side+'.';let h='';
- SET.forEach(g=>{h+='<div class="card"><h3>'+esc(g.g)+'</h3>';
-  if(g.tbl)g.tbl.rows.forEach(rw=>{h+='<div class="fovr"><b>'+esc(rw[1])+'</b><div class="grid">'+g.tbl.cols.map((c,i)=>inp(p+rw[0]+'_'+i,c)).join('')+'</div></div>';});
-  if(g.f)h+='<div class="grid">'+g.f.map(f=>{const k=p+f[0],t=f[2]||'t';
-   if(t==='yn')return yn(k,f[1]);if(t==='sel')return yn(k,f[1],f[4].map(x=>[x,x]));if(t==='chk')return '<div class="fld">'+chk(k,f[1])+'</div>';
-   if(t==='tna')return r.v[side][f[0]+'NA']?'<div class="fld"><label class="f">'+esc(f[1])+'</label><div class="calc">N/A</div>'+chk(k+'NA','N/A')+'</div>':'<div>'+inp(k,f[1])+chk(k+'NA','N/A')+'</div>';
-   return inp(k,f[1],{u:f[3],num:t==='n'});}).join('')+'</div>';
-  if(g.blend){const sna=r.v[side].swirNA;h+='<div class="grid">'+yn(p+'blendEn','Blending Enabled')+'<div class="fld">'+chk(p+'swirNA','SWIR offsets N/A')+'</div></div>';
-   T.fovs.forEach(f=>{h+='<div class="fovr"><b>'+f+'</b><div class="grid3">'+[['H','Horizontal','pix'],['V','Vertical','pix'],['S','Scaling','%']].map(z=>inp(p+'b'+f+z[0]+'e','EO '+z[1],{u:z[2],num:1})+(sna?'':inp(p+'b'+f+z[0]+'s','SWIR '+z[1],{u:z[2],num:1}))).join('')+'</div></div>';});}
-  h+='</div>';});
- return h;}
-function zonesHtml(side){const r=S.rec,v=r.v[side],p='v.'+side+'.';let h='<div class="card"><h3>Multiple laser fire region settings</h3>'+chk(p+'zna','All zones N/A (no laser fire regions set)')+chk(p+'zone1','Only 1 zone (Zone 0)');
- if(!v.zna){for(let z=0;z<16;z++){if(v.zone1&&z>0){h+='<div class="zone zoff"><b>Zone '+z+'</b> <span>N/A – only 1 zone</span></div>';continue;}const na=v['z'+z+'na'];let n=0;T.corners.forEach(c=>['az','el'].forEach(a=>{if(v['z'+z+c[0]+a]!==undefined&&v['z'+z+c[0]+a]!=='')n++;}));
-  h+='<details class="zone"'+(S.openZ===side+z?' open':'')+' data-z="'+side+z+'"><summary><b>Zone '+z+'</b> <span class="'+(na||n===8?'muted':'wtxt')+'">'+(na?'N/A':n+' of 8 filled')+'</span></summary>'+chk(p+'z'+z+'na','Zone '+z+' N/A')+(na?'':'<div class="zg">'+T.corners.map(c=>'<div class="fovr"><b>'+c[1]+'</b><div class="grid2">'+inp(p+'z'+z+c[0]+'az','AZ',{u:'°',num:1})+inp(p+'z'+z+c[0]+'el','EL',{u:'°',num:1})+'</div></div>').join('')+'</div>')+'</details>';}}
- return h+'</div>';}
-/* 4. Punch list */
+/* 4. Settings (since Rev 2.38: two checks + LP enabled / disabled) */
+const lpNA=r=>!!(r.tg.ni_las||r.tg.ni_lp);
+function lpVal(r){return lpNA(r)?'N/A':(r.v.out.lpSet||'');}
+function lpRow(n){const r=S.rec,na=lpNA(r),v=r.v.out.lpSet||'';return '<div class="it t4'+(na?' isna':'')+'" id="r-lpset"><div class="n">'+n+'</div><div class="tx"><span>LP (laser pointer) left enabled or disabled</span>'+(na?'<div class="autona">N/A: '+(r.tg.ni_las?'No lasers':'No LP')+' (set on the Lasers section)</div>':'<div class="autona">Record how the laser pointer was left. Does not affect pass / fail.</div>')+'</div><div></div><div class="bxs">'+(na?'<span class="box gx scuna">N/A</span>':'<span class="bg yn">'+['Enabled','Disabled'].map(o=>'<button class="chip'+(v===o?' on':'')+(v?'':' bl')+'" data-act="setv" data-k="v.out.lpSet" data-v="'+o+'">'+o+'</button>').join('')+'</span>')+'</div></div>';}
+function settingsHtml(){let h='<p class="muted" style="margin:0 0 8px">Tap the box: 1 = Pass ✓, 2 = Fail ✗, 3 = N/A, 4 = blank. Use ✎ for notes. These two checks count toward the outgoing result.</p><div class="secb">';
+ SETCHK.forEach((l,i)=>h+=itemHtml(LBY[l[0]],i+1,'out'));
+ h+=lpRow(SETCHK.length+1);
+ return h+'</div>'+navBtns('Outgoing','Punch List');}
 function punchHtml(){const r=S.rec;const fails=[],open=[];
  LINES.forEach(l=>{if(l.kind==='flag')return;l.cells.forEach(c=>{const v=cellVal(r,l,c.k);const lab=l.kind==='ft'?c.lab+' '+T.stages[c.stage]:l.kind==='int'?c.lab:l.kind==='fin'||l.kind==='hldt'?c.lab:'';const ph=phaseOf(l,c);if(v==='x')fails.push([l,lab,ph]);else if(!v)open.push([l,lab,ph]);});});
- const PH={in:'Incoming',out:'Outgoing'},secT=(l,ph)=>(secsOf(ph).find(s=>s.id===secOf(l))||{t:''}).t;
+ const PH={in:'Incoming',out:'Outgoing'},secT=(l,ph)=>secOf(l)==='set'?'Settings':(secsOf(ph).find(s=>s.id===secOf(l))||{t:''}).t;
  const fRow=([l,lab,ph])=>{const x=r.st[l.id]||{};return '<button class="pl" data-act="goto" data-id="'+l.id+'" data-ph="'+ph+'"><span class="m '+(ph==='out'?'x':'f2')+'">✗</span><span><b>'+PH[ph]+' · '+esc(secT(l,ph))+(lab?' · '+lab:'')+'</b><br>'+esc(l.t)+(x.note?'<br><span class="muted">Note: '+esc(x.note)+'</span>':'<br><span class="wtxt">No note yet</span>')+'</span></button>';};
  const fo=fails.filter(f=>f[2]==='out'),fin=fails.filter(f=>f[2]==='in');
  let h='<div class="card"><h3>Unresolved outgoing issues ('+fo.length+')</h3><p class="muted" style="margin:0 0 8px">Any of these makes the report a FAIL.</p>'+(fo.length?fo.map(fRow).join(''):'<p class="muted" style="margin:0">None – the outgoing checks have no failures.</p>')+'</div>';
  h+='<div class="card"><h3>Found on incoming ('+fin.length+')</h3><p class="muted" style="margin:0 0 8px">Issues the unit arrived with. They are the reason for the repair and do not fail the report – check them again in Outgoing.</p>'+(fin.length?fin.map(fRow).join(''):'<p class="muted" style="margin:0">Nothing found on incoming.</p>');
  h+='</div><div class="card"><h3>Still blank ('+open.length+')</h3>'+(open.length?'':'<p class="muted" style="margin:0">Every box is filled.</p>');
+ {const n=open.filter(o=>secOf(o[0])==='set').length;if(n)h+='<button class="pl" data-act="step" data-s="3"><span class="m e">'+n+'</span><span><b>Settings</b><br><span class="muted">'+n+' blank box'+(n>1?'es':'')+' – tap to open Settings</span></span></button>';}
  ['in','out'].forEach(ph=>secsOf(ph).forEach((s,i)=>{const n=open.filter(o=>o[2]===ph&&secOf(o[0])===s.id).length;if(n)h+='<button class="pl" data-act="sec" data-t="'+(ph==='in'?1:2)+'" data-i="'+i+'"><span class="m e">'+n+'</span><span><b>'+PH[ph]+' · '+esc(s.t)+'</b><br><span class="muted">'+n+' blank box'+(n>1?'es':'')+' – tap to open the section</span></span></button>';}));
  const miss=missingFields(r);if(miss.length)h+='<p class="wtxt" style="margin:10px 0 0">Blank fields: '+esc(miss.join(', '))+'</p>';
  return h+'</div>'+navBtns('Settings','Report');}
@@ -1320,6 +1301,7 @@ function missingFields(r){const m=[],h=r.hdr,vi=r.v.in,vo=r.v.out;
  if(!r.tg.noPower&&!r.tg.incFault)[['cool','Cool down time (in)'],['sysH','System hours (in)'],['swVer','Software version (in)']].forEach(z=>{if(!vi[z[0]])m.push(z[1]);});
  [['cool','Cool down time (out)'],['sysH','System hours (out)'],['swVer','Software version (out)']].forEach(z=>{if(!vo[z[0]])m.push(z[1]);});
  T.flags.forEach(f=>{if(!((r.st[f[0]]||{}).c||{}).R)m.push(f[1].split(' (')[0]);});
+ if(!lpVal(r))m.push('LP enabled / disabled (Settings)');
  if(!r.sig.t.img)m.push('Outgoing technician signature');
  return m;}
 function sigBlock(k){const r=S.rec,sg=r.sig[k],p='sig.'+k+'.';
@@ -1368,16 +1350,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'savenow':flush();paintSaved();break;
  case 'step':{S.secs=S.secs||{};S.secs[S.tab]=S.sec||0;S.tab=parseInt(b.dataset.s,10);S.sec=S.secs[S.tab]||0;if(S.tab!==5)S.pdf=null;render();break;}
  case 'sec':{if(b.dataset.t)S.tab=parseInt(b.dataset.t,10);S.sec=parseInt(b.dataset.i,10);render();break;}
- case 'goto':{const ph=b.dataset.ph||'in';S.tab=ph==='in'?1:2;S.sec=secsOf(ph).findIndex(s=>s.id===secOf(LBY[b.dataset.id]));render();const el=document.getElementById('r-'+b.dataset.id);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--blue)';setTimeout(()=>el.style.outline='',1600);}break;}
+ case 'goto':{if(secOf(LBY[b.dataset.id])==='set'){S.tab=3;render();const e2=document.getElementById('r-'+b.dataset.id);if(e2)e2.scrollIntoView({block:'center'});break;}const ph=b.dataset.ph||'in';S.tab=ph==='in'?1:2;S.sec=secsOf(ph).findIndex(s=>s.id===secOf(LBY[b.dataset.id]));render();const el=document.getElementById('r-'+b.dataset.id);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--blue)';setTimeout(()=>el.style.outline='',1600);}break;}
  case 'tog':togCell(b.dataset.id,b.dataset.c);break;
  case 'det':{const x=stOf(r,b.dataset.id);x.noteOpen=!x.noteOpen||!!x.note;repaintItem(b.dataset.id);const t=$('#r-'+b.dataset.id+' textarea');if(t&&x.noteOpen)t.focus();break;}
- case 'side':S.side=b.dataset.v;render();break;
  case 'setv':{const cur=getPath(b.dataset.k);setPath(r,b.dataset.k,cur===b.dataset.v?'':b.dataset.v);save();render(true);break;}
  case 'chk':{setPath(r,b.dataset.k,!getPath(b.dataset.k));if(getPath(b.dataset.k)&&/\.(zna|zone1)$/.test(b.dataset.k)){const sd=b.dataset.k.split('.')[1];r.v[sd][/zna$/.test(b.dataset.k)?'zone1':'zna']=false;}save();render(true);break;}
  case 'tg':{r.tg[b.dataset.k]=!r.tg[b.dataset.k];save();render(true);break;}
  case 'model':{r.model=b.dataset.v;save();render(true);break;}
  case 'chip':{const t=document.getElementById(b.dataset.t);if(t){t.value=b.dataset.v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}break;}
- case 'copyin':{const v=await ask('Copy “as received” values?','Every as-shipped setting is replaced with the as-received value. Then change only what is different.',[['no','Cancel'],['yes','Copy','pri']]);if(v==='yes'){Object.keys(r.v.in).forEach(k=>{if(/^(custIssues|obsIssues|cfgDoc|cfgPn|fdl|comments|leak5|leak120|tfuRevNA|scuRevNA|tfu(Pn|Sn|Rev)|scu(Pn|Sn|Rev)|abm(Pn|Sn|Rev)|cool|coolOn|irT|sysH|swPn|swVer|swCfg)$/.test(k))return;r.v.out[k]=r.v.in[k];});save();render(true);toast('Copied');}break;}
  case 'sameinv':{(r.tg.noScu?['tfu']:['tfu','scu']).forEach(k=>['Pn','Sn','Rev'].forEach(f=>{r.v.out[k+f]=r.v.in[k+f]||(f==='Rev'&&r.v.in[k+'RevNA']?'N/A':'');}));if(isHld(r))['Pn','Sn','Rev'].forEach(f=>r.v.out['abm'+f]=r.v.in['abm'+f]||'');save();render(true);break;}
  case 'sig':openSig(b.dataset.k);break;
  case 'sigclr':{r.sig[b.dataset.k].img='';save();render(true);break;}
@@ -1481,21 +1461,11 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  if(!CU){sect('FUNCTIONAL INSPECTION / SYSTEM VALUES',r.tg.noPower?'Incoming: unable to apply power, information not obtainable':'');
  const np=!!r.tg.noPower;const sv=(lab,k,u)=>[lab+(u?' ('+u+')':''),np?'N/A':V(vi[k]),V(vo[k])];
  table([{t:'Value',w:CW*.4},{t:'As received',w:CW*.3},{t:'As shipped',w:CW*.3}],[sv('Cool Down Time','cool','minutes'),sv('Cooler on Time','coolOn','hours'),sv('IR Detector Temperature','irT','K'),sv('System Hours','sysH','hours'),sv('Software Kit Part No.','swPn'),sv('Software Version','swVer'),sv('Software Config','swCfg'),
-  ['Configuration settings document?',np?'N/A':V(vi.cfgDoc&&(vi.cfgDoc+(vi.cfgDoc==='Yes'&&vi.cfgPn?' – P/N '+vi.cfgPn:''))),''],['Fault Data Log archived',np?'N/A':V(vi.fdl),''],['Control unit (customer preferred)','',V(vo.ctrl)],['Controlled Configuration Part No.','',V(vo.ccpn)]]);}
+  ['Configuration settings document?',np?'N/A':V(vi.cfgDoc&&(vi.cfgDoc+(vi.cfgDoc==='Yes'&&vi.cfgPn?' – P/N '+vi.cfgPn:''))),''],['Fault Data Log archived',np?'N/A':V(vi.fdl),'']]);}
  if((vi.comments||'').trim()){sect('INCOMING COMMENTS');sz(8.5);const l=wrap(vi.comments,CW);need(l.length*10+6);tx(l,M,y+8);y+=l.length*10+8;}
- /* settings (internal report only) */
- if(!CU){sect('SYSTEM SETTINGS','* Factory Menu required · as received / as shipped');
- const rows=[];const sval=(side,k,t)=>{const v=r.v[side];if(t==='chk')return v[k]?'Disabled':'—';if(t==='tna'&&v[k+'NA'])return 'N/A';return V(v[k]);};
- SET.forEach(g=>{rows.push({sub:g.g});
-  if(g.tbl)g.tbl.rows.forEach(rw=>g.tbl.cols.forEach((c,i)=>rows.push([rw[1]+' – '+c,V(vi[rw[0]+'_'+i]),V(vo[rw[0]+'_'+i])])));
-  if(g.f)g.f.forEach(f=>{const t=f[2]||'t';rows.push([f[1]+(f[3]?' ('+f[3]+')':''),sval('in',f[0],t),sval('out',f[0],t)]);});
-  if(g.blend){rows.push(['Blending Enabled',V(vi.blendEn),V(vo.blendEn)]);T.fovs.forEach(f=>[['H','Horizontal','pix'],['V','Vertical','pix'],['S','Scaling','%']].forEach(z=>{rows.push(['*'+f+' '+z[1]+' EO ('+z[2]+')',V(vi['b'+f+z[0]+'e']),V(vo['b'+f+z[0]+'e'])]);rows.push(['*'+f+' '+z[1]+' SWIR ('+z[2]+')',vi.swirNA?'N/A':V(vi['b'+f+z[0]+'s']),vo.swirNA?'N/A':V(vo['b'+f+z[0]+'s'])]);}));}});
- table([{t:'Setting',w:CW*.46},{t:'As received',w:CW*.27},{t:'As shipped',w:CW*.27}],rows,{rh:12});
- sect('MULTIPLE LASER FIRE REGION SETTINGS','AZ / EL in degrees · as received / as shipped');
- if(vi.zna&&vo.zna)table([{t:'',w:CW}],[['All zones N/A (received and shipped)']],{head:false});
- else{const zc=(side,z,c)=>{const v=r.v[side];if(v.zna||v['z'+z+'na'])return 'N/A';if(v.zone1&&z>0)return 'N/A (1 zone)';const a=v['z'+z+c+'az'],e=v['z'+z+c+'el'];return {t:(a||'—')+' / '+(e||'—'),blank:!a||!e};};const zr=[];
-  for(let z=0;z<16;z++){zr.push([{t:'Zone '+z,b:1},'Received'].concat(T.corners.map(c=>zc('in',z,c[0]))));zr.push(['','Shipped'].concat(T.corners.map(c=>zc('out',z,c[0]))));}
-  table([{t:'Zone',w:36},{t:'',w:44}].concat(T.corners.map(c=>({t:c[1],w:(CW-80)/4}))),zr,{rh:12});}}
+ /* settings checks (both reports) */
+ sect('SETTINGS');
+ table([{t:'Item',w:CW-50},{t:'Result',w:50,m:1}],SETCHK.map(l=>[l[1],cellVal(r,LBY[l[0]],'R')]).concat([['LP (laser pointer) left enabled or disabled',lpVal(r)==='N/A'?'na':lpVal(r)]]));
  /* internal + leak */
  sect('INTERNAL INSPECTION','After repair, before any final cover installation');
  if(r.tg.intNR)table([{t:'',w:CW}],[['Internal inspection not required – covers not removed']],{head:false});
@@ -1599,7 +1569,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='d1ccc18bd2';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='8961dac685';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1727,5 +1697,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.37 · 12/11/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.38 · 12/11/2026</div>
 </body></html>
