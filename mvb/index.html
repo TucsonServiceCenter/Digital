@@ -949,7 +949,7 @@ const T={
 /* Pan-Tilt Repair - core. Records stay on this tablet (localStorage). The report leaves only as a PDF (share sheet / mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.42 · 12/14/2026', REVNUM='2.42';
+const CREDIT='TSC Digital Inspection Site · Rev 2.43 · 12/14/2026', REVNUM='2.43';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1203,7 +1203,8 @@ async function buildPdf(r){
  function page(){if(pg>0)d.addPage();pg++;
   if(LOGO){try{d.addImage(LOGO,'JPEG',M,20,110,24.7);}catch(e){}}
   bold();sz(13);tx('PAN/TILT REPAIR CHECKLIST',W-M,30,{align:'right'});sz(9.5);tx('Inspection and function evaluation',W-M,43,{align:'right'});norm();
-  sz(8);tx('RMA # '+(r.hdr.rma||'____')+'   ·   Pan/tilt S/N '+(r.hdr.sn||'____'),W-M,54,{align:'right'});
+  /* RMA / S/N are in the header table on page 1; repeat them up here only on later pages (Rev 2.43) */
+  if(pg>1){sz(8);tx('RMA # '+(r.hdr.rma||'____')+'   ·   Pan/tilt S/N '+(r.hdr.sn||'____'),W-M,54,{align:'right'});}
   d.setDrawColor(0);d.setLineWidth(.6);d.line(M,60,W-M,60);d.setLineWidth(.4);y=68;}
  function need(h){if(y+h>BOT)page();}
  function sect(t,sub){need(40);d.setFillColor(...NAVY);d.rect(M,y,CW,14,'F');bold();sz(9.5);d.setTextColor(255);tx(t,M+5,y+10);if(sub){norm();sz(7.5);tx(sub,W-M-5,y+10,{align:'right'});}d.setTextColor(0);norm();y+=16;}
@@ -1304,7 +1305,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='17b76a06ce';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='6cf2b8ed40';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1432,5 +1433,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.42 · 12/14/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.43 · 12/14/2026</div>
 </body></html>
