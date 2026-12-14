@@ -13452,7 +13452,7 @@ const hidden=(rec,sec)=>isLegacy(sec)&&!rec.legacy;
 const SPARES=[['pan','Oil drain pan',[]],['foil','Oil filter',[]],['ffuel','Fuel filter',[]],['fair','Air filter',[]],['oil','Oil',[['d','How many quarts?'],['d2','Oil type / grade']]],['tow','Shop towels',[]],['spr','Cleaning spray',[]]];
 function newSpares(){const it={};SPARES.forEach(x=>it[x[0]]={on:false,d:'',d2:''});return {a:'',it,other:'',xi:[],sec:'',where:'',oilUse:''}}
 function sparesLeft(r){const s=r.spares;if(!s||s.a!=='yes')return[];const L=SPARES.filter(x=>s.it[x[0]]&&s.it[x[0]].on).map(x=>{const q=s.it[x[0]];const det=x[0]==='oil'?[q.d?q.d+' qt':'',q.d2].filter(Boolean).join(', '):q.d;return {k:x[0],n:x[1],det,pk:'sk:'+x[0]}});if(s.it.filt&&s.it.filt.on)L.splice(1,0,{k:'filt',n:'Extra filters',det:s.it.filt.d||'',pk:'sk:filt'});(s.xi||[]).forEach(c=>{if((c.t||'').trim())L.push({k:'x:'+c.id,n:'Other',det:c.t.trim(),pk:'sx:'+c.id});});if((s.other||'').trim())L.push({k:'other',n:'Other',det:s.other.trim()});const ou=(s.oilUse||'').trim();if(ou&&L.length){const o=L.find(x=>x.k==='oil');if(o)o.det=(o.det?o.det+'   |   ':'')+'Generator uses: '+ou;else L.push({k:'oilreq',n:'Oil requirement',det:'Generator uses: '+ou});}return L}
-const SVC=[['pmxs','Silver PMx (IS-SWSILVERTE)'],['pmxsc','Silver PMx Co-Located (IS-SWSILVERco)'],['pmxg','Gold PMx (IS-SWGOLDTE)'],['pmxgc','Gold PMx Co-Located (IS-SWGOLDco)'],['war','Warranty'],['nw','Non-Warranty'],['cv','Courtesy Visit'],['insp','Inspection only']];
+const SVC=[['pmxs','Silver PMx (IS-SWSILVERTE)'],['pmxsc','Silver PMx Co-Located (IS-SWSILVERco)'],['pmxg','Gold PMx (IS-SWGOLDTE)'],['pmxgc','Gold PMx Co-Located (IS-SWGOLDco)'],['train','SkyWatch Orientation and Training'],['war','Warranty'],['nw','Non-Warranty'],['cv','Courtesy Visit'],['insp','Inspection only']];
 const PMX_OLD='PMx (Preventative Maintenance Service)';
 function repGroups(r){return {war:[],nw:[]}} /* Rev 1.49: repairs are noted in the report only, never on the completion certificate */
 function svcLines(r){const g=repGroups(r),sel=r.svc.sel||{},out=[];
@@ -15111,7 +15111,7 @@ document.addEventListener('change',e=>histCommit(e.target),true);
 ['scroll','resize'].forEach(ev=>window.addEventListener(ev,histPlace,true));if(window.visualViewport){visualViewport.addEventListener('resize',histPlace);visualViewport.addEventListener('scroll',histPlace);}
 
 /* ===== AUTHOR CREDIT - REQUIRED. Do not remove or alter (see credit_check.py). ===== */
-const CREDIT={by:'Ravi Ramsundar',built:'11/17/2026',site:'169'};window.SITE_REV=CREDIT.site;
+const CREDIT={by:'Ravi Ramsundar',built:'11/17/2026',site:'170'};window.SITE_REV=CREDIT.site;
 function creditRev(rev){rev=String(rev||'').replace(/\s*\(.*\)\s*$/,'').trim();if(!rev)return '';return /^rev/i.test(rev)?rev:'Rev '+rev;}
 function creditText(rev){const r='Rev 1.88';return 'Designed & developed by '+CREDIT.by+'  ·  '+(r?r+'  ·  ':'')+CREDIT.built;}
 function creditCurRev(){try{return typeof curTpl==='function'?curTpl().revision:(S.tpl&&S.tpl.revision)}catch(e){return ''}}
@@ -15174,7 +15174,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='f49cdf4466';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='075a86fbfb';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);Promise.resolve().then(function(){return typeof save==='function'?save():0;}).catch(function(){}).then(function(){return fetch(location.pathname,{cache:'reload'});}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -17149,5 +17149,5 @@ document.addEventListener('change',function(e){
 /* Warranty visit tile (Rev 2.11) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pt="warrvisit"]');if(b){e.preventDefault();location.href='warranty/';}});
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.36 · 12/11/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.46 · 12/14/2026</div>
 </body></html>
