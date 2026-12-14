@@ -949,7 +949,7 @@ const T={
 /* Pan-Tilt Repair - core. Records stay on this tablet (localStorage). The report leaves only as a PDF (share sheet / mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.40 · 12/14/2026', REVNUM='2.40';
+const CREDIT='TSC Digital Inspection Site · Rev 2.42 · 12/14/2026', REVNUM='2.42';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -984,12 +984,14 @@ function stOf(r,id){return r.st[id]||(r.st[id]={c:{}});}
 const fnOf=c=>T.fn.filter(l=>!l[2]||l[2]===c);
 const LINES=(()=>{const a=[];
  T.ext.forEach(l=>a.push({kind:'ext',sec:'ext',id:l[0],t:l[1],cells:[{k:'R'}]}));
+ /* external inspection again after the repair (OUT): x1..x3, counts toward pass / fail (since Rev 2.42) */
+ T.ext.forEach(l=>a.push({kind:'post',sec:'exto',id:'x'+l[0].slice(1),t:l[1],cells:[{k:'R'}]}));
  ['pre','post'].forEach(k=>T.con.forEach(c=>fnOf(c[0]).forEach(l=>a.push({kind:k,con:c[0],sec:k+c[0],id:(k==='pre'?'p':'q')+c[0]+l[0].slice(1),t:l[1],cells:[{k:'R'}]}))));
  return a;})();
 const conName=l=>(T.con.find(c=>c[0]===l.con)||['','',''])[2];
 const LBY={};LINES.forEach(l=>LBY[l.id]=l);
 /* reason a box is N/A without the tech choosing it */
-function autoNA(r,l){if(l.kind==='pre'&&r.tg.noPre)return 'Pre-repair evaluation not possible (pan/tilt would not power up or communicate)';return '';}
+function autoNA(r,l){if(l.kind==='pre'&&l.con&&r.tg.noPre)return 'Pre-repair evaluation not possible (pan/tilt would not power up or communicate)';return '';}
 function cellVal(r,l,k){if(autoNA(r,l))return 'na';const x=r.st[l.id];return x&&x.c?(x.c[k]||''):'';}
 /* counting */
 function counts(r,filter){const c={p:0,x:0,na:0,todo:0,tot:0};LINES.forEach(l=>{l.cells.forEach(cl=>{if(filter&&!filter(l,cl))return;c.tot++;const v=cellVal(r,l,cl.k);if(v==='p')c.p++;else if(v==='x')c.x++;else if(v==='na')c.na++;else c.todo++;});});return c;}
@@ -1002,7 +1004,7 @@ const incFound=r=>counts(r,l=>phaseOf(l)==='in').x;
 const LOGO=(document.getElementById('logo')||{}).textContent||'';
 const secOf=l=>l.sec;
 const SECS_IN=[{id:'ext',t:'External inspection',ph:'in'}].concat(T.con.map(c=>({id:'pre'+c[0],t:c[1]+' – pre-repair (IN)',ph:'in'})));
-const SECS_OUT=T.con.map(c=>({id:'post'+c[0],t:c[1]+' – post-repair (OUT)',ph:'out'}));
+const SECS_OUT=[{id:'exto',t:'External inspection',ph:'out'}].concat(T.con.map(c=>({id:'post'+c[0],t:c[1]+' – post-repair (OUT)',ph:'out'})));
 const secsOf=ph=>ph==='in'?SECS_IN:SECS_OUT;
 const STEPS=['Info','Incoming','Outgoing','Punch List','Report'];
 const RPT=STEPS.length-1;
@@ -1048,7 +1050,7 @@ function infoHtml(){let h='';
 function secCounts(r,s){return counts(r,l=>secOf(l)===s.id);}
 function secLabel(r,s,i){const c=secCounts(r,s);if(s.id.slice(0,3)==='pre'&&r.tg.noPre)return (i+1)+'. '+s.t+'  ·  not possible';return (i+1)+'. '+s.t+'  ·  '+(c.tot-c.todo)+'/'+c.tot+(c.x?' · '+c.x+(s.ph==='in'?' found':' fail'):'');}
 function phaseHtml(ph){const r=S.rec,L=secsOf(ph),si=Math.min(S.sec||0,L.length-1),s=L[si];let n=0;
- let h='<div class="secn" style="background:none;padding:0 0 4px"><b>'+(ph==='in'?'Incoming checks':'Outgoing checks')+'</b> – '+(ph==='in'?'as the unit arrives: external inspection, then the pre-repair (IN) function checks on both connections.':'after the repair: the post-repair (OUT) function checks on both connections. These decide pass / fail.')+'</div>';
+ let h='<div class="secn" style="background:none;padding:0 0 4px"><b>'+(ph==='in'?'Incoming checks':'Outgoing checks')+'</b> – '+(ph==='in'?'as the unit arrives: external inspection, then the pre-repair (IN) function checks on both connections.':'after the repair: external inspection, then the post-repair (OUT) function checks on both connections. These decide pass / fail.')+'</div>';
  h+='<p class="muted" style="margin:0 0 8px">Tap the box: 1 = Pass ✓, 2 = Fail ✗, 3 = N/A, 4 = blank. Tap again any time to change it. Use ✎ for notes.</p>';
  if(L.length>1)h+='<div class="jump"><label class="f" for="secJump">Jump to section</label><select id="secJump">'+L.map((x,i)=>'<option value="'+i+'"'+(i===si?' selected':'')+'>'+esc(secLabel(r,x,i))+'</option>').join('')+'</select></div>';
  h+='<div class="secb"><div class="sub" style="margin-top:0">'+esc(s.t)+'</div>';
@@ -1223,14 +1225,14 @@ async function buildPdf(r){
  sz(7.5);tx('P = PASS     X = FAIL     N/A = Not Applicable     Yellow = left blank on the tablet',M,y+6);y+=12;
  {const res=result(r),fi=incFound(r);bold();sz(10);d.setTextColor(...(res==='PASS'?[0,120,45]:res==='FAIL'?[200,25,25]:[150,100,0]));tx('REPAIR RESULT: '+res,M,y+8);d.setTextColor(0);norm();sz(7.5);tx('Result is from the post-repair checks.'+(fi?' '+fi+' issue'+(fi>1?'s were':' was')+' found on incoming – the reason for the repair, not a failure.':''),M+170,y+8);y+=16;}
  const cv=id=>cellVal(r,LBY[id],'R');
- sect('EXTERNAL INSPECTION','As received – does not fail the report');
- table([{t:'Item',w:CW-50},{t:'IN',w:50,m:1}],T.ext.map(l=>[l[1],cv(l[0])]));
+ sect('EXTERNAL INSPECTION','IN = as received (does not fail the report) · OUT = after repair (decides the result)');
+ table([{t:'Item',w:CW-100},{t:'IN',w:50,m:1},{t:'OUT',w:50,m:1}],T.ext.map(l=>[l[1],cv(l[0]),cv('x'+l[0].slice(1))]));
  sect('FUNCTION EVALUATION AND INSPECTION',r.tg.noPre?'IN not possible – pan/tilt would not power up or communicate · OUT decides the result':'IN = as received (does not fail the report) · OUT = after repair (decides the result)');
  T.con.forEach(c=>table([{t:c[1].toUpperCase(),w:CW-100},{t:'IN',w:50,m:1},{t:'OUT',w:50,m:1}],fnOf(c[0]).map(l=>[l[1],cv('p'+c[0]+l[0].slice(1)),cv('q'+c[0]+l[0].slice(1))])));
  /* item notes, then comments */
  const nts=LINES.filter(l=>(r.st[l.id]||{}).note);
  if(nts.length){sect('ITEM NOTES');sz(8.5);
-  nts.forEach(l=>{const pre=l.kind==='ext'?'External (IN)':(l.kind==='pre'?'IN':'OUT')+' · '+conName(l);const t=wrap('• '+pre+' – '+l.t+': '+r.st[l.id].note,CW);need(t.length*10+4);bold();tx(t[0],M,y+8);norm();if(t.length>1)tx(t.slice(1),M,y+18);y+=t.length*10+4;});y+=4;}
+  nts.forEach(l=>{const pre=l.kind==='ext'?'External (IN)':!l.con?'External (OUT)':(l.kind==='pre'?'IN':'OUT')+' · '+conName(l);const t=wrap('• '+pre+' – '+l.t+': '+r.st[l.id].note,CW);need(t.length*10+4);bold();tx(t[0],M,y+8);norm();if(t.length>1)tx(t.slice(1),M,y+18);y+=t.length*10+4;});y+=4;}
  sect('COMMENTS');
  {const cm=(r.comments||'').trim();sz(8.5);if(cm){const l=wrap(cm,CW-8);need(l.length*10+10);d.rect(M,y,CW,l.length*10+8);tx(l,M+4,y+10);y+=l.length*10+14;}else{need(40);d.rect(M,y,CW,34);d.setTextColor(120);tx('None',M+4,y+11);d.setTextColor(0);y+=40;}}
  /* technician # and signature, as on the paper form */
@@ -1302,7 +1304,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='4c1e8a2f73';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='17b76a06ce';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1430,5 +1432,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.40 · 12/14/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.42 · 12/14/2026</div>
 </body></html>
