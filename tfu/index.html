@@ -920,14 +920,14 @@ window.SendTo={TSC:TSC,init:function(o){for(var k in o)cfg[k]=o[k];},addr:functi
 })();
 
 </script>
-<script>/* TFU / Camera Repair - checklist content, from Star SAFIRE 380-HD/HLD Service Acceptance Test 4124261 Rev N.
+<script>/* TFU / Camera Repair - checklist content, from Star SAFIRE 380-HD/HLD Service Acceptance Test (HLD parts removed Rev 2.45: HLD units are not repaired at TSC) 4124261 Rev N.
    Numeric pass/fail limits and performance specs from the paper form are NOT in this file (ITAR):
    lines that had one say "within the limit in the procedure" instead. Measured values are still recorded. */
 const T={
  doc:'4124261 Rev N',
- models:[{id:'hd',label:'380-HD'},{id:'hld',label:'380-HLD'}],
+ models:[{id:'hd',label:'380-HD'}],
  stages:['INC','OUT','Final'],
- pages:[{id:'unit',t:'Unit'},{id:'inc',t:'Incoming'},{id:'set',t:'Settings in'},{id:'int',t:'Internal & leak'},{id:'hdir',t:'HDIR & gimbal'},{id:'sens',t:'EO / SWIR / HDLL'},{id:'las',t:'Lasers & INS'},{id:'fin',t:'Final'},{id:'hld',t:'HLD'},{id:'setout',t:'Settings out'},{id:'ship',t:'Ship & sign'}],
+ pages:[{id:'unit',t:'Unit'},{id:'inc',t:'Incoming'},{id:'set',t:'Settings in'},{id:'int',t:'Internal & leak'},{id:'hdir',t:'HDIR & gimbal'},{id:'sens',t:'EO / SWIR / HDLL'},{id:'las',t:'Lasers & INS'},{id:'fin',t:'Final'},{id:'setout',t:'Settings out'},{id:'ship',t:'Ship & sign'}],
  ext:[
   ['e1','Check all connectors for bent, broken or pushed pins'],
   ['e2','Inspect hub threads for condition'],
@@ -958,7 +958,7 @@ const T={
    ['h7','FOV change functions correctly in HDIR, including symbology, and slaves to other sensor FOVs (if selected)','......'],
    ['h8','HDIR image passes Edge Spread tests in all FOVs','G..GGG'],
    ['h9','HDIR Infinity Focus is set in all FOVs','...GGG'],
-   ['h10','HDIR other FOVs boresighted to HDIR NFOV (SNFOV for 380HLD) - Meets or exceeds specification','G..GGG'],
+   ['h10','HDIR other FOVs boresighted to HDIR NFOV - Meets or exceeds specification','G..GGG'],
    ['h11','Manual HDIR Gain / Level functions correctly','......'],
    ['h12','Freeze Frame operates correctly','......'],
    ['h13','Polarity can be switched between White Hot and Black Hot','......'],
@@ -984,7 +984,7 @@ const T={
    ['t5','Check for coast','...GGG']]},
   {id:'hdeo',page:'sens',t:'HDEO operation',lines:[
    ['d1','HDEO Feature Enable checked in Factory Menu','...GGG'],
-   ['d2','HDEO FOVs boresighted to IR NFOV (SNFOV for 380HLD) - Meets or exceeds specification','G..GGG'],
+   ['d2','HDEO FOVs boresighted to IR NFOV - Meets or exceeds specification','G..GGG'],
    ['d3','Infinity Focus is set in all FOVs','...GGG'],
    ['d4','Camera orientation and rotation aligned to IR','...GGG'],
    ['d5','AutoFocus and manual focus functional; Verify no shift in the EO image when Focus changes direction','...GGG'],
@@ -995,7 +995,7 @@ const T={
    ['d10','Verify no FOD in the EO image','...GGG']]},
   {id:'swir',page:'sens',t:'SWIR operation',ni:'SWIR not installed',lines:[
    ['s1','SWIR Feature Enable checked in Factory Menu','...GGG'],
-   ['s2','SWIR FOVs boresighted to IR NFOV (SNFOV for 380HLD) - Meets or exceeds specification','G..GGG'],
+   ['s2','SWIR FOVs boresighted to IR NFOV - Meets or exceeds specification','G..GGG'],
    ['s3','Infinity Focus is set in all FOVs','...GGG'],
    ['s4','Camera orientation and rotation aligned to IR','...GGG'],
    ['s5','Auto gain/level and Manual gain/level functional','...GGG'],
@@ -1011,17 +1011,17 @@ const T={
    ['l6','Near IR functions correctly','...GGG'],
    ['l7','Ensure FOV limits are set correctly','...GGG'],
    ['l8','Zoom operates to both end stops and slaves to other sensor FOVs (if selected)','...GGG'],
-   ['l9','HDLL at full zoom boresighted to IR NFOV (SNFOV for 380HLD) - Meets or exceeds specification','G..GGG'],
+   ['l9','HDLL at full zoom boresighted to IR NFOV - Meets or exceeds specification','G..GGG'],
    ['l10','Verify no FOD in the image','...GGG']]},
   {id:'las',page:'las',t:'Laser operation (LRF, LI & LP)',ni:'No lasers',subs:[['lrf','No LRF'],['li','No LI'],['lp','No LP']],lines:[
    ['z1','Installed Lasers have Feature Enable checked in Factory Menu','...GGG'],
    ['z2','Laser Range Finder will fire and return distance properly','......','lrf'],
-   ['z3','Laser Range Finder boresighted to IR NFOV (SNFOV for 380HLD)','G..GGG','lrf'],
+   ['z3','Laser Range Finder boresighted to IR NFOV','G..GGG','lrf'],
    ['z4','Laser Pointer will fire','......','lp'],
-   ['z5','Laser Pointer boresighted to IR NFOV (SNFOV for 380HLD)','G..GGG','lp'],
+   ['z5','Laser Pointer boresighted to IR NFOV','G..GGG','lp'],
    ['z6','Laser Pointer will fire in both Continuous and Pulse modes','...GGG','lp'],
    ['z7','Laser Illuminator will fire and illuminate','......','li'],
-   ['z8','Laser Illuminator boresighted to IR NFOV (SNFOV for 380HLD)','G..GGG','li']]},
+   ['z8','Laser Illuminator boresighted to IR NFOV','G..GGG','li']]},
   {id:'ins',page:'las',t:'INS operation',ni:'INS not installed',lines:[
    ['n1','Supply voltage is present at the GPS bulkhead connector (value per the procedure)','...GGG'],
    ['n2','IMU comes out of rough align, starts to navigate','...GGG'],
@@ -1034,7 +1034,6 @@ const T={
   ['F3','Imager is in the NFOV prior to powering down'],
   ['F4','Inspect hub threads for condition'],
   ['F5','Quick Disconnect installed and safety wired'],
-  ['F6','ABS module installed and safety wired (HLD only)','hld'],
   ['F7','Skillet bulkhead connectors safety wired'],
   ['F8','Screws & fasteners are secure and in good condition'],
   ['F9','Desiccant indicator proper color'],
@@ -1050,12 +1049,7 @@ const T={
   ['F19','Ensure S/W version is compatible with other customer components (PEDU, SCU)'],
   ['F20','Perform final nitrogen purge for shipment'],
   ['F21','Review Incoming Receiver to verify all equipment is present from check in (Z2 RAID – Quoted/installed QD Mount)']],
- hldt:[
-  ['L1','LD Average Divergence @ 10PPS within specification','µRad'],
-  ['L2','LD Average Divergence @ 20PPS within specification','µRad'],
-  ['L3','LD Average Energy @ 10PPS within specification','mJ'],
-  ['L4','LD Average Energy @ 20PPS within specification','mJ'],
-  ['L5','Pass Auto Boresight for 5 cycles','']],
+ hldt:[],
  fovs:['WFOV','MFOV','NFOV','SNFOV','UNFOV'],
  corners:[['ul','Upper Left'],['ur','Upper Right'],['lr','Lower Right'],['ll','Lower Left']],
  coc:'This Certificate of Conformance is provided to certify that the Material and/or System shipped against the above Purchase Order/Contract Number was processed and inspected to meet or exceed the conformance with FLIR Systems and other applicable specifications, unless otherwise noted herein. This Certificate does not apply to purchased, off-the-shelf components that FLIR is not able to test based on the content of the Customer\'s Sales Order. Material Certifications, test reports, and other applicable documents, if any, which may apply to this Certification, are available and will be kept on file at FLIR Systems inc.',
@@ -1066,13 +1060,12 @@ const T={
 const SETCHK=[
  ['g1','Used customer-controlled settings document (if applicable)'],
  ['g2','Baud rate double-checked (Serial type A, 115200, etc.)']];
-
 'use strict';
-/* TFU / Camera Repair - Star SAFIRE 380-HD/HLD Service Acceptance Test - core.
+/* TFU / Camera Repair - Star SAFIRE 380-HD Service Acceptance Test - core. (HLD removed Rev 2.45: HLD units are not repaired at TSC)
    Records stay on this tablet (localStorage + IndexedDB for photos). The report leaves only as a PDF (mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.44 · 12/14/2026', REVNUM='2.44';
+const CREDIT='TSC Digital Inspection Site · Rev 2.45 · 12/14/2026', REVNUM='2.45';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1106,9 +1099,9 @@ const ask=(title,msg,btns)=>dlg('<h3>'+esc(title)+'</h3><div>'+msg+'</div><div c
 const SIGS={ii:'Internal inspection completed by (independent technician)',lf:'Laser Operation Final',fi:'Final Inspection',t:'Outgoing Technician',in:'Inspector',qa:'QA Approval'};
 function newRec(model,hdr){return {id:uid(),created:Date.now(),updated:Date.now(),model,stage:0,
  hdr:Object.assign({rma:'',so:'',date:todayIso(),tech:'',emp:'',custEmail:''},hdr||{}),
- v:{in:{},out:{},hld:{}},st:{},tg:{},sig:{ii:{},lf:{},fi:{},t:{},in:{},qa:{}},notes:'',hp:[],sendTo:{}};}
-function fix(r){r.v=r.v||{};['in','out','hld'].forEach(k=>r.v[k]=r.v[k]||{});r.st=r.st||{};r.tg=r.tg||{};r.sig=r.sig||{};Object.keys(SIGS).forEach(k=>r.sig[k]=r.sig[k]||{});r.hp=r.hp||[];r.sendTo=r.sendTo||{};if(r.stage==null)r.stage=0;return r;}
-const isHld=r=>r.model==='hld';
+ v:{in:{},out:{}},st:{},tg:{},sig:{ii:{},lf:{},fi:{},t:{},in:{},qa:{}},notes:'',hp:[],sendTo:{}};}
+function fix(r){r.model='hd';r.v=r.v||{};['in','out','hld'].forEach(k=>r.v[k]=r.v[k]||{});r.st=r.st||{};r.tg=r.tg||{};r.sig=r.sig||{};Object.keys(SIGS).forEach(k=>r.sig[k]=r.sig[k]||{});r.hp=r.hp||[];r.sendTo=r.sendTo||{};if(r.stage==null)r.stage=0;return r;}
+const isHld=r=>false;/* HLD units are not repaired at TSC (Rev 2.45) */
 function stOf(r,id){return r.st[id]||(r.st[id]={c:{}});}
 /* every line in the form: {kind,id,t,cells:[{k,lab,stage}],page,blk} */
 const LINES=(()=>{const a=[];
@@ -1119,12 +1112,10 @@ const LINES=(()=>{const a=[];
  a.push({kind:'leak',id:'leak',t:'TFU leak check: purged 60 minutes, pressure recorded at 5 and 120 minutes, differential within the limit in TP95001250-PRG',page:'int',cells:[{k:'R',lab:''}]});
  T.blocks.forEach(b=>b.lines.forEach(l=>{const cells=[];['T','S'].forEach((u,ui)=>[0,1,2].forEach(st=>{if(l[2][ui*3+st]==='.')cells.push({k:u+st,lab:u==='T'?'TFU':'SCU',unit:u,stage:st});}));a.push({kind:'ft',id:l[0],t:l[1],mask:l[2],sub:l[3]||'',blk:b.id,page:b.page,cells});}));
  T.fin.forEach(l=>a.push({kind:'fin',id:l[0],t:l[1],only:l[2]||'',page:'fin',cells:[{k:'O',lab:'OUT',stage:1},{k:'F',lab:'Final',stage:2}]}));
- a.push({kind:'abml',id:'abmleak',t:'ABM leak check: pressure recorded at 5 and 120 minutes, within the limit in the procedure',page:'hld',cells:[{k:'R',lab:''}]});
- T.hldt.forEach(l=>a.push({kind:'hldt',id:l[0],t:l[1],unit:l[2],page:'hld',cells:[0,1,2].map(st=>({k:String(st),lab:T.stages[st],stage:st}))}));
  return a;})();
 const LBY={};LINES.forEach(l=>LBY[l.id]=l);
 const blockOf=id=>T.blocks.find(b=>b.id===id);
-/* reason a cell is N/A without the tech choosing it (not installed, not HLD, ...) */
+/* reason a cell is N/A without the tech choosing it (not installed, no SCU, ...) */
 const SCU_ITEMS={e4:1,F17:1};/* items that are only about the SCU */
 const scuCell=(l,k)=>(l.kind==='int'&&k==='S')||(l.kind==='ft'&&k[0]==='S');
 const NOSCU='No SCU (SCU set to N/A on the Info page)';
@@ -1133,8 +1124,6 @@ function autoNA(r,l){
  if((l.kind==='ext')&&r.tg.incFault)return 'Incoming checklist not completed (system fault)';
  if(l.kind==='int'&&r.tg.intNR)return 'Internal inspection not required – covers not removed';
  if(l.kind==='ft'){const b=blockOf(l.blk);if(b.ni&&r.tg['ni_'+b.id])return b.ni;if(l.sub&&r.tg['ni_'+l.sub])return (b.subs.find(s=>s[0]===l.sub)||[])[1];}
- if(l.kind==='fin'&&l.only==='hld'&&!isHld(r))return 'HD unit (HLD only)';
- if((l.kind==='abml'||l.kind==='hldt')&&!isHld(r))return 'Not HLD';
  return '';}
 function cellVal(r,l,k){const a=autoNA(r,l);if(a)return 'na';if(r.tg.noScu&&scuCell(l,k))return 'na';const x=r.st[l.id];return x&&x.c?(x.c[k]||''):'';}
 /* counting */
@@ -1153,11 +1142,10 @@ const secOf=l=>l.kind==='set'?'set':l.kind==='ext'||l.kind==='flag'?'ext':l.kind
 /* incoming = INC boxes (and external inspection); outgoing = OUT + Final boxes, internal inspection, leak check, final inspection */
 const phaseOf=(l,c)=>(l.kind==='ext'||l.kind==='flag')?'in':(l.kind==='ft'||l.kind==='hldt')?(c.stage===0?'in':'out'):'out';
 const SECS_IN=[{id:'ext',t:'External inspection',ph:'in'}]
- .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,ph:'in',cols:[['TFU',['INC']],['SCU',['INC']]]})))
- .concat([{id:'hld',t:'HLD appendix',ph:'in',cols:[['',['INC']]]}]);
+ .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,ph:'in',cols:[['TFU',['INC']],['SCU',['INC']]]})));
 const SECS_OUT=[{id:'int',t:'Internal inspection',ph:'out',cols:[['TFU',['After']],['SCU',['After']]]}]
  .concat(T.blocks.map(b=>({id:b.id,t:b.t,blk:b,ph:'out',cols:[['TFU',['OUT','Final']],['SCU',['OUT','Final']]]})))
- .concat([{id:'leak',t:'TFU leak check',ph:'out'},{id:'fin',t:'Final inspection',ph:'out',cols:[['',['OUT','Final']]]},{id:'hld',t:'HLD appendix',ph:'out',cols:[['',['OUT','Final']]]}]);
+ .concat([{id:'leak',t:'TFU leak check',ph:'out'},{id:'fin',t:'Final inspection',ph:'out',cols:[['',['OUT','Final']]]}]);
 const secsOf=ph=>ph==='in'?SECS_IN:SECS_OUT;
 const STEPS=['Info','Incoming','Outgoing','Settings','Punch List','Report'];
 function credit(){return '<div class="credit" style="margin:18px 0 26px;text-align:center;font-size:11px;color:#9aa3b0">'+esc(CREDIT)+'</div>';}
@@ -1179,7 +1167,7 @@ function stepDone(r,i){if(i===0)return !!(r.hdr.rma&&r.v.in.tfuSn);if(i===1||i==
 function stageProg(r,st){const c=counts(r,(l,cl)=>cl.stage===st&&(l.kind==='ft'||l.kind==='hldt'||l.kind==='fin'));return (c.tot-c.todo)+'/'+c.tot;}
 function homeHtml(){const q=(S.q||'').trim().toLowerCase();let list=Object.values(RECS).map(fix).sort((a,b)=>b.updated-a.updated);
  if(q)list=list.filter(r=>[r.hdr.rma,r.hdr.so,r.v.in.tfuSn,r.v.in.scuSn,r.hdr.tech].join(' ').toLowerCase().indexOf(q)>=0);
- let h=topbar('TFU / Camera Repair','Star SAFIRE 380-HD/HLD · Rev '+REVNUM,false)+'</div><div class="wrap">'+skRow('data-act="new"','plus','New inspection','Start a TFU / camera repair (380-HD or 380-HLD)',true);
+ let h=topbar('TFU / Camera Repair','Star SAFIRE 380-HD · Rev '+REVNUM,false)+'</div><div class="wrap">'+skRow('data-act="new"','plus','New inspection','Start a Star SAFIRE 380-HD TFU / camera repair',true);
  h+='<p class="skn">Everything is stored on this tablet and works with no internet. Open a unit below to carry on where the last tech left off: INC, OUT and Final can be filled on different days.</p>';
  if(Object.keys(RECS).length>3)h+='<input id="homeQ" placeholder="Find by RMA, service order, serial or technician" value="'+esc(S.q||'')+'" autocomplete="off" style="margin-bottom:12px">';
  if(!list.length)h+='<div class="card muted">'+(q?'Nothing matches.':'No inspections yet.')+'</div>';
@@ -1197,7 +1185,7 @@ function formHtml(){const r=S.rec;
 function navBtns(prev,next){return '<div class="nav2">'+(prev?'<button data-act="step" data-s="'+(S.tab-1)+'">← Previous: '+prev+'</button>':'')+(next?'<button class="pri" data-act="step" data-s="'+(S.tab+1)+'">Next: '+next+' →</button>':'')+'</div>';}
 /* 1. Info */
 function infoHtml(){const r=S.rec;let h='';
- h+='<div class="card"><h3>Unit</h3><label class="f">Model</label><div class="chips">'+T.models.map(m=>'<button class="chip'+(r.model===m.id?' on':'')+'" data-act="model" data-v="'+m.id+'">Star SAFIRE '+esc(m.label)+'</button>').join('')+'</div>'+
+ h+='<div class="card"><h3>Unit · Star SAFIRE 380-HD</h3>'+
   '<div class="grid">'+inp('hdr.rma','RMA No',{h:'rma'})+inp('hdr.so','Service Order',{h:'so'})+inp('hdr.date','Date',{type:'date'})+inp('hdr.tech','Technician',{h:'tech'})+inp('hdr.emp','Employee #',{h:'emp',num:1})+'</div></div>';
  h+='<div class="card"><h3>Inventory as received</h3>'+invRows('in',true)+'</div>';
  h+='<div class="card"><h3>Customer Reported Issues</h3><textarea data-k="v.in.custIssues" placeholder="What the customer says is wrong (from the RMA or the customer)…" style="min-height:90px">'+esc(r.v.in.custIssues||'')+'</textarea></div>';
@@ -1208,7 +1196,7 @@ function infoHtml(){const r=S.rec;let h='';
  return h+navBtns('','Incoming');}
 /* 2 + 3. Incoming and Outgoing: one section at a time, like the LVSS checksheets */
 function secCounts(r,s){return counts(r,(l,c)=>secOf(l)===s.id&&phaseOf(l,c)===s.ph);}
-function secLabel(r,s,i){const c=secCounts(r,s);const ni=s.blk&&s.blk.ni&&r.tg['ni_'+s.blk.id];if(s.id==='hld'&&!isHld(r))return (i+1)+'. '+s.t+'  ·  NOT HLD';return (i+1)+'. '+s.t+'  ·  '+(ni?'not installed':(c.tot-c.todo)+'/'+c.tot+(c.x?' · '+c.x+' fail':''));}
+function secLabel(r,s,i){const c=secCounts(r,s);const ni=s.blk&&s.blk.ni&&r.tg['ni_'+s.blk.id];return (i+1)+'. '+s.t+'  ·  '+(ni?'not installed':(c.tot-c.todo)+'/'+c.tot+(c.x?' · '+c.x+' fail':''));}
 const shows=(l,ph)=>l.cells.some(c=>phaseOf(l,c)===ph)||(l.kind==='ft'&&false);
 function phaseHtml(ph){const r=S.rec,L=secsOf(ph),si=Math.min(S.sec||0,L.length-1),s=L[si];let n=0;const it=(l,num)=>shows(l,ph)?itemHtml(l,num,ph):'';
  let h='<div class="secn" style="background:none;padding:0 0 4px"><b>'+(ph==='in'?'Incoming checks':'Outgoing checks')+'</b> – '+(ph==='in'?'as the unit arrives (INC boxes).':'after the repair: internal inspection first, then the OUT and Final boxes, leak check and final inspection.')+'</div>';
@@ -1221,13 +1209,6 @@ function phaseHtml(ph){const r=S.rec,L=secsOf(ph),si=Math.min(S.sec||0,L.length-
  else if(s.blk){const b=s.blk;if(b.ni)h+='<div class="secn">'+tgl('ni_'+b.id,b.ni)+(b.subs&&!r.tg['ni_'+b.id]?b.subs.map(x=>tgl('ni_'+x[0],x[1])).join(''):'')+'</div>';
   h+=colHead(s);b.lines.forEach(l=>{++n;h+=it(LBY[l[0]],n);});if(ph==='out'&&b.id==='las'&&!r.tg.ni_las)h+='<div class="card" style="margin-top:10px">'+sigBlock('lf')+'</div>';}
  else if(s.id==='fin'){h+='<div class="secn">Completed by the tech doing the final check.</div>'+colHead(s);T.fin.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));h+='<div class="card" style="margin-top:10px">'+sigBlock('fi')+'</div>';}
- else if(s.id==='hld'){if(!isHld(r))h+='<div class="card"><h3>NOT HLD</h3><p class="muted">This unit is a 380-HD, so the report prints the HLD appendix as “NOT HLD”.</p><button data-act="model" data-v="hld">This is a 380-HLD</button></div>';
-  else if(ph==='in'){h+='<div class="card"><h3>ABM inventory as received</h3>'+invRow('in','abm','ABM',false)+'</div><div class="sub">HLD specific tests</div>'+colHead(s);T.hldt.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));}
-  else{h+='<div class="card"><h3>ABM leak check</h3><div class="grid">'+inp('v.hld.abm5','Pressure after 5 minutes',{u:'PSI',num:1})+inp('v.hld.abm120','Pressure after 120 minutes',{u:'PSI',num:1})+'<div class="fld"><label class="f">Differential</label><div class="calc" id="abmD">'+diff(r.v.hld.abm5,r.v.hld.abm120)+'</div></div></div></div>'+itemHtml(LBY.abmleak,++n,ph);
-   h+='<div class="sub">HLD specific tests</div>'+colHead(s);T.hldt.forEach(l=>h+=itemHtml(LBY[l[0]],++n,ph));
-   h+='<div class="card" style="margin-top:10px"><h3>HLD system settings <span class="muted">· * Factory Menu required</span></h3><b>Mechanical Alignment Correction *</b><div class="grid">'+['ir','eo'].map(x=>['az','el'].map(a=>inp('v.hld.mac'+x+a,(x==='ir'?'IR':'EO')+' NFOV/SNFOV '+a.toUpperCase()+' Correction',{u:'µRad',num:1})).join('')).join('')+'</div>'+
-    '<div class="fovr"><b>ABS Gimbal Position *</b><div class="grid">'+[['oaz','Outer AZ Position'],['oel','Outer EL Position'],['iaz','Inner AZ Position'],['iel','Inner EL Position']].map(z=>inp('v.hld.abs'+z[0],z[1],{u:'°',num:1})).join('')+'</div></div>'+
-    '<div class="fovr"><b>Manual Boresight *</b>'+['WFOV','MFOV','NFOV/SNFOV','UNFOV'].map((f,i)=>'<div style="margin-top:6px"><span class="muted">'+f+'</span><div class="grid4">'+[['irh','IR H'],['irv','IR V'],['eoh','EO H'],['eov','EO V']].map(z=>inp('v.hld.mb'+i+z[0],z[1],{num:1})).join('')+'</div></div>').join('')+'</div></div>';}}
  const prevStep=S.tab-1,nextStep=S.tab+1;
  h+='</div><div class="nav2">'+(si>0?'<button data-act="sec" data-i="'+(si-1)+'">← Previous section</button>':'<button data-act="step" data-s="'+prevStep+'">← Previous: '+STEPS[prevStep]+'</button>')+(si<L.length-1?'<button class="pri" data-act="sec" data-i="'+(si+1)+'">Section done → next</button>':'<button class="pri" data-act="step" data-s="'+nextStep+'">'+(ph==='in'?'Incoming done → Outgoing':'Next: '+STEPS[nextStep])+' →</button>')+'</div>';
  return h;}
@@ -1241,12 +1222,11 @@ function boxesFor(l,ph){const r=S.rec,auto=autoNA(r,l);
  if(l.kind==='ft'){return '<span class="bg">'+st.map(i=>one('T'+i,l.mask[i]==='G')).join('')+'</span><span class="bg">'+st.map(i=>one('S'+i,l.mask[3+i]==='G')).join('')+'</span>';}
  if(l.kind==='int')return '<span class="bg">'+one('T')+'</span><span class="bg">'+one('S')+'</span>';
  if(l.kind==='fin')return '<span class="bg">'+one('O')+one('F')+'</span>';
- if(l.kind==='hldt')return '<span class="bg">'+st.map(i=>one(String(i))).join('')+'</span>';
  return '<span class="bg">'+one('R')+'</span>';}
 function itemHtml(l,n,ph){const r=S.rec,x=stOf(r,l.id),auto=autoNA(r,l);const fail=l.cells.some(c=>phaseOf(l,c)===ph&&cellVal(r,l,c.k)==='x');const open=fail||x.noteOpen||x.note;
  const st=ph==='in'?[0]:[1,2];
  let h='<div class="it t4'+(fail?' fail':'')+(auto?' isna':'')+'" id="r-'+l.id+'" data-id="'+l.id+'" data-ph="'+ph+'"><div class="n">'+n+'</div><div class="tx">'+(fail?'<div class="arw"><i>➜</i> '+(ph==='in'?'Found on incoming - note what was found':'Failed - note what failed and the fix')+'</div>':'')+'<span>'+esc(l.t)+'</span>'+(auto?'<div class="autona">N/A: '+esc(auto)+'</div>':'')+
-  (l.kind==='hldt'&&l.unit&&!auto?'<div class="meas">'+st.map(s=>'<label>'+T.stages[s]+' <input data-k="v.hld.'+l.id+'_'+s+'" inputmode="decimal" autocomplete="off" value="'+esc(r.v.hld[l.id+'_'+s]||'')+'"> '+esc(l.unit)+'</label>').join('')+'</div>':'')+'</div>'+
+''+'</div>'+
   '<button class="ic" data-act="det" data-id="'+l.id+'" title="Notes">✎</button><div class="bxs">'+boxesFor(l,ph)+'</div>';
  if(open)h+='<div class="pnl"><textarea data-note="1" data-id="'+l.id+'" placeholder="'+(fail?(ph==='in'?'What was found on incoming…':'What failed, parts replaced, the fix…'):'Notes for this item…')+'">'+esc(x.note||'')+'</textarea></div>';
  return h+'</div>';}
@@ -1288,7 +1268,7 @@ function invRow(side,k,lab,revNA){const p='v.'+side+'.'+k;
  if(k==='scu'&&S.rec.tg.noScu)return '<div class="fovr"><b>SCU</b>'+(side==='in'?tgl('noScu','SCU N/A – no SCU with this unit'):'')+'<div class="calc scuoff">N/A – no SCU with this unit. All SCU boxes in the checksheet are greyed out.</div></div>';
  if(k==='scu'&&side==='in')return '<div class="fovr"><div class="row" style="justify-content:space-between"><b>SCU</b>'+tgl('noScu','SCU N/A')+'</div><div class="grid">'+inp(p+'Pn','Part Number',{h:k+'pn'})+inp(p+'Sn','Serial Number',{h:k+'sn'})+(S.rec.v.in.scuRevNA?'<div class="fld"><label class="f">Rev Level</label><div class="calc">N/A</div></div>':inp(p+'Rev','Rev Level'))+'</div>'+(revNA?chk('v.in.scuRevNA','SCU rev level N/A'):'')+'</div>';const na=side==='in'&&revNA&&S.rec.v.in[k+'RevNA'];
  return '<div class="fovr"><b>'+lab+'</b><div class="grid">'+inp(p+'Pn','Part Number',{h:k+'pn'})+inp(p+'Sn','Serial Number',{h:k+'sn'})+(na?'<div class="fld"><label class="f">Rev Level</label><div class="calc">N/A</div></div>':inp(p+'Rev','Rev Level'))+'</div>'+(revNA&&side==='in'?chk('v.in.'+k+'RevNA',lab+' rev level N/A'):'')+'</div>';}
-function invRows(side,revNA){return invRow(side,'tfu','TFU',revNA)+invRow(side,'scu','SCU',revNA)+(side==='out'&&isHld(S.rec)?invRow('out','abm','ABM',false):'');}
+function invRows(side,revNA){return invRow(side,'tfu','TFU',revNA)+invRow(side,'scu','SCU',revNA);}
 function sysVals(side){const o=side==='out';return inp('v.'+side+'.cool','Cool Down Time',{u:'minutes',num:1})+inp('v.'+side+'.coolOn','Cooler on Time',{u:'hours',num:1})+inp('v.'+side+'.irT','IR Detector Temperature',{u:'K',num:1})+inp('v.'+side+'.sysH','System Hours'+(o?' (verify S/W matches mech)':''),{u:'hours',num:1})+inp('v.'+side+'.swPn','Software Kit Part No.'+(o?' (ensure compatibility, e.g. w/PEDU)':''))+inp('v.'+side+'.swVer','Software Version')+inp('v.'+side+'.swCfg','Software Config');}
 function kpiHtml(r){const o=counts(r,(l,c)=>phaseOf(l,c)==='out'),i=counts(r,(l,c)=>phaseOf(l,c)==='in');
  return '<div class="muted" style="margin:2px 0 4px"><b>Outgoing</b> (decides the result)</div><div class="kpis"><div class="kpi"><b>'+o.p+'</b>Pass</div><div class="kpi"><b style="color:var(--fail)">'+o.x+'</b>Fail</div><div class="kpi"><b>'+o.na+'</b>N/A</div><div class="kpi'+(o.todo?' todo':'')+'"><b>'+o.todo+'</b>Blank</div></div>'+
@@ -1316,8 +1296,8 @@ window.addEventListener('resize',stickT);
 function paintSaved(){const b=$('#saveInd');if(b){b.textContent=savedTxt();b.style.color='#1b8a3a';}}
 function openRec(id){S.rec=fix(RECS[id]);S.tab=0;S.sec=0;S.secs={};S.pdf=null;S.view='form';try{history.pushState({tfu:1},'');}catch(e){}render();}
 function goHome(){flush();S.view='home';S.rec=null;S.pdf=null;render();}
-function openNew(){const q={model:null,rma:'',so:''};const s=document.createElement('div');s.className='modal';
- const draw=()=>{s.innerHTML='<div><h3>New inspection</h3><label class="f">Model</label><div class="chips">'+T.models.map(m=>'<button class="chip'+(q.model===m.id?' on':'')+'" data-q="model" data-v="'+m.id+'">Star SAFIRE '+esc(m.label)+'</button>').join('')+'</div><div class="grid" style="margin-top:8px"><div><label class="f" for="nRma">RMA No</label><input id="nRma" autocomplete="off" autocapitalize="characters" value="'+esc(q.rma)+'"></div><div><label class="f" for="nSo">Service Order</label><input id="nSo" autocomplete="off" autocapitalize="characters" value="'+esc(q.so)+'"></div></div><div class="acts"><button data-q="cancel">Cancel</button><button class="pri" data-q="go" '+(q.model?'':'disabled')+'>Start inspection</button></div></div>';};
+function openNew(){const q={model:'hd',rma:'',so:''};const s=document.createElement('div');s.className='modal';
+ const draw=()=>{s.innerHTML='<div><h3>New inspection</h3><p class="muted" style="margin:0">Star SAFIRE 380-HD</p><div class="grid" style="margin-top:8px"><div><label class="f" for="nRma">RMA No</label><input id="nRma" autocomplete="off" autocapitalize="characters" value="'+esc(q.rma)+'"></div><div><label class="f" for="nSo">Service Order</label><input id="nSo" autocomplete="off" autocapitalize="characters" value="'+esc(q.so)+'"></div></div><div class="acts"><button data-q="cancel">Cancel</button><button class="pri" data-q="go" '+(q.model?'':'disabled')+'>Start inspection</button></div></div>';};
  draw();document.body.appendChild(s);
  s.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;q.rma=$('#nRma',s).value.trim();q.so=$('#nSo',s).value.trim();const k=b.dataset.q;
   if(k==='cancel'){s.remove();return;}
@@ -1358,7 +1338,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'tg':{r.tg[b.dataset.k]=!r.tg[b.dataset.k];save();render(true);break;}
  case 'model':{r.model=b.dataset.v;save();render(true);break;}
  case 'chip':{const t=document.getElementById(b.dataset.t);if(t){t.value=b.dataset.v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}break;}
- case 'sameinv':{(r.tg.noScu?['tfu']:['tfu','scu']).forEach(k=>['Pn','Sn','Rev'].forEach(f=>{r.v.out[k+f]=r.v.in[k+f]||(f==='Rev'&&r.v.in[k+'RevNA']?'N/A':'');}));if(isHld(r))['Pn','Sn','Rev'].forEach(f=>r.v.out['abm'+f]=r.v.in['abm'+f]||'');save();render(true);break;}
+ case 'sameinv':{(r.tg.noScu?['tfu']:['tfu','scu']).forEach(k=>['Pn','Sn','Rev'].forEach(f=>{r.v.out[k+f]=r.v.in[k+f]||(f==='Rev'&&r.v.in[k+'RevNA']?'N/A':'');}));save();render(true);break;}
  case 'sig':openSig(b.dataset.k);break;
  case 'sigclr':{r.sig[b.dataset.k].img='';save();render(true);break;}
  case 'finish':finish(b.dataset.m);break;
@@ -1375,7 +1355,6 @@ document.addEventListener('input',e=>{const t=e.target;if(!t)return;
  if(!S.rec||!t.dataset)return;
  if(t.dataset.k){setPath(S.rec,t.dataset.k,t.value);const f=t.closest('.fld');if(f)f.classList.toggle('blank',!t.value);
   if(/leak5|leak120/.test(t.dataset.k)){const d=$('#leakD');if(d)d.textContent=diff(S.rec.v.in.leak5,S.rec.v.in.leak120);}
-  if(/abm5|abm120/.test(t.dataset.k)){const d=$('#abmD');if(d)d.textContent=diff(S.rec.v.hld.abm5,S.rec.v.hld.abm120);}
   save();}
  else if(t.dataset.note){stOf(S.rec,t.dataset.id).note=t.value;save();}});
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.h&&t.value)remember(t.dataset.h,t.value);
@@ -1419,10 +1398,10 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  const sz=n=>d.setFontSize(n),bold=()=>d.setFont('helvetica','bold'),norm=()=>d.setFont('helvetica','normal');
  const wrap=(t,w)=>d.splitTextToSize(String(t==null?'':t),w);
  const NAVY=[29,59,106],GREY=[200,200,200],HEAD=[225,231,240],TODO=[255,244,170];
- const vi=r.v.in,vo=r.v.out,vh=r.v.hld;
+ const vi=r.v.in,vo=r.v.out;
  function page(){if(pg>0)d.addPage();pg++;
   if(LOGO){try{d.addImage(LOGO,'JPEG',M,20,110,24.7);}catch(e){}}
-  bold();sz(13);tx('STAR SAFIRE 380-HD/HLD',W-M,30,{align:'right'});sz(9.5);tx('Service Acceptance Test and Certificate of Conformance',W-M,43,{align:'right'});norm();
+  bold();sz(13);tx('STAR SAFIRE 380-HD',W-M,30,{align:'right'});sz(9.5);tx('Service Acceptance Test and Certificate of Conformance',W-M,43,{align:'right'});norm();
   /* RMA / Service Order are in the header table on page 1; repeat them up here only on later pages. The model always shows (Rev 2.44) */
   sz(8);tx((pg>1?'RMA '+(r.hdr.rma||'____')+'   ·   Service Order '+(r.hdr.so||'____')+'   ·   ':'')+modelLabel(r),W-M,54,{align:'right'});
   if(!CU){bold();sz(10);d.setTextColor(200,0,0);tx('FOR INTERNAL USE ONLY',W/2,14,{align:'center'});d.setTextColor(0);norm();}
@@ -1450,8 +1429,8 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  sz(7.5);tx('P = PASS     X = FAIL     N/A = Not Applicable     Yellow = left blank on the tablet     Grey = not recorded at that stage',M,y+2);y+=10;
  {const res=result(r),fi=incFound(r);bold();sz(10);d.setTextColor(...(res==='PASS'?[0,120,45]:res==='FAIL'?[200,25,25]:[150,100,0]));tx('REPAIR RESULT: '+res,M,y+8);d.setTextColor(0);norm();sz(7.5);tx('Result is from the outgoing checks.'+(fi?' '+fi+' issue'+(fi>1?'s were':' was')+' found on incoming (INC column) – the reason for the repair, not a failure.':''),M+170,y+8);y+=16;}
  sect('INVENTORY','As received / as shipped');
- const iw=(CW-40)/6;const invR=k=>(k==='scu'&&r.tg.noScu)?[{t:'SCU',b:1},'N/A','N/A','N/A','N/A','N/A','N/A']:[{t:k.toUpperCase(),b:1},V(vi[k+'Pn']),V(vi[k+'Sn']),(k!=='abm'&&vi[k+'RevNA'])?'N/A':V(vi[k+'Rev']),V(vo[k+'Pn']),V(vo[k+'Sn']),V(vo[k+'Rev'])];
- table([{t:'',w:40},{t:'Rcvd Part Number',w:iw},{t:'Rcvd Serial Number',w:iw},{t:'Rcvd Rev',w:iw},{t:'Shipped Part Number',w:iw},{t:'Shipped Serial Number',w:iw},{t:'Shipped Rev',w:iw}],[invR('tfu')].concat(r.tg.noScu?[]:[invR('scu')]).concat(isHld(r)?[invR('abm')]:[]));
+ const iw=(CW-40)/6;const invR=k=>(k==='scu'&&r.tg.noScu)?[{t:'SCU',b:1},'N/A','N/A','N/A','N/A','N/A','N/A']:[{t:k.toUpperCase(),b:1},V(vi[k+'Pn']),V(vi[k+'Sn']),(vi[k+'RevNA'])?'N/A':V(vi[k+'Rev']),V(vo[k+'Pn']),V(vo[k+'Sn']),V(vo[k+'Rev'])];
+ table([{t:'',w:40},{t:'Rcvd Part Number',w:iw},{t:'Rcvd Serial Number',w:iw},{t:'Rcvd Rev',w:iw},{t:'Shipped Part Number',w:iw},{t:'Shipped Serial Number',w:iw},{t:'Shipped Rev',w:iw}],[invR('tfu')].concat(r.tg.noScu?[]:[invR('scu')]));
  if(r.tg.noScu){sz(7.5);tx('SCU: N/A – no SCU with this unit. SCU columns are left out of this report.',M,y+2);y+=10;}
  {const ci=(vi.custIssues||'').trim(),oi=(vi.obsIssues||'').trim();sect('CUSTOMER REPORTED AND OBSERVED ISSUES');
   table([{t:'Customer Reported Issues',w:CW/2},{t:'Observed Issues',w:CW/2}],[[{t:ci||'None recorded'},{t:oi||'None recorded'}]],{rh:28});}
@@ -1484,14 +1463,6 @@ async function buildPdf(r,mode){const CU=mode!=='int';
  /* final */
  sect('FINAL INSPECTION','Completed by the tech doing the final check');
  table([{t:'Item',w:CW-80},{t:'OUT',w:40,m:1},{t:'Final',w:40,m:1}],T.fin.map(l=>[l[1],cellVal(r,LBY[l[0]],'O'),cellVal(r,LBY[l[0]],'F')]));sigRow(['fi']);
- /* HLD */
- sect('HLD APPENDIX',isHld(r)?'':'NOT HLD');
- if(!isHld(r))table([{t:'',w:CW}],[['NOT HLD – 380-HD unit']],{head:false});
- else if(CU){table([{t:'Item',w:CW-50},{t:'Result',w:50,m:1}],[[LBY.abmleak.t,cellVal(r,LBY.abmleak,'R')]]);
-  table([{t:'HLD specific tests',w:CW-120},{t:'INC',w:40,m:1},{t:'OUT',w:40,m:1},{t:'Final',w:40,m:1}],T.hldt.map(l=>{const L=LBY[l[0]];return [l[1],cellVal(r,L,'0'),cellVal(r,L,'1'),cellVal(r,L,'2')];}));}
- else{table([{t:'ABM leak check: 5 min (PSI)',w:CW*.25},{t:'120 min (PSI)',w:CW*.25},{t:'Differential',w:CW*.25},{t:'Result',w:CW*.25,m:1}],[[V(vh.abm5),V(vh.abm120),diff(vh.abm5,vh.abm120),cellVal(r,LBY.abmleak,'R')]]);
-  table([{t:'HLD specific tests',w:CW-120-120},{t:'Measured INC / OUT / Final',w:120},{t:'INC',w:40,m:1},{t:'OUT',w:40,m:1},{t:'Final',w:40,m:1}],T.hldt.map(l=>{const L=LBY[l[0]];return [l[1],l[2]?[0,1,2].map(s=>vh[l[0]+'_'+s]||'—').join(' / ')+' '+l[2]:'',cellVal(r,L,'0'),cellVal(r,L,'1'),cellVal(r,L,'2')];}));
-  table([{t:'HLD system settings *',w:CW*.6},{t:'Value',w:CW*.4}],[{sub:'Mechanical Alignment Correction *'}].concat(['ir','eo'].flatMap(s=>['az','el'].map(a=>[(s==='ir'?'IR':'EO')+' NFOV/SNFOV '+a.toUpperCase()+' Correction (µRad)',V(vh['mac'+s+a])]))).concat([{sub:'ABS Gimbal Position *'}]).concat([['oaz','Outer AZ Position'],['oel','Outer EL Position'],['iaz','Inner AZ Position'],['iel','Inner EL Position']].map(z=>[z[1]+' (°)',V(vh['abs'+z[0]])])).concat([{sub:'Manual Boresight * (IR H, IR V, EO H, EO V)'}]).concat(['WFOV','MFOV','NFOV/SNFOV','UNFOV'].map((f,i)=>[f,{t:['irh','irv','eoh','eov'].map(z=>vh['mb'+i+z]||'—').join(' / ')}])),{rh:12});}
  /* notes */
  const nts=LINES.filter(l=>(r.st[l.id]||{}).note);
  if(nts.length||(r.notes||'').trim()){sect('NOTES');sz(8.5);
@@ -1519,7 +1490,6 @@ window.__tscAd={ready:()=>S.view==='home'&&!!document.querySelector('[data-act="
  cur:()=>{if(S.view!=='form'||!S.rec)return null;const r=S.rec;return {id:r.id,sn:(r.hdr.rma?'RMA '+r.hdr.rma:'')+(r.v.in.tfuSn?(r.hdr.rma?' · ':'')+'TFU '+r.v.in.tfuSn:'')||'Untitled',st:STEPS[S.tab]||'',done:!!r.done,t:+r.updated||0,pos:{t:S.tab,s:S.sec||0,y:Math.round(window.scrollY)}};},
  open:(id,p)=>{if(!RECS[id])return false;S.rec=fix(RECS[id]);S.tab=p.t||0;S.sec=p.s||0;S.secs={};S.pdf=null;S.view='form';render();return true;},
  say:t=>toast(t)};
-
 </script>
 <script>
 /* ===== Return to last opened report (all forms, Ravi 2026-11-02) =====
@@ -1570,7 +1540,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='33248bf338';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='19fe28d403';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1698,5 +1668,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.44 · 12/14/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.45 · 12/14/2026</div>
 </body></html>
