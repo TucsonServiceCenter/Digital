@@ -37,5 +37,12 @@ if suites and os.path.exists(rp):
     if m and m.group(1) != su:
         bad += 1; print(f'launcher suite {m.group(1)} != {su}')
         if fix: open(rp, 'w', encoding='utf-8').write(re.sub(r"var S='[0-9a-f]+';window\.__SUITE", f"var S='{su}';window.__SUITE", rd(rp))); print('  -> launcher stamp rewritten')
+# Rev 2.53: the home page's offline copy (root sw.js) is named after the launcher Rev, so every release refreshes it.
+rs = os.path.join(root, 'sw.js')
+if os.path.exists(rp) and os.path.exists(rs):
+    m = re.search(r'id="revTag"[^>]*>Rev (\d+\.\d+)', rd(rp)); swt = rd(rs); mc = re.search(r"const C='home-([0-9.]+)'", swt)
+    if m and (not mc or mc.group(1) != m.group(1)):
+        bad += 1; print(f"launcher sw.js cache {mc.group(1) if mc else '?'} != launcher Rev {m.group(1)}")
+        if fix and mc: open(rs, 'w', encoding='utf-8').write(swt.replace(mc.group(0), f"const C='home-{m.group(1)}'", 1)); print('  -> launcher sw.js cache name rewritten')
 print('stamps OK' if not bad else ('mismatches found' + (' and fixed' if fix else '')))
 sys.exit(1 if (bad and not fix) else 0)
