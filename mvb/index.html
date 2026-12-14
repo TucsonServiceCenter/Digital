@@ -367,7 +367,7 @@ window.skRow=function(att,k,t,d,hi){return '<button type="button" class="skr'+(h
 .wtxt{color:var(--warn);font-weight:600}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chips.seg .chip{min-width:150px;min-height:46px;font-size:15px}
-.fld.blank input{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
+.fld.blank input,.fld.blank textarea{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
 .fld.blank>.f{color:var(--warn)}
 .un{font-weight:400}
 .calc{min-height:42px;display:flex;align-items:center;font-weight:700;padding:0 4px}
@@ -949,7 +949,7 @@ const T={
 /* Pan-Tilt Repair - core. Records stay on this tablet (localStorage). The report leaves only as a PDF (share sheet / mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.43 · 12/14/2026', REVNUM='2.43';
+const CREDIT='TSC Digital Inspection Site · Rev 2.48 · 12/14/2026', REVNUM='2.48';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -975,7 +975,7 @@ const ask=(title,msg,btns)=>dlg('<h3>'+esc(title)+'</h3><div>'+msg+'</div><div c
 /* ---------- record ---------- */
 const SIGS={t:'Technician'};
 function newRec(hdr){return {id:uid(),created:Date.now(),updated:Date.now(),
- hdr:Object.assign({sn:'',rma:'',date:todayIso(),tech:'',emp:'',custEmail:''},hdr||{}),
+ hdr:Object.assign({sn:'',rma:'',date:todayIso(),tech:'',emp:'',issue:'',custEmail:''},hdr||{}),
  st:{},tg:{},sig:{t:{}},comments:'',sendTo:{}};}
 function fix(r){r.hdr=r.hdr||{};r.st=r.st||{};r.tg=r.tg||{};r.sig=r.sig||{};Object.keys(SIGS).forEach(k=>r.sig[k]=r.sig[k]||{});r.sendTo=r.sendTo||{};if(r.comments==null)r.comments='';return r;}
 function stOf(r,id){return r.st[id]||(r.st[id]={c:{}});}
@@ -1044,6 +1044,8 @@ function navBtns(prev,next){return '<div class="nav2">'+(prev?'<button data-act=
 /* 1. Info */
 function infoHtml(){let h='';
  h+='<div class="card"><h3>Unit</h3><div class="grid">'+inp('hdr.sn','Pan/Tilt Serial Number',{h:'sn'})+inp('hdr.rma','RMA #',{h:'rma'})+inp('hdr.date','Date',{type:'date'})+inp('hdr.tech','Technician',{h:'tech'})+inp('hdr.emp','Technician #',{h:'emp',num:1})+'</div></div>';
+ /* customer reported issue (Rev 2.48) */
+ {const v=(S.rec.hdr.issue||'');h+='<div class="card"><h3>Customer reported issue</h3><div class="fld'+(v.trim()?'':' blank')+'"><label class="f" for="f-hdr_issue">What the customer says is wrong</label><textarea id="f-hdr_issue" data-k="hdr.issue" placeholder="e.g. Unit will not home in elevation, no communication on RS-485…" style="min-height:90px">'+esc(v)+'</textarea></div></div>';}
  h+='<p class="muted">No field is to be left blank: open fields show <span class="wtxt">orange</span>, but nothing stops you from moving on.</p>';
  return h+navBtns('','Incoming');}
 /* 2 + 3. Incoming and Outgoing: one section at a time, like the LVSS checksheets */
@@ -1094,7 +1096,7 @@ function kpiHtml(r){const o=counts(r,l=>phaseOf(l)==='out'),i=counts(r,l=>phaseO
   '<div class="muted" style="margin:2px 0 4px"><b>Incoming</b> (external + pre-repair, as received – does not fail the report)</div><div class="kpis"><div class="kpi"><b>'+i.x+'</b>Found on incoming</div><div class="kpi"><b>'+(i.p+i.na)+'</b>OK / N/A</div><div class="kpi'+(i.todo?' todo':'')+'"><b>'+i.todo+'</b>Blank</div></div>';}
 function revInner(){const r=S.rec,c=counts(r);return '<h3 style="margin-bottom:6px">Result: '+({PASS:'PASS',FAIL:'FAIL – unresolved post-repair issue',INCOMPLETE:'not complete yet (post-repair boxes blank)'})[result(r)]+'</h3>'+kpiHtml(r)+(c.x||c.todo?'<button data-act="step" data-s="3">Open the punch list</button>':'');}
 function missingFields(r){const m=[],h=r.hdr;
- [['sn','Pan/Tilt Serial Number'],['rma','RMA #'],['tech','Technician'],['emp','Technician #']].forEach(z=>{if(!h[z[0]])m.push(z[1]);});
+ [['sn','Pan/Tilt Serial Number'],['rma','RMA #'],['tech','Technician'],['emp','Technician #'],['issue','Customer reported issue']].forEach(z=>{if(!String(h[z[0]]||'').trim())m.push(z[1]);});
  if(!r.sig.t.img)m.push('Technician signature');
  return m;}
 function sigBlock(k){const r=S.rec,sg=r.sig[k],p='sig.'+k+'.';
@@ -1226,6 +1228,9 @@ async function buildPdf(r){
  sz(7.5);tx('P = PASS     X = FAIL     N/A = Not Applicable     Yellow = left blank on the tablet',M,y+6);y+=12;
  {const res=result(r),fi=incFound(r);bold();sz(10);d.setTextColor(...(res==='PASS'?[0,120,45]:res==='FAIL'?[200,25,25]:[150,100,0]));tx('REPAIR RESULT: '+res,M,y+8);d.setTextColor(0);norm();sz(7.5);tx('Result is from the post-repair checks.'+(fi?' '+fi+' issue'+(fi>1?'s were':' was')+' found on incoming – the reason for the repair, not a failure.':''),M+170,y+8);y+=16;}
  const cv=id=>cellVal(r,LBY[id],'R');
+/* customer reported issue (Rev 2.48): yellow when left blank */
+ sect('CUSTOMER REPORTED ISSUE');
+ {const is=(r.hdr.issue||'').trim();sz(8.5);if(is){const l=wrap(is,CW-8);need(l.length*10+10);d.rect(M,y,CW,l.length*10+8);tx(l,M+4,y+10);y+=l.length*10+14;}else{need(24);d.setFillColor(...TODO);d.rect(M,y,CW,18,'FD');y+=24;}}
  sect('EXTERNAL INSPECTION','IN = as received (does not fail the report) · OUT = after repair (decides the result)');
  table([{t:'Item',w:CW-100},{t:'IN',w:50,m:1},{t:'OUT',w:50,m:1}],T.ext.map(l=>[l[1],cv(l[0]),cv('x'+l[0].slice(1))]));
  sect('FUNCTION EVALUATION AND INSPECTION',r.tg.noPre?'IN not possible – pan/tilt would not power up or communicate · OUT decides the result':'IN = as received (does not fail the report) · OUT = after repair (decides the result)');
@@ -1305,7 +1310,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='6cf2b8ed40';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='a8e6017f7a';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1433,5 +1438,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.43 · 12/14/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.48 · 12/14/2026</div>
 </body></html>
