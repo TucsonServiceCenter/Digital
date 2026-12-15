@@ -13563,6 +13563,15 @@ function closeModal(){const m=$('#modal');if(m)m.remove();if(S.chRes){const f=S.
 async function dlBlob(blob,name,quiet){if(!quiet&&/iP(hone|ad|od)/.test(navigator.userAgent)||(!quiet&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){try{const f=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return;}}catch(e){if(e&&e.name==='AbortError')return;}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000);}
 
+/* Rev 2.65: Save All. An iPhone / iPad allows one share sheet per tap, so all files go in one sheet (Save to Files keeps them all);
+   one sheet per file lost every file after the first. Android and computers save one file after the other as before. */
+async function dlMany(L){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let rest=L;
+ if(ios&&L.length>1&&navigator.canShare){try{const fs=L.map(x=>({x,f:new File([x.blob],x.name,{type:x.blob.type||'application/octet-stream'})}));
+   const ok=navigator.canShare({files:fs.map(q=>q.f)})?fs:fs.filter(q=>navigator.canShare({files:[q.f]}));
+   if(ok.length&&navigator.canShare({files:ok.map(q=>q.f)})){await navigator.share({files:ok.map(q=>q.f)});rest=L.filter(x=>!ok.some(q=>q.x===x));}}
+  catch(e){if(e&&e.name==='AbortError')return false;rest=L;}}
+ for(let i=0;i<rest.length;i++){await dlBlob(rest[i].blob,rest[i].name,ios&&L.length>1);if(i<rest.length-1)await new Promise(z=>setTimeout(z,400));}return true;}
+
 function render(){if(S.view==='home')return renderHome();if(S.view==='admin')return renderAdmin();renderRec();}
 
 /* ----- home ----- */
@@ -14087,7 +14096,7 @@ function sendHtml(){const r=S.rec,md=mailDefaults(r),m=r.mail;const st=stats(r);
  return `${st.openDno?`<div class="dno-banner">⛔ DO NOT OPERATE – ${st.openDno} open<small>Included in the email text</small></div>`:''}
  <div class="card"><div class="row"><button class="gobtn purplebtn savebig" data-act="dl">⬇ Save All to Device</button><button class="emailbig emailsm" data-act="share">✉ Email Inspection Report<small>Saves the report to this device, then opens your email app with the addresses filled in</small></button></div>
  <div class="row" style="margin-top:8px"><button data-act="mailto" style="flex:1">✉ Open email draft</button><span class="sumglow"><button data-act="copysum" class="sumbtn">Copy Report Summary Text</button></span><button data-act="copy" style="flex:1">Copy addresses</button></div>
- <p class="muted">Tap <b>Email</b>: the report (and the photo ZIP when there is one) is saved to this device, then your default email app opens with the To and Cc addresses and the subject filled in. Attach the saved file(s) with the paperclip.</p>
+ <p class="muted">Tap <b>Email</b>: the ticked files are saved to this device, then your default email app opens with the To and Cc addresses and the subject filled in. Attach the saved file(s) with the paperclip.</p>
  <div class="row"><button data-act="step" data-s="4">← Certificate</button></div></div>
  <div class="ok"><b>Signed ${new Date(r.signedAt||Date.now()).toLocaleString()}.</b> The PDF is created on this tablet.</div>
  <div class="card"><h3>File</h3><div id="pdfst" class="muted">Preparing PDF…</div></div>
@@ -14120,11 +14129,15 @@ function phZipFiles(r,pre){var out=[],used={},fn=function(t){return String(t||''
  (r.swap&&r.swap.list||[]).forEach(function(e){add((e.t||'Device')+' old serial photo',e.oldPh);add((e.t||'Device')+' new serial photo',e.newPh);(e.mid||[]).forEach(function(m){add((e.t||'Device')+' failed unit photo',m.ph);});});
  return out;}
 function setFiles(F){const r=S.rec;if(S.attRid!==r.id||!S.att){S.att={};S.attRid=r.id;}
- try{var zf=S._zipFiles||(isVc(r)?[]:phZipFiles(r,''));if(zf.length){var sn=S._zipSns||[r.hdr.towerSerial].filter(Boolean);F=F.concat([{key:'zip',label:'Photos',blob:lbZip(zf),name:skyName(r.hdr,sn,'Full Pictures').replace(/\.pdf$/,'.zip'),zip:1}]);if(S.att.zip===undefined)S.att.zip=false;}}catch(e){console.error(e);}
- S._zipFiles=null;S._zipSns=null;if(F.length>1)F.forEach(function(f,i){f.name=(i+1)+' of '+F.length+' - '+f.name;});S.files=F;S.pdf=F[0];paintFiles();}
+ try{var zf=S._zipFiles||(isVc(r)?[]:phZipFiles(r,''));if(zf.length){var sn=S._zipSns||[r.hdr.towerSerial].filter(Boolean);F=F.concat([{key:'zip',label:'Photos',blob:lbZip(zf),name:skyName(r.hdr,sn,'Full Pictures').replace(/\.pdf$/,'.zip'),zip:1}]);}}catch(e){console.error(e);}
+ if(F.length===1)S.att={};S._zipFiles=null;S._zipSns=null;if(F.length>1)F.forEach(function(f,i){f.name=(i+1)+' of '+F.length+' - '+f.name;});S.files=F;S.pdf=F[0];paintFiles();}
 function paintFiles(){const el=$('#pdfst');if(!el||!S.files)return;const F=S.files;
- el.innerHTML=F.map(f=>`<label class="row" style="padding:5px 0;gap:10px;flex-wrap:nowrap">${F.length>1?`<input type="checkbox" style="width:24px;min-height:24px;flex:none" data-act="attsel" data-k="${f.key}" ${S.att[f.key]===false?'':'checked'}>`:''}<span>${f.zip?'🗂':'📄'} <b>${esc(f.name)}</b> <span class="muted">(${Math.round(f.blob.size/1024)} KB)</span></span></label>`).join('')+(F.length>1?'<div class="muted" style="margin-top:4px">Tick the files to attach to the email. Save to Device saves all of them. The photo zip is not attached unless you tick it.</div>':'');}
-function pdfFiles(){return (S.files||(S.pdf?[S.pdf]:[])).filter(f=>!S.att||S.att[f.key]!==false).map(f=>new File([f.blob],f.name,{type:f.zip?'application/zip':'application/pdf'}));}
+ el.innerHTML=F.map(f=>`<label class="row" style="padding:5px 0;gap:10px;flex-wrap:nowrap">${F.length>1?`<input type="checkbox" style="width:24px;min-height:24px;flex:none" data-act="attsel" data-k="${f.key}" ${S.att[f.key]===false?'':'checked'}>`:''}<span>${f.zip?'🗂':'📄'} <b>${esc(f.name)}</b> <span class="muted">(${Math.round(f.blob.size/1024)} KB)</span></span></label>`).join('')+(F.length>1?'<div class="muted" style="margin-top:4px">Every ticked file is saved by Save All and goes with the email. Untick any you do not want.</div>':'');mailTextSync();}
+/* the email text follows the ticked files until the tech types their own */
+function mailTextSync(){const r=S.rec,t=$('#body textarea[data-b="mail.body"]');if(r&&r.mail&&r.mail.body==null&&t&&document.activeElement!==t)t.value=mailDefaults(r).body;}
+/* Rev 2.65: the ticked files, numbered 1 of n again when some are unticked */
+function tickedFiles(){const L=(S.files||(S.pdf?[S.pdf]:[])).filter(f=>!S.att||S.att[f.key]!==false);return L.map((f,i)=>({blob:f.blob,zip:f.zip,name:(L.length>1?(i+1)+' of '+L.length+' - ':'')+f.name.replace(/^\d+ of \d+ - /,'')}));}
+function pdfFiles(){return tickedFiles().map(f=>new File([f.blob],f.name,{type:f.zip?'application/zip':'application/pdf'}));}
 
 /* ---------- Rev 1.40: Items left on site for the next service (technician copy: PDF + ZIP, never sent to the customer) ---------- */
 const LB_CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
@@ -14523,8 +14536,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case 'reopen':{const p=prompt('Admin PIN to reopen (this clears both signatures):');if(p!==ADMIN_PIN){if(p!==null)alert('Wrong PIN');break;}r.signed=false;if(warrApplied(r)){r.cert.warrSig=null;r.cert.warrDate='';}r.cert.custSig=r.cert.techSig=null;r.cert.custDate=r.cert.techDate='';S.dirty=true;await save();renderRec();break;}
  case 'rcp':{const x=b.dataset.e;if(b.checked)delete r.recipients.off[x];else r.recipients.off[x]=true;markDirty();break;}
  case 'addrcp':{const v=$('#newRcp').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){alert('Enter a valid email address');break;}r.recipients.extra.push(v);markDirty();await save();$('#body').innerHTML=sendHtml();prepPdfs();break;}
- case 'dl':{if(!S.pdf){alert('The PDF is still being prepared');break;}const L0=S.files||[S.pdf],hasL=!!(r.spares&&sparesLeft(r).length);if(hasL&&!S.left){alert('The items-left page is still being prepared');break;}const L=L0.map(f=>({blob:f.blob,name:f.name})),tot=L.length+(hasL?1:0);if(hasL)L.push({blob:S.left.pdf.blob,name:S.left.pdf.name});if(tot>1)L.forEach((f,i)=>{f.name=(i+1)+' of '+tot+' - '+f.name.replace(/^\d+ of \d+ - /,'');});for(let i=0;i<L.length;i++){await dlBlob(L[i].blob,L[i].name);if(i<L.length-1)await new Promise(z=>setTimeout(z,400));}break;}
- case 'attsel':{S.att=S.att||{};S.att[b.dataset.k]=!!b.checked;break;}
+ case 'dl':{if(!S.pdf){alert('The PDF is still being prepared');break;}const L0=tickedFiles(),hasL=!!(r.spares&&sparesLeft(r).length);if(hasL&&!S.left){alert('The items-left page is still being prepared');break;}if(!L0.length){alert('Nothing is ticked. Tick at least one file to save.');break;}const L=L0.map(f=>({blob:f.blob,name:f.name})),tot=L.length+(hasL?1:0);if(hasL)L.push({blob:S.left.pdf.blob,name:S.left.pdf.name});if(tot>1)L.forEach((f,i)=>{f.name=(i+1)+' of '+tot+' - '+f.name.replace(/^\d+ of \d+ - /,'');});await dlMany(L);break;}
+ case 'attsel':{S.att=S.att||{};S.att[b.dataset.k]=!!b.checked;mailTextSync();break;}
  case 'dlleft':if(!S.left){alert('The items-left page is still being prepared');break;}dlBlob(S.left.pdf.blob,S.left.pdf.name);break;
  case 'dlleftzip':if(!S.left){alert('The items-left page is still being prepared');break;}dlBlob(S.left.zip.blob,S.left.zip.name);break;
  case 'copy':{const sel=rcpSel(r),t='To: '+sel.filter(x=>x.role==='to').map(x=>x.e).join(', ')+(sel.some(x=>x.role==='cc')?'\nCc: '+sel.filter(x=>x.role==='cc').map(x=>x.e).join(', '):'');try{await navigator.clipboard.writeText(t);alert('Copied:\n'+t)}catch(_){prompt('Copy these addresses:',t)}break;}
@@ -14854,7 +14867,8 @@ async function wipCopyMail(b){
 function mailSave(f){var u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},4000);}
 /* email (Ravi 2026-11-24): never the share sheet / Gmail. Save the report (and photo zip) to this device, then open the default mail app with To / Cc / subject filled in */
 async function mailGo(files,href){files=(files||[]).filter(Boolean);
- for(var i=0;i<files.length;i++){try{mailSave(files[i]);}catch(e){}await new Promise(function(r){setTimeout(r,700);});}
+ if(files.length>1&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){if(await dlMany(files.map(function(f){return {blob:f,name:f.name};}))===false)return;}
+ else for(var i=0;i<files.length;i++){try{mailSave(files[i]);}catch(e){}await new Promise(function(r){setTimeout(r,700);});}
  var names=files.map(function(f){return f.name;}).join('\n');
  var ok=await ask((files.length?'Saved to this device (Downloads):\n'+names+'\n\n':'')+'Your email app opens next with the address and subject filled in. Attach the saved file'+(files.length>1?'s':'')+' with the paperclip, then send.',{title:'Report saved',ok:'Open email app',no:'Cancel'});
  if(ok)location.href=href;}
@@ -15111,7 +15125,7 @@ document.addEventListener('change',e=>histCommit(e.target),true);
 ['scroll','resize'].forEach(ev=>window.addEventListener(ev,histPlace,true));if(window.visualViewport){visualViewport.addEventListener('resize',histPlace);visualViewport.addEventListener('scroll',histPlace);}
 
 /* ===== AUTHOR CREDIT - REQUIRED. Do not remove or alter (see credit_check.py). ===== */
-const CREDIT={by:'Ravi Ramsundar',built:'11/17/2026',site:'172'};window.SITE_REV=CREDIT.site;
+const CREDIT={by:'Ravi Ramsundar',built:'11/17/2026',site:'173'};window.SITE_REV=CREDIT.site;
 function creditRev(rev){rev=String(rev||'').replace(/\s*\(.*\)\s*$/,'').trim();if(!rev)return '';return /^rev/i.test(rev)?rev:'Rev '+rev;}
 function creditText(rev){const r='Rev 1.88';return 'Designed & developed by '+CREDIT.by+'  ·  '+(r?r+'  ·  ':'')+CREDIT.built;}
 function creditCurRev(){try{return typeof curTpl==='function'?curTpl().revision:(S.tpl&&S.tpl.revision)}catch(e){return ''}}
@@ -15174,7 +15188,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='b062ec5aea';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='7e6ca888d3';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);Promise.resolve().then(function(){return typeof save==='function'?save():0;}).catch(function(){}).then(function(){return fetch(location.pathname,{cache:'reload'});}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -16327,6 +16341,29 @@ async function vmLoad(){var r=S.rec;if(!inVisit(r)){S.vm=null;return;}
  var a=await allRecs(),vid=r.visit.id;
  var tw=a.filter(function(x){return !x.vc&&x.visit&&x.visit.id===vid&&x.id!==r.id;});tw.push(r);tw.sort(byI);
  S.vm={vid:vid,towers:tw,certs:a.filter(function(x){return x.vc&&x.vc.id===vid;})};}
+/* Rev 2.65: the order numbers on Tower 1 follow to the other towers of the visit, also when they are typed after those towers were
+   started. A tower only takes a number when its own box is blank or still holds the one it got from Tower 1 (t.ordCarry), so a number
+   typed on that tower is kept. Nothing is copied back to Tower 1. Signed records are never changed. */
+var ORDF=['po','salesOrder','rma','serviceOrder'],ordLast='';
+var ordVal=function(t,k){return String((t.hdr&&t.hdr[k])||'').trim();};
+var ordSig=function(t){return t.id+'|'+ORDF.map(function(k){return ordVal(t,k);}).join('|');};
+function ordFill(lead,t){var c=t.ordCarry||{},out={num:false,any:false};
+ ORDF.forEach(function(k){var v=ordVal(lead,k),cur=ordVal(t,k),was=c[k]||'';if(!v)return;
+  if(cur!==v){if(cur?cur!==was:was===v)return;t.hdr[k]=v;out.num=true;}
+  if(was!==v){c[k]=v;out.any=true;}});
+ if(out.num)out.any=true;if(out.any)t.ordCarry=c;return out;}
+async function ordSync(r,quiet){if(S.audit||!inVisit(r))return false;var vid=r.visit.id,a=await allRecs(),self=null,others=false;
+ var lead=r.visit.i===1?r:a.find(function(x){return !x.vc&&x.visit&&x.visit.id===vid&&x.visit.i===1;});if(!lead)return false;
+ var ids=a.filter(function(x){return x.id!==lead.id&&((x.visit&&!x.vc&&x.visit.id===vid)||(x.vc&&x.vc.id===vid));}).map(function(x){return x.id;});
+ for(var n=0;n<ids.length;n++){var live=S.rec&&S.rec.id===ids[n],t=live?S.rec:await dbGet('recs',ids[n]);if(!t||!t.hdr||t.signed)continue;
+  var f=ordFill(lead,t);if(!f.any)continue;
+  if(live){S.dirty=true;S.dv=(S.dv||0)+1;await save();if(f.num)self=t;}
+  else{if(f.num){t.updated=Date.now();others=true;}await dbPut('recs',t);}}
+ if(self&&!quiet&&S.view==='rec'&&S.rec===self&&!S.audit)render();return !!self||others;}
+var _ordSave=save;
+save=async function(){var r=S.rec,d=S.dirty;await _ordSave.apply(this,arguments);
+ if(!d||!inVisit(r)||r.visit.i!==1)return;var g=ordSig(r);if(g===ordLast)return;ordLast=g;
+ try{await ordSync(r);}catch(e){ordLast='';console.error('order numbers to other towers',e);}};
 function freeSlot(){var r=S.rec,m=S.vm,used={};((m&&m.towers)||[r]).forEach(function(t){used[t.visit.i]=1;});for(var k=1;k<=r.visit.n;k++)if(!used[k])return k;return 0;}
 function stripHtml(){var r=S.rec,m=S.vm;if(!inVisit(r))return '';
  var ready=!!(m&&m.vid===r.visit.id);if(!ready)m={vid:r.visit.id,towers:[],certs:[]};
@@ -16345,7 +16382,7 @@ var _renderRec=renderRec;
 renderRec=function(){_renderRec();
  try{var r=S.rec;if(!r||S.audit||S.view!=='rec')return;
   if(isVc(r)){document.querySelectorAll('.steps button').forEach(function(b){var s=+b.dataset.s;if(s<4||s===6)b.remove();else if(s===4)b.textContent='1. Certificate & sign';else if(s===5)b.textContent='2. Email';});return;}
-  if(inVisit(r)){paintStrip();vmLoad().then(function(){if(S.rec===r)paintStrip();});}
+  if(inVisit(r)){paintStrip();vmLoad().then(function(){if(S.rec===r)paintStrip();if(r.step!==5)return ordSync(r);}).catch(function(e){console.error('order numbers to other towers',e);});}
  }catch(e){console.error('multi-tower render',e);}};
 
 var _infoHtml=infoHtml;
@@ -16491,8 +16528,18 @@ function vcName(V,T){var sn=T.map(serOf).filter(Boolean).join('_')||V.hdr.custom
 
 var _plP;function loadPdfLib(){if(window.PDFLib)return Promise.resolve();if(!_plP)_plP=new Promise(function(res,rej){var s=document.createElement('script');s.src='lib/pdf-lib.min.js';s.onload=res;s.onerror=function(){_plP=null;rej(new Error('Could not load the PDF merge library. Connect to the internet once, then try again.'));};document.head.appendChild(s);});return _plP;}
 /* a tower's save page: one inspection PDF holding every started tower of the visit, in tower order */
+/* Rev 2.65: the signed certificates of the visit (Completion, and Warranty when there is one) are saved from the tower page too */
+function visitCerts(T){var F=[],cs=((S.vm&&S.vm.certs)||[]).map(function(c){return migrate(c);}).sort(function(a,b){return (a.vc.at||0)-(b.vc.at||0);});
+ cs.filter(function(V){return V.signed;}).forEach(function(V,n){var tw=T.filter(function(t){return (V.vc.towers||[]).indexOf(t.id)>=0;}),sns=tw.map(serOf).filter(Boolean);if(!tw.length)return;
+  var add=function(k,label,part){F.push({key:k+(n||''),label:label,blob:buildVcertPdf(V,tw,part).output('blob'),name:skyName(V.hdr,sns,label)});};
+  add('cert','Completion Cert','cert');if(V.warr&&V.warr.on&&V.warr.rows&&V.warr.rows.length)add('warr','Warranty PoP Cert','warr');});
+ return {files:F,open:cs.filter(function(V){return !V.signed;}),any:cs.length>0};}
+function certNote(C){var p=q('#pdfst'),o=q('#vcNote');if(o)o.remove();if(!p)return;var h='';
+ C.open.forEach(function(V){h+='<div class="warn" style="margin-top:8px">The completion certificate'+(V.warr&&V.warr.on?' and warranty certificate are':' is')+' not signed off yet, so Save All does not include '+(V.warr&&V.warr.on?'them':'it')+'.<div style="margin-top:6px"><button data-vt="opencert" data-id="'+V.id+'">Open the certificate</button></div></div>';});
+ if(!C.any)h='<p class="muted" style="margin:8px 0 0">No certificate has been made for this visit yet. Once it is made and signed off, Save All includes it here (and the warranty certificate, if there is one).</p>';
+ if(h)p.insertAdjacentHTML('afterend','<div id="vcNote">'+h+'</div>');}
 async function prepVisit(r){S.pdf=null;S.files=null;S.left=null;var el=function(){return q('#pdfst');};
- try{await new Promise(function(z){setTimeout(z,30);});await vmLoad();var T=S.vm.towers.map(function(t){return t.id===r.id?r:migrate(t);}).sort(byI);
+ try{await new Promise(function(z){setTimeout(z,30);});if(await ordSync(r,true)&&S.rec===r&&r.step===5){render();return;}await vmLoad();var T=S.vm.towers.map(function(t){return t.id===r.id?r:migrate(t);}).sort(byI);
   var parts=[],zf=[],sp=S.photos,sz=S.zimg;
   try{for(var i=0;i<T.length;i++){var t=T[i];S.rec=t;await loadPhotos(t);await prepZoom(t);parts.push(buildPdf(t,'insp').output('arraybuffer'));zf=zf.concat(phZipFiles(t,T.length>1?'S-N '+(serOf(t)||('tower '+(i+1)))+'/':''));}}
   finally{S.rec=r;S.photos=sp;S.zimg=sz;}
@@ -16500,7 +16547,8 @@ async function prepVisit(r){S.pdf=null;S.files=null;S.left=null;var el=function(
   else{await loadPdfLib();var out=await PDFLib.PDFDocument.create();
    for(var j=0;j<parts.length;j++){var src=await PDFLib.PDFDocument.load(parts[j]);(await out.copyPages(src,src.getPageIndices())).forEach(function(x){out.addPage(x);});}
    blob=new Blob([await out.save()],{type:'application/pdf'});}
-  var sns=T.map(serOf).filter(Boolean);S._zipFiles=zf;S._zipSns=sns;setFiles([{key:'insp',label:'Inspection',blob:blob,name:skyName(r.hdr,sns,'Inspection',3)}]);}
+  var sns=T.map(serOf).filter(Boolean);var C={files:[],open:[],any:true};try{C=visitCerts(T);}catch(e){console.error('visit certificates',e);alert('The certificates could not be added to Save All: '+(e.message||e)+'\n\nOpen the Completion certificate and save from there.');}
+  S._zipFiles=zf;S._zipSns=sns;setFiles(C.files.concat([{key:'insp',label:'Inspection',blob:blob,name:skyName(r.hdr,sns,'Inspection',3)}]));certNote(C);}
  catch(e){if(el())el().innerHTML='<span style="color:#c62828">Could not create the PDF: '+esc(e.message||e)+'</span>';console.error(e);}
  try{await prepLeft();}catch(e){console.error(e);}}
 
@@ -16535,12 +16583,15 @@ mailDefaults=function(r){
   var T=(S.vm&&S.vm.vid===r.visit.id)?S.vm.towers:[];
   if(T.length>1){var h=r.hdr,sn=T.map(function(t){return serOf(t)||'-';}).join(', ');
    o.subject='Teledyne FLIR SkyWatch Service Inspection Report - '+(h.customer||'')+' - Towers S/N '+sn;
-   o.body='Attached is the SkyWatch inspection report covering '+plural(T.length,'tower')+' at this site: the punch list report and the complete inspection checklist for each. The Service Certificate of Completion for the visit is sent separately.\n\nCustomer: '+(h.customer||'')+'\nCustomer PO #: '+(h.po||'')+'\nTeledyne FLIR Sales Order #: '+(h.salesOrder||'')+'\nRMA #: '+(h.rma||'')+'\nService Order #: '+(h.serviceOrder||'')+'\nDate: '+fmtD(h.date)+'\n\nTowers:\n'+T.map(function(t){var st=stats(t);return '- S/N '+(serOf(t)||'-')+': '+(t.verdict==='pass'?'PASSED':t.verdict==='fail'?'FAILED':'result not recorded')+' - '+st.f+' item(s) failed, '+st.open+' open'+(t.done?'':' (not finished)');}).join('\n')+'\n\nTeledyne FLIR\nTucson Service Center (TSC)\n8165 S Camino de Cafe\nTucson, Arizona, 85747\n\n'+TSC_EMAIL+'\n520-262-6910';}}
+   o.body='Attached is the SkyWatch inspection report covering '+plural(T.length,'tower')+' at this site: the punch list report and the complete inspection checklist for each. The Service Certificate of Completion for the visit is sent separately.\n\nCustomer: '+(h.customer||'')+'\nCustomer PO #: '+(h.po||'')+'\nTeledyne FLIR Sales Order #: '+(h.salesOrder||'')+'\nRMA #: '+(h.rma||'')+'\nService Order #: '+(h.serviceOrder||'')+'\nDate: '+fmtD(h.date)+'\n\nTowers:\n'+T.map(function(t){var st=stats(t);return '- S/N '+(serOf(t)||'-')+': '+(t.verdict==='pass'?'PASSED':t.verdict==='fail'?'FAILED':'result not recorded')+' - '+st.f+' item(s) failed, '+st.open+' open'+(t.done?'':' (not finished)');}).join('\n')+'\n\nTeledyne FLIR\nTucson Service Center (TSC)\n8165 S Camino de Cafe\nTucson, Arizona, 85747\n\n'+TSC_EMAIL+'\n520-262-6910';}
+  /* Rev 2.65: name the certificates when they are ticked to go with this email */
+  if(S.files&&S.attRid===r.id){var on=function(re){return S.files.some(function(f){return re.test(f.key)&&S.att[f.key]!==false;});},P=[];if(on(/^cert/))P.push('the signed Service Certificate of Completion');if(on(/^warr/))P.push('the Certificate of Warranty');
+   if(P.length){if(on(/^insp/))P.push('the SkyWatch inspection report (punch list and complete inspection checklist)');o.body=o.body.replace(/^Attached[^\n]*/,'Attached '+(P.length>1?'are ':'is ')+(P.length>1?P.slice(0,-1).join(', ')+' and '+P[P.length-1]:P[0])+' for the service visit.');}}}
  return o;};
 function vcSendHtml(){var r=S.rec,md=mailDefaults(r),m=r.mail;
  return '<div class="card"><div class="row"><button class="gobtn purplebtn savebig" data-act="dl">⬇ Save All to Device</button><button class="emailbig emailsm" data-act="share">✉ Email Reports<small>Saves the report to this device, then opens your email app with the addresses filled in</small></button></div>'
  +'<div class="row" style="margin-top:8px"><button data-act="mailto" style="flex:1">✉ Open email draft</button><span class="sumglow"><button data-act="copysum" class="sumbtn">Copy Report Summary Text</button></span><button data-act="copy" style="flex:1">Copy addresses</button></div>'
- +'<p class="muted">Tap <b>Email</b>: the report (and the photo ZIP when there is one) is saved to this device, then your default email app opens with the To and Cc addresses and the subject filled in. Attach the saved file(s) with the paperclip.</p><div class="row"><button data-act="step" data-s="4">← Certificate</button></div></div>'
+ +'<p class="muted">Tap <b>Email</b>: the ticked files are saved to this device, then your default email app opens with the To and Cc addresses and the subject filled in. Attach the saved file(s) with the paperclip.</p><div class="row"><button data-act="step" data-s="4">← Certificate</button></div></div>'
  +'<div class="ok"><b>Signed '+new Date(r.signedAt||Date.now()).toLocaleString()+'.</b> The PDF is created on this tablet.</div>'
  +'<div class="card"><h3>File</h3><div id="pdfst" class="muted">Preparing PDF…</div></div>'
  +'<div class="card"><h3>Recipients</h3><p class="muted" style="margin:0 0 6px">Customer and SkyWatch support are addressed To; the technician is Cc, and TSC@teledyne.com is always copied.</p>'+rcpList(r).map(function(x){return '<label class="row" style="padding:6px 0"><input type="checkbox" style="width:24px;min-height:24px" data-act="rcp" data-e="'+esc(x.e)+'" '+(x.lock?'checked disabled':r.recipients.off[x.e]?'':'checked')+'> <span><b>'+esc(x.e)+'</b> <span class="tag">'+x.l+'</span></span></label>';}).join('')
@@ -16549,7 +16600,7 @@ function vcSendHtml(){var r=S.rec,md=mailDefaults(r),m=r.mail;
 var _sendHtml=sendHtml;
 sendHtml=function(){var r=S.rec;if(isVc(r)){if(!S.vct||S.vct.vid!==r.id)vcLoad(r).then(function(){if(S.rec===r&&r.step===5){var b=q('#body');if(b){b.innerHTML=sendHtml();prepPdfs();}}});return vcSendHtml();}
  var o=_sendHtml();
- if(inVisit(r)){o=o.replace(/<div class="ok"><b>Signed [^<]*<\/b> The PDF is created on this tablet\.<\/div>/,'<div class="ok"><b>Tower '+r.visit.i+' of '+r.visit.n+' finished.</b> The inspection PDF covers every tower started at this site. The certificate is made separately for the whole visit.</div>').replace('← Certificate</button>','← Service line</button>')
+ if(inVisit(r)){o=o.replace(/<div class="ok"><b>Signed [^<]*<\/b> The PDF is created on this tablet\.<\/div>/,'<div class="ok"><b>Tower '+r.visit.i+' of '+r.visit.n+' finished.</b> The inspection PDF covers every tower started at this site. The certificate is made separately for the whole visit.</div>').replace('← Certificate</button>','← Service line</button>').replace('✉ Email Inspection Report<small>Saves the report to','✉ Email Reports<small>Saves the ticked files to')
   +'<div class="card"><h3>Site visit</h3><div class="row"><button data-vt="startn" data-i="next">＋ Start next tower</button><button data-vt="cert">📜 Completion certificate</button></div></div>';}
  return o;};
 
@@ -17149,5 +17200,5 @@ document.addEventListener('change',function(e){
 /* Warranty visit tile (Rev 2.11) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pt="warrvisit"]');if(b){e.preventDefault();location.href='warranty/';}});
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.63 · 12/15/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.65 · 12/15/2026</div>
 </body></html>
