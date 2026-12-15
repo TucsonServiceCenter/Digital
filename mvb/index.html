@@ -973,7 +973,7 @@ const T={
 /* Pan-Tilt Repair - core. Records stay on this tablet (localStorage). The report leaves only as a PDF (share sheet / mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 2.63 · 12/15/2026', REVNUM='2.63';
+const CREDIT='TSC Digital Inspection Site · Rev 2.68 · 12/15/2026', REVNUM='2.68';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -1288,6 +1288,40 @@ window.__tscAd={ready:()=>S.view==='home'&&!!document.querySelector('[data-act="
  open:(id,p)=>{if(!RECS[id])return false;S.rec=fix(RECS[id]);S.tab=p.t||0;S.sec=p.s||0;S.secs={};S.pdf=null;S.view='form';render();return true;},
  say:t=>toast(t)};
 </script>
+<script>/* ===== shared: opened from an RMA cover sheet QR code (Rev 2.68) =====
+   The code opens rma/, which sends the tablet here with #cover=<data>. Opens the check sheet already on this tablet for that
+   unit, or starts a new one filled in from the cover sheet. Same RMA # AND serial # = opened straight away; if one of them is
+   blank the tech is asked, so the wrong unit is never opened. Only blank fields are filled in, and never on a finished report.
+   Same block in tfu/, lcu/, mvb/ and server/. */
+(function(){
+var m=/[#&]cover=([\w-]+)/.exec(location.hash);if(!m)return;
+try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}
+var a;try{var b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);a=JSON.parse(new TextDecoder().decode(u));}catch(e){}
+if(!Array.isArray(a)||a[0]!==1){toast('That cover sheet code could not be read. Scan it again.');return;}
+var T=function(v){return String(v==null?'':v).trim();},N=function(v){return T(v).toUpperCase().replace(/[^A-Z0-9]/g,'');},RN=function(v){return N(v).replace(/^RMA(?=.)/,'');};
+var c={id:T(a[1]),rma:T(a[2]),so:T(a[3]),part:T(a[4]),sn:T(a[5]),pn:T(a[6]),sector:T(a[7]),plat:T(a[8]),platSn:T(a[9]),issue:T(a[10])};
+/* the code carries the start of a long issue; use the full text when the cover sheet itself is on this tablet */
+if(a[11]){var full='';try{full=T(JSON.parse(localStorage.getItem('rma:recs')||'{}')[c.id].hdr.issue);}catch(e){}c.issue=full.indexOf(c.issue)===0?full:c.issue+'… (rest is on the RMA cover sheet)';}
+var TF=/\/tfu\//.test(location.pathname),snOf=function(r){return TF?T(r.v.in.tfuSn):T(r.hdr.sn);};
+var ok=function(x,y){return !x||!y||x===y;},key={c:c.id,rma:RN(c.rma),sn:N(c.sn)};
+function fill(r){var h=r.hdr,put=function(o,k,v){if(v&&!T(o[k]))o[k]=v;};
+ put(h,'rma',c.rma);put(h,'platSn',c.platSn);
+ if(c.sector&&!ORIG.val(h,'sector'))ORIG.set(h,c.sector);
+ if(c.plat&&!ORIG.val(h,'plat')){var k=['LVSS','eMSC-L','SkyWatch'].indexOf(c.plat)>=0;h.plat=k?c.plat:'Other';h.platTxt=k?'':c.plat;}
+ if(TF){put(h,'so',c.so);put(r.v.in,'tfuSn',c.sn);put(r.v.in,'tfuPn',c.pn);put(r.v.in,'custIssues',c.issue);}else{put(h,'sn',c.sn);if('issue' in h)put(h,'issue',c.issue);}}
+function start(){var r=fix(TF?newRec('hd',{}):newRec({}));fill(r);r.cov=key;RECS[r.id]=r;S.rec=r;save();flush();window.__tscAd.open(r.id,{});toast('New check sheet started from the cover sheet');}
+function open(r){var p={};try{p=(JSON.parse(localStorage.getItem('tscRecent')||'[]').find(function(x){return x.id===r.id;})||{}).pos||{};}catch(e){}
+ r.cov=key;if(!r.done){fill(r);S.rec=r;save();}flush();window.__tscAd.open(r.id,p);toast('Opened the check sheet already on this tablet');}
+var L=Object.values(RECS).map(fix).sort(function(x,y){return (x.done?1:0)-(y.done?1:0)||y.updated-x.updated;}),sure=[],maybe=[];
+L.forEach(function(r){var R=RN(r.hdr.rma),s=N(snOf(r)),v=r.cov;
+ if(v&&key.c&&v.c===key.c&&ok(v.rma,key.rma)&&ok(v.sn,key.sn)&&ok(R,key.rma))sure.unshift(r);
+ else if(key.rma&&R===key.rma&&key.sn&&s===key.sn)sure.push(r);
+ else if((key.rma&&R===key.rma&&ok(s,key.sn))||(key.sn&&s===key.sn&&ok(R,key.rma)))maybe.push(r);});
+if(sure.length){open(sure[0]);return;}
+if(!maybe.length){start();return;}
+dlg('<h3 style="margin-top:0">Is it one of these?</h3><p>Cover sheet: <b>'+esc([c.rma?'RMA '+c.rma:'no RMA #',c.sn?'S/N '+c.sn:'no serial #'].join(' · '))+'</b></p>'+maybe.slice(0,6).map(function(r,i){return '<button class="pri" data-r="'+i+'">Open '+esc([T(r.hdr.rma)?'RMA '+T(r.hdr.rma):'no RMA #',snOf(r)?'S/N '+snOf(r):'no serial #',mdy(r.created)].join(' · '))+(r.done?' · report made':'')+'</button>';}).join('')+'<button data-r="new">None of these – start a new check sheet</button>').then(function(v){if(v==='new')start();else if(maybe[v])open(maybe[v]);});
+})();
+</script>
 <script>
 /* ===== Return to last opened report (all forms, Ravi 2026-11-02) =====
    Remembers the last 3 reports opened on this device (any form) for the main page's "Return to last opened report" card,
@@ -1337,7 +1371,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='046137b59a';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='62313f36dd';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1465,5 +1499,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.63 · 12/15/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.68 · 12/15/2026</div>
 </body></html>
