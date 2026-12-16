@@ -218,7 +218,7 @@ header .btn{align-self:flex-end}
 <aside class="card tr" id="tr" aria-label="Process list"></aside>
 </div>
 <div class="ov" id="lv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lvt"><h3 id="lvt">Leave this call?</h3><p id="lvp"></p><div class="nav2"><button class="btn pri" id="lvs" type="button">Stay</button><button class="btn" id="lvo" type="button">Leave</button></div></div></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Designed &amp; developed by Ravi Ramsundar · Rev 2.01 · 11/23/2026 11:55 AM MST</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.02 · 12/16/2026</footer>
 </div>
 <script>var qrcode = function() {
   /**
@@ -1848,7 +1848,7 @@ header .btn{align-self:flex-end}
  return q;};for(var k in o)qrcode[k]=o[k];})();</script>
 <script>
 (function(){
-var P0='MFR-1JTC2-',KEY='scgState2',HK='scgHist',CK='scgCalls',REV='Rev 2.01 · 11/23/2026 11:55 AM MST';
+var P0='MFR-1JTC2-',KEY='scgState2',HK='scgHist',CK='scgCalls',REV='Rev 3.02 · 12/16/2026';
 var BR=['Generator','Camera','NVR','Tower','Other device'],BS={Generator:'gen',Camera:'cam',NVR:'nvr',Tower:'twr','Other device':'oth'};
 var PSV='Potential site visit',QSV='Needs a site visit (quote)';
 var OUT=[['Fixed on the phone','fixed'],[QSV,'n1'],['Needs a repair or RMA','rma'],['Hand off to devices group','dev'],[PSV,'rma']];
@@ -2270,7 +2270,7 @@ function reportHtml(photos){var d=repData(),UC={'Hard down':'#c0392b','Safety Co
   ss.forEach(function(x){h+='<div class="sec"><h2>'+esc(x.t)+'</h2><table>';x.rows.forEach(function(r){h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';});h+='</table></div>';});h+='</div>';});
  
  if(photos&&photos.length){h+='<div class="grp"><div class="gt">Photos</div><div class="sec"><div class="ph">';photos.forEach(function(p){h+='<img alt="Customer photo" src="'+p+'">';});h+='</div></div></div>';}
- return h+'<footer>Designed &amp; developed by Ravi Ramsundar · '+REV+'</footer></body></html>';}
+ return h+'<footer>'+REV+'</footer></body></html>';}
 function allPhotos(cb){var out=[],n=X.ph.length;if(!n){cb(out);return;}X.ph.forEach(function(p,i){pGet(p.id,function(d){out[i]=d;n--;if(!n)cb(out.filter(function(x){return x;}));});});}
 function copy(){var t=$('ta');t.select();var ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value);ok=true;}else ok=document.execCommand('copy');}catch(e){try{ok=document.execCommand('copy');}catch(x){}}$('cpm').textContent=ok?'Copied.':'Select the text above and copy it.';}
 /* past calls */
@@ -2376,5 +2376,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.01 · 11/23/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.02 · 12/16/2026</div>
 </body></html>
