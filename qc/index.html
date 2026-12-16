@@ -13445,7 +13445,7 @@ var OLDCG={sn:'sn',vin:'vin',plate:'pl',kilo:'kl',cam:'#g',rad:'#e',pt:'#f'};
 
 /* ---- read any form's QR code into one set of core details ---- */
 /* a code made on a newer revision than this tablet (Rev 26) */
-window.srChk=function(o){try{if(o&&o.sr&&window.SITE_REV&&(+o.sr)>(+window.SITE_REV))newer(+o.sr);}catch(e){}};var NEWER_SEEN={};function newer(sr){if(NEWER_SEEN[sr])return;NEWER_SEEN[sr]=1;try{var b=document.createElement('div');b.id='newerWarn';b.setAttribute('style','position:fixed;left:10px;right:10px;top:10px;z-index:99999;background:#fff3e0;border:2px solid #e67700;border-radius:12px;padding:12px 14px;font:16px system-ui,sans-serif;color:#222;box-shadow:0 6px 24px rgba(0,0,0,.25)');b.innerHTML='<b>Update this tablet first.</b> That QR code was made on a newer version (Rev '+sr+'); this tablet has Rev '+(window.SITE_REV||'?')+'. Connect to the internet and reload this page, then scan it again, or some details may be missed. <button style="margin-left:8px;min-height:40px;padding:4px 14px;border-radius:8px;border:1px solid #e67700;background:#fff;font-weight:700">OK</button>';b.querySelector('button').onclick=function(){b.remove();};(document.body||document.documentElement).appendChild(b);}catch(e){}}
+window.srChk=function(o){try{if(o&&o.sr&&window.SITE_REV&&(+o.sr)>(+window.SITE_REV))newer(+o.sr);}catch(e){}};var NEWER_SEEN={};function newer(sr){if(NEWER_SEEN[sr])return;NEWER_SEEN[sr]=1;try{var b=document.createElement('div');b.id='newerWarn';b.setAttribute('style','position:fixed;left:10px;right:10px;top:10px;z-index:99999;background:#fff3e0;border:2px solid #e67700;border-radius:12px;padding:12px 14px;font:16px system-ui,sans-serif;color:#222;box-shadow:0 6px 24px rgba(0,0,0,.25)');b.innerHTML='<b>Update this tablet first.</b> That QR code was made on a newer version than this tablet has. Connect to the internet and reload this page, then scan it again, or some details may be missed. <button style="margin-left:8px;min-height:40px;padding:4px 14px;border-radius:8px;border:1px solid #e67700;background:#fff;font-weight:700">OK</button>';b.querySelector('button').onclick=function(){b.remove();};(document.body||document.documentElement).appendChild(b);}catch(e){}}
 function dec(o){
  var f=formOf(o);if(!f)return null;if(o.sr&&window.SITE_REV&&(+o.sr)>(+window.SITE_REV))newer(+o.sr);
  var C={f:f,d:T(o.d),rv:o.rv||'',sn:'',osn:'',p:'',rma:T(o.rma),so:T(o.so),po:T(o.po),fs:T(o.fs),wb:T(o.wb),ac:T(o.ac),vin:T(o.vin),pl:T(o.pl),kl:T(o.kl),s:{},r:{},w:[],x:[],pd:[],h:[],n:0,wn:0};
@@ -14215,7 +14215,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const EMBED=JSON.parse($('#tpl-data').textContent);
 const LOGO1=$('#logo-flir').textContent.trim(), LOGO2=$('#logo-tflir').textContent.trim();
 const APP='LVSS Intake – Short Form', ACCT=['ZM','Z1','Z2','Z3'];
-const ADMIN_PIN='0000';
+const ADMIN_PIN='8165';
 const LV=[{k:'low',n:'Low',c:'#f2c200',t:'#000000',r:3},{k:'high',n:'High',c:'#d32f2f',t:'#ffffff',r:1},{k:'dno',n:'Do Not Operate',c:'#000',t:'#ff5a5a',r:0}];
 const LVK=Object.fromEntries(LV.map(l=>[l.k,l]));
 const STS=['','pass','fail','na'];           // tap order: pass, fail, N/A, blank
@@ -14437,7 +14437,7 @@ function render(){if(S.view==='home')return renderHome();if(S.view==='admin')ret
 
 /* ----- home ----- */
 async function renderHome(){S.recs=(await dbAll('recs')).sort((a,b)=>b.updated-a.updated);
- app.innerHTML=`<div class="top"><div class="bar"><img src="${LOGO2}" alt="Teledyne FLIR"><div class="brand">${APP}<small>Rev ${CREDIT.site}</small></div>${HOMELINK}</div></div>
+ app.innerHTML=`<div class="top"><div class="bar"><img src="${LOGO2}" alt="Teledyne FLIR"><div class="brand">${APP}<small data-rv>${revNow()[0]}</small></div>${HOMELINK}</div></div>
  <div class="wrap">${skRow('data-act="scan"','scan','Scan a QR code','Any form, or continue a paused one',1)}${skRow('data-act="new"','plus','New LVSS intake – short form','Start a blank short form')}
  <div class="row" style="margin:4px 0 8px"><button class="${saveOn()?'pri':''}" data-act="savecopies" style="min-height:40px">${saveOn()?'☑':'☐'} Save a copy of every photo I take to the tablet</button></div>
  <p class="skn">Everything is stored on this tablet and works with no internet. For a site visit with several trucks: capture the core data, list the issues and run the main functions check on each one. Scan the QR code on any earlier report (Intake, Post-Repair, ATP, Floor Test, Calibration) to start with its serial numbers, VIN and SW/FW revs filled in, then confirm each one with a photo.</p>
@@ -16160,9 +16160,12 @@ document.addEventListener('change',e=>histCommit(e.target),true);
 ['scroll','resize'].forEach(ev=>window.addEventListener(ev,histPlace,true));if(window.visualViewport){visualViewport.addEventListener('resize',histPlace);visualViewport.addEventListener('scroll',histPlace);}
 
 /* ===== AUTHOR CREDIT - REQUIRED. Do not remove or alter (see credit_check.py). ===== */
-const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'139'};window.SITE_REV=CREDIT.site;
+const CREDIT={by:'Ravi Ramsundar',built:'11/13/2026',site:'142'};window.SITE_REV=CREDIT.site;
 function creditRev(rev){rev=String(rev||'').replace(/\s*\(.*\)\s*$/,'').trim();if(!rev)return '';return /^rev/i.test(rev)?rev:'Rev '+rev;}
-function creditText(rev){const r=CREDIT.site?'Rev '+CREDIT.site:creditRev(rev);return 'Designed & developed by '+CREDIT.by+'  ·  '+(r?r+'  ·  ':'')+CREDIT.built;}
+/* Rev 3.00: the printed Rev and date come from the page's own Rev tag, so reports always match the site. CREDIT.site is not shown: it goes inside the QR codes ("sr") to tell an older tablet to update, so it must be the same number in every LVSS form and never go down. */
+function revNow(){const t=document.getElementById('revTag'),m=t&&/Rev ([\d.]+) · ([\d\/]+)/.exec(t.textContent);return m?['Rev '+m[1],m[2]]:['',''];}
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-rv]').forEach(x=>{x.textContent=revNow()[0];}));
+function creditText(){const v=revNow();return 'Designed & developed by '+CREDIT.by+'  ·  '+(v[0]?v[0]+'  ·  ':'')+(v[1]||CREDIT.built);}
 function creditCurRev(){try{return typeof curTpl==='function'?curTpl().revision:(S.tpl&&S.tpl.revision)}catch(e){return ''}}
 function creditLine(d,rev){d.setFont('helvetica','normal');d.setFontSize(6.5);d.setTextColor(150);d.text(creditText(rev).replace(/[^\x20-\x7E]/g,'-'),d.internal.pageSize.getWidth()/2,d.internal.pageSize.getHeight()-8,{align:'center'});}
 function ensureCredit(){
@@ -16224,7 +16227,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='59090614c4';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='057ac37876';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -17009,5 +17012,5 @@ SNLEN.nameFn=function(el){try{var r=S.rec;if(!r)return null;var b=el.getAttribut
 window.snBadList=function(r){var out=[];(r.gear||[]).forEach(function(g){if(g.na)return;var sw=swOn(r)&&(r.swap.list||[]).find(function(e){return e.dev===g.id;});var nv=sw&&String(sw.nw||'').trim();var v=nv||(g.tk?tv(r,g.tk):g.s);var b=SNLEN.bad(g.tk||g.t,v);if(b)out.push({label:g.t,val:String(v).trim(),b:b});});
  (r.swap&&swOn(r)?r.swap.list:[]).filter(function(e){return !e.dev&&String(e.nw||'').trim();}).forEach(function(e){var b=SNLEN.bad(e.t,e.nw);if(b)out.push({label:e.t||'Other device',val:String(e.nw).trim(),b:b});});return out;};
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 2.36 · 12/11/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.00 · 12/15/2026</div>
 </body></html>

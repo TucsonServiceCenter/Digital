@@ -36,18 +36,19 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
 <h1>Quick Start</h1><p class="sub">One idea, then how to find your way. Enter the truck's data once and let the QR code carry it forward.</p>
 
 <div class="c big"><h2>The one idea</h2>
-<p style="margin:0">Every form makes a <b>QR code</b> (it is on the report PDF and on the folder front page). The next form <b>scans it</b>, so the serial number, VIN, plate and other core data are already filled in. Scan, check it against the truck, carry on. Do not retype.</p></div>
+<p style="margin:0">Every LVSS form makes a <b>QR code</b> (it is on the report PDF and on the folder front page). The next form <b>scans it</b>, so the serial number, VIN, plate and other core data are already filled in. Scan, check it against the truck, carry on. Do not retype.</p></div>
 
 <div class="c"><h2>Where a truck goes</h2>
 <p class="m" style="margin:0 0 4px">The <a href="../workflow/" style="color:var(--navy);font-weight:700">workflow page</a> shows each path in full. In short:</p>
 <b>Repair</b><div class="path"><b>Intake</b><i>›</i><b>Post-Repair</b><i>›</i><b>Report emailed</b></div>
 <b>Upfit / upgrade</b><div class="path"><b>Intake</b><i>›</i><b>Floor Test</b><i>›</i><b>Jake's Final</b><i>›</i><b>TFU to Radar Cal (if the TFU changed)</b><i>›</i><b>ATP</b><i>›</i><b>Punch list and audit</b></div>
 <b>New build</b><div class="path"><b>New build intake</b><i>›</i><b>Floor Test</b><i>›</i><b>Jake's Final</b><i>›</i><b>ATP</b></div>
+<b>Bench repair (TFU / Camera, LCU, Pan-Tilt, Server/Client)</b><div class="path"><b>RMA Cover Sheet</b><i>›</i><b>Scan its QR code</b><i>›</i><b>Check sheet</b><i>›</i><b>Report emailed</b></div>
 <p class="m" style="margin:6px 0 0">New build: the Floor Test link to the truck's QR is still being built. Until then, type the serial in the Floor Test.</p></div>
 
 <div class="c"><h2>How to scan</h2><ol>
 <li>On the home screen tap <b>Scan a QR code</b>, or choose <b>📷 Scan a QR code instead</b> when starting a new inspection.</li>
-<li>Point the tablet at the QR on the previous report or the folder front page.</li>
+<li>Point the tablet at the QR on the previous report, the folder front page or the RMA Cover Sheet.</li>
 <li>Check what filled in against the truck. If a value is wrong, fix it. The form uses what you confirm.</li></ol></div>
 
 <div class="c"><h2>The forms</h2><table>
@@ -58,15 +59,20 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
 <tr><td>Jake's Final</td><td>Final check before the ATP.</td></tr>
 <tr><td>Calibration</td><td>TFU calibration.</td></tr>
 <tr><td>ATP</td><td>The acceptance test. Failed lines become the punch list.</td></tr>
-<tr><td>SkyWatch</td><td>SkyWatch inspection and completion certificate.</td></tr></table></div>
+<tr><td>SkyWatch</td><td>SkyWatch inspection and completion certificate.</td></tr>
+<tr><td>RMA Cover Sheet</td><td>One printed page for the unit's folder. Its QR code opens the right check sheet.</td></tr>
+<tr><td>TFU / Camera</td><td>Star SAFIRE 380-HD repair.</td></tr>
+<tr><td>LCU</td><td>Hand controller repair.</td></tr>
+<tr><td>Pan-Tilt</td><td>Pan/tilt repair. Replaces the Moving Base ATP.</td></tr>
+<tr><td>Server/Client</td><td>Legacy LVSS server/client repair.</td></tr></table></div>
 
 <div class="c o"><h2>Colors</h2><p style="margin:0"><b style="color:var(--warn)">Orange</b> is a reminder or warning. It never blocks you. <b style="color:#c62828">Red</b> is only for a real fault.</p></div>
 
 <div class="c g"><h2>If something goes wrong</h2><ul>
 <li><b>Continuing a paused inspection?</b> Open the form named at the top of the carry-over sheet, then tap <b>Scan QR</b> on its Home screen.</li>
-<li><b>Add the forms to your Home Screen.</b> Open a form once while online so it can work offline, then add it to your Home Screen.</li>
+<li><b>Use the TSC Inspections app.</b> Every form opens from its home page. There is no need to add each form to the tablet's Home Screen.</li>
 <li><b>Forms save as you go.</b> If the page freezes or you lose your place, reload it and reopen the inspection from Home.</li>
-<li><b>No signal?</b> The forms work without a connection once they are saved to the tablet. Get a connection once and keep the page open a few seconds. Tap <b>Get all forms</b> if you will be offline.</li>
+<li><b>No signal?</b> The forms work without a connection once they are saved to the tablet. Before you go, open the home page with internet and wait for <b>✓ Ready to use with no internet</b>.</li>
 <li><b>Do not clear the browser's data.</b> Unsent inspections live on the tablet until you send the report. Send reports soon.</li>
 <li><b>Dictation not working?</b> Use the keyboard's own microphone key instead. Dictation works best in Chrome on the Samsung tablets and can be less steady on iPhone.</li>
 <li><b>Stuck?</b> Take a photo of the screen and send it to Ravi.</li></ul></div>
@@ -77,7 +83,7 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
 <li>Take photos with the tablet's camera. The form keeps them with the right item.</li>
 <li>Failed repair reports go to TSC@teledyne.com. Passed reports go to the customer.</li></ul></div>
 
-<footer>Designed &amp; developed by Ravi Ramsundar · Rev 55 · 11/03/2026 7:35 PM MST</footer>
+<footer>Designed &amp; developed by Ravi Ramsundar · Rev 3.00 · 12/15/2026</footer>
 </div><script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -133,5 +139,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 1.80 · 11/16/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.00 · 12/15/2026</div>
 </body></html>
