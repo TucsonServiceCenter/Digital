@@ -218,7 +218,7 @@ header .btn{align-self:flex-end}
 <aside class="card tr" id="tr" aria-label="Process list"></aside>
 </div>
 <div class="ov" id="lv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lvt"><h3 id="lvt">Leave this call?</h3><p id="lvp"></p><div class="nav2"><button class="btn pri" id="lvs" type="button">Stay</button><button class="btn" id="lvo" type="button">Leave</button></div></div></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.02 · 12/16/2026</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.04 · 12/17/2026</footer>
 </div>
 <script>var qrcode = function() {
   /**
@@ -1848,7 +1848,7 @@ header .btn{align-self:flex-end}
  return q;};for(var k in o)qrcode[k]=o[k];})();</script>
 <script>
 (function(){
-var P0='MFR-1JTC2-',KEY='scgState2',HK='scgHist',CK='scgCalls',REV='Rev 3.02 · 12/16/2026';
+var P0='MFR-1JTC2-',KEY='scgState2',HK='scgHist',CK='scgCalls',REV='Rev 3.04 · 12/17/2026';
 var BR=['Generator','Camera','NVR','Tower','Other device'],BS={Generator:'gen',Camera:'cam',NVR:'nvr',Tower:'twr','Other device':'oth'};
 var PSV='Potential site visit',QSV='Needs a site visit (quote)';
 var OUT=[['Fixed on the phone','fixed'],[QSV,'n1'],['Needs a repair or RMA','rma'],['Hand off to devices group','dev'],[PSV,'rma']];
@@ -1871,7 +1871,7 @@ nvr:{q:'NVR issues',x:'Work through the NVR problem.',c:[['Back to reported issu
 twr:{q:'Tower issues',x:'Work through the tower problem.',c:[['Back to reported issues','issues']],it:[{l:'Which part of the tower (hydraulics, electrical, structure)'},{l:'Tower serial number',t:'twsn',g:'Serial number',pos:-9}]},
 oth:{q:'Other device issues',x:'Anything else on the platform, such as radar, a switch, power equipment or another device. Add a card for each one.',custom:'dev',c:[['Back to reported issues','issues']],it:[]},
 fixed:{q:'Fixed on the phone',x:'Log what was done.',end:1,c:[],it:[{l:'Issue fixed',ck:1},{l:'How it was fixed'},{l:'Date fixed',t:'date'}]},
-rma:{q:'Repair or RMA',x:'Create an RMA to track the issue. Enter the sales order or customer PO, and pick the line type (Z1, Z2, Z3 or ZM).',end:1,c:[],it:[{l:'RMA number'},{l:'Sales order or customer PO number'},{l:'Line type',t:'chips',o:['Z1','Z2','Z3','ZM']},{l:'Part or device'}]},
+rma:{q:'Repair or RMA',x:'Create an RMA to track the issue. Enter the sales order or customer PO, and pick the line type (Z1, Z2, Z3 or ZM).',c:[['Work is done: close out','co']],it:[{l:'RMA number'},{l:'Sales order or customer PO number'},{l:'Line type',t:'chips',o:['Z1','Z2','Z3','ZM']},{l:'Part or device'}]},
 dev:{q:'Hand off to devices group',x:'Use this when the tower is out of warranty or has no maintenance contract, or the issue is not a SkyWatch issue. Generate report, then email it.',end:1,devmail:1,c:[],it:[{l:'Devices group email',inp:'email'},{l:'Devices and serial numbers affected'},{l:'Why (out of warranty, no contract, or not SkyWatch)'}]},
 n1:{q:'New Service Request: gather info',x:'The call details carry over. Confirm what the quote needs.',c:[['Info collected','n2']],it:[{l:'Work needed'},{l:'Site access and dates needed'},{l:'Special requirements'}]},
 n2:{q:'Price it',x:'Pick services from the price list (list coming). Add costs, then the margin sets the price.',calc:1,c:[['Price is ready','n3']],it:[
@@ -1880,13 +1880,17 @@ n3:{q:'Send to Sales',x:'Email Sales with SkyWatch.Support@teledyne.com copied. 
 n4:{q:'Sales quotes the customer',x:'The Sr. Sales Manager or Director sends the quote.',c:[['Customer sends a PO','n5'],['Customer declines','dec']],it:[{l:'Quote number'},{l:'Quote sent (date)',t:'date'}]},
 dec:{q:'Declined',x:'No further action. Sales closes the request.',end:1,c:[],it:[{l:'Reason, if known'}]},
 n5:{q:'Sales order processing',x:'Sales order processing issues the sales order from the customer PO. If a CLIN is tied to SkyWatch Service, add those line items to the SkyWatch Service Tracker.',c:[['SO issued','n6']],it:[{l:'Customer PO number'},{l:'Sales order number'},{l:'CLIN numbers tied to SkyWatch Service'},{l:'Line items added to SkyWatch Service Tracker',ck:1}]},
-n6:{q:'Do the work',x:'SkyWatch Service (TSC) does the work, then closes out the CLIN.',end:1,c:[],it:[{l:'Work completed (date)',t:'date'},{l:'Completion cert attached to SO',ck:1},{l:'CLIN shipped in SAP',ck:1}]}
+n6:{q:'Do the work',x:'SkyWatch Service (TSC) does the work, then closes out the job.',c:[['Work is done: close out','co']],it:[{l:'Work completed (date)',t:'date'}]},
+/* Rev 3.04: admin steps after the job. Ticks are saved by position (co0, co1 ...): add new steps at the end and place them with pos. */
+co:{q:'Closeout',x:'The admin steps after a SkyWatch job. Tick each one as you do it. Enter the customer or tower in Intake so you can find this job again.',end:1,tick:1,bt:'Closeout actions',c:[],it:[
+ {l:'Email the paperwork to the customer',ck:1},{l:'Add the same reports to Raleigh\u2019s repository',ck:1},{l:'Attach the completion certificate to the sales order',ck:1},{l:'Ship the line items completed on the sales order',ck:1},
+ {l:'Email the outbound delivery number to Leslie (Cc Raleigh, Judy and Erin)',ck:1},{l:'Close out the RMA',t:'chips',o:['Closed out','No RMA']}]}
 };
 S.triage.it[1].g='Customer and site';S.triage.it[2].g='Customer and site';S.triage.it[3].g='Urgency';S.triage.gt={'Identify the tower':'s','Customer and site':'s','Urgency':'s','Contact':'o','Generator':'o'};
 S.gen.bt=S.cam.bt=S.nvr.bt=S.twr.bt='What you found';S.gen.iss=S.nvr.iss=S.twr.iss=1;S.gen.gt={'Serial number':'s'};S.nvr.gt={'Serial number':'s'};S.fixed.bt='What was done';S.rma.bt='RMA details';S.dev.bt='Hand-off details';S.n1.bt='What the quote needs';S.n3.bt='Sent to Sales';S.n4.bt='Quote';S.dec.bt='Reason';S.dec.tg='o';S.n5.bt='Order details';S.n6.bt='Work completed';
 S.n2.it[0].g=S.n2.it[1].g=S.n2.it[2].g='Services and labor';S.n2.it[3].g=S.n2.it[4].g=S.n2.it[5].g='Other costs';S.n2.it[6].g='Margin';S.n2.gt={'Services and labor':'s','Other costs':'o','Margin':'s'};
-var ORDER=['triage','cov','issues','gen','cam','nvr','twr','oth','fixed','rma','dev','n1','n2','n3','n4','dec','n5','n6'];
-var GROUPS=[{t:'Intake',r:[['triage','Triage Calls'],['cov','Coverage check'],['issues','Reported issues']]},{t:'Troubleshoot',r:[['gen','Generator'],['cam','Camera'],['nvr','NVR'],['twr','Tower'],['oth','Other device']]},{t:'Outcome',r:[['fixed','Fixed on the phone'],['rma','Repair or RMA'],['dev','Devices group']]},{t:'Quote and sale',r:[['n1','Gather info'],['n2','Price it'],['n3','Send to Sales'],['n4','Sales quotes'],['dec','Declined',1],['n5','Sales order'],['n6','Do the work']]}];
+var ORDER=['triage','cov','issues','gen','cam','nvr','twr','oth','fixed','rma','dev','n1','n2','n3','n4','dec','n5','n6','co'];
+var GROUPS=[{t:'Intake',r:[['triage','Triage Calls'],['cov','Coverage check'],['issues','Reported issues']]},{t:'Troubleshoot',r:[['gen','Generator'],['cam','Camera'],['nvr','NVR'],['twr','Tower'],['oth','Other device']]},{t:'Outcome',r:[['fixed','Fixed on the phone'],['rma','Repair or RMA'],['dev','Devices group']]},{t:'Quote and sale',r:[['n1','Gather info'],['n2','Price it'],['n3','Send to Sales'],['n4','Sales quotes'],['dec','Declined',1],['n5','Sales order'],['n6','Do the work']]},{t:'Closeout',r:[['co','Closeout']]}];
 var GOF={};GROUPS.forEach(function(g){g.r.forEach(function(r){GOF[r[0]]=g.t;});});
 var GENSVG='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="1.6" fill="#139a78" stroke="#0b6b53"/><path d="M7 6.5v11" stroke="#0b6b53"/><path d="M4.1 9.6h1.4M4.1 12h1.4M4.1 14.4h1.4" stroke="#ffffff"/><path d="M14.6 8.8l-2.7 3.4h2.4l-1.6 3.4 3.9-4.4h-2.5z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/><path d="M17.5 6.5v-2h2.3v2" stroke="#0b6b53"/><path d="M5 17.5V20M19 17.5V20M3.5 20h17" stroke="#6b7782"/></svg>';
 var ID='',H=['triage'],C={},V={},X={},HIST={},PM={};
@@ -1919,7 +1923,7 @@ function covStatus(){var c=CV(),a={c:'',t:'Enter the delivery date to check the 
  if(e){var ok=e>=today();a={c:ok?'ok':'bad',t:(ok?'In warranty until ':'Warranty ended ')+fd(e)};}
  if(c.ps&&c.pe){var s=pd(c.ps),f=pd(c.pe),t=today();if(f<s)b={c:'bad',t:'End date is before the start date.'};else if(t<s)b={c:'',t:'Starts '+fd(s)};else if(t<=f)b={c:'ok',t:'Extended warranty current, ends '+fd(f)};else b={c:'bad',t:'Extended warranty ended '+fd(f)};}
  return {w:a,e:b};}
-function hasContent(){return !!((V.triage0||'').trim()||((CV()||{}).so||'').trim()||((CV()||{}).po||'').trim()||(V.triage1||'').trim()||X.is.some(function(i){return (i.d||'').trim();}));}
+function hasContent(){return !!((V.triage0||'').trim()||((CV()||{}).so||'').trim()||((CV()||{}).po||'').trim()||(V.triage1||'').trim()||X.is.some(function(i){return (i.d||'').trim();})||has('co'));}
 function recSave(){if(!hasContent())return;try{var L=JSON.parse(lsGet('tscRecent')||'[]');if(!Array.isArray(L))L=[];L=L.filter(function(x){return !(x&&x.k==='service-call'&&x.id===ID);});var cu=(V.triage1||'').trim(),sr=fmtSerial();L.unshift({k:'service-call',n:'Triage Call Guide',id:ID,sn:cu?(cu+(sr?' · '+sr:'')):(sr||'Untitled call'),st:(S[cur()]||{}).q||'',done:!!X.gen,t:Date.now(),pos:{}});lsSet('tscRecent',JSON.stringify(L.slice(0,30)));}catch(e){}}
 function recDrop(id){try{var L=JSON.parse(lsGet('tscRecent')||'[]');if(!Array.isArray(L))return;lsSet('tscRecent',JSON.stringify(L.filter(function(x){return !(x&&x.k==='service-call'&&x.id===id);})));}catch(e){}}
 function markGen(){if(!X.gen)X.gen=Date.now();save();}
@@ -1927,7 +1931,8 @@ function save(){var st={id:ID,H:H,C:C,V:V,X:X};lsSet(KEY,JSON.stringify(st));
  var L=getCalls(),i,f=-1;for(i=0;i<L.length;i++)if(L[i].id===ID)f=i;
  if(hasContent()){var e={id:ID,ts:Date.now(),s:st};if(f<0)L.unshift(e);else L[f]=e;lsSet(CK,JSON.stringify(L.slice(0,40)));}recSave();}
 function getCalls(){try{return JSON.parse(lsGet(CK)||'[]')||[];}catch(e){return [];}}
-function normV(){if(V.rma2&&['Z1','Z2','Z3','ZM'].indexOf(V.rma2)<0)delete V.rma2;
+function normV(){[['n61','co2'],['n62','co3']].forEach(function(m){if(C[m[0]])C[m[1]]=true;if(V[m[0]]&&!V[m[1]])V[m[1]]=V[m[0]];delete C[m[0]];delete V[m[0]];}); /* Rev 3.04: these two ticks moved from Do the work to Closeout */
+ if(V.rma2&&['Z1','Z2','Z3','ZM'].indexOf(V.rma2)<0)delete V.rma2;
  if(!X.cams&&(V.cam0||V.cam1||V.cam2)){X.cams=[{sn:'',rep:false,nsn:'',note:'',nm:V.cam0||'',td:V.cam1||'',rs:V.cam2||''}];delete V.cam0;delete V.cam1;delete V.cam2;}
  var M={gen:[2,3,5],nvr:[1,2,4],twr:[1,2,4]};
  Object.keys(M).forEach(function(id){var m=M[id],ks=[id+m[0],id+m[1],id+m[2]];if(V[ks[0]]||V[ks[1]]||V[ks[2]]){var r=dvRec(id);if(!r.iss||!issHas(r))r.iss=[{is:V[ks[2]]||'',td:V[ks[0]]||'',rs:V[ks[1]]||''}];ks.forEach(function(k){delete V[k];});}});
@@ -2104,6 +2109,7 @@ function itemEl(id,i,o){
  if(o.t!=='chips'&&!o.ck)w.className='it inl';
  if(o.t!=='chips'&&o.ck){var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!C[k];cb.onchange=function(){C[k]=cb.checked;save();tree();};lb.appendChild(cb);}
  lb.appendChild(document.createTextNode(o.l));w.appendChild(lb);
+ if(o.ck&&S[id].tick&&!V[k])return w; /* Rev 3.04: plain tick list; a notes box shows only if an older call has a note */
  if(o.t==='chips'){w.appendChild(chipRow(o.o,function(v){return V[k]===v;},function(v){V[k]=(V[k]===v?'':v);save();tree();}));return w;}
  var inp=document.createElement('input');inp.type=o.t==='date'?'date':'text';if(o.inp)inp.type=o.inp;
  if(o.t==='bind'){inp.value=CV()[o.b]||'';inp.setAttribute('aria-label',o.l);inp.setAttribute('autocomplete','off');inp.oninput=function(){CV()[o.b]=inp.value;save();tree();};w.appendChild(inp);return w;}if(o.t==='num')inp.setAttribute('inputmode','decimal');
@@ -2376,5 +2382,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.02 · 12/16/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.04 · 12/17/2026</div>
 </body></html>
