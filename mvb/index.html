@@ -973,7 +973,7 @@ const T={
 /* Pan-Tilt Repair - core. Records stay on this tablet (localStorage). The report leaves only as a PDF (share sheet / mailto / download / print). */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 3.08 · 12/18/2026', REVNUM='3.08';
+const CREDIT='TSC Digital Inspection Site · Rev 3.09 · 12/18/2026', REVNUM='3.09';
 const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const S={view:'home',rec:null,tab:0,pdf:null};
 /* ---------- storage ---------- */
@@ -999,7 +999,7 @@ const ask=(title,msg,btns)=>dlg('<h3>'+esc(title)+'</h3><div>'+msg+'</div><div c
 /* ---------- record ---------- */
 const SIGS={t:'Technician'};
 function newRec(hdr){return {id:uid(),created:Date.now(),updated:Date.now(),
- hdr:Object.assign({sn:'',rma:'',date:todayIso(),tech:'',emp:'',issue:'',custEmail:''},hdr||{}),
+ hdr:Object.assign({sn:'',rma:'',so:'',acct:'',date:todayIso(),tech:'',emp:'',issue:'',custEmail:''},hdr||{}),
  st:{},tg:{},sig:{t:{}},comments:'',sendTo:{}};}
 function fix(r){r.hdr=r.hdr||{};r.st=r.st||{};r.tg=r.tg||{};r.sig=r.sig||{};Object.keys(SIGS).forEach(k=>r.sig[k]=r.sig[k]||{});r.sendTo=r.sendTo||{};if(r.comments==null)r.comments='';return r;}
 function stOf(r,id){return r.st[id]||(r.st[id]={c:{}});}
@@ -1067,7 +1067,7 @@ function formHtml(){const r=S.rec;
 function navBtns(prev,next){return '<div class="nav2">'+(prev?'<button data-act="step" data-s="'+(S.tab-1)+'">← Previous: '+prev+'</button>':'')+(next?'<button class="pri" data-act="step" data-s="'+(S.tab+1)+'">Next: '+next+' →</button>':'')+'</div>';}
 /* 1. Info */
 function infoHtml(){let h='';
- h+='<div class="card"><h3>Unit</h3><div class="grid">'+inp('hdr.sn','Pan/Tilt Serial Number',{h:'sn'})+inp('hdr.rma','RMA #',{h:'rma'})+inp('hdr.date','Date',{type:'date'})+inp('hdr.tech','Technician',{h:'tech'})+inp('hdr.emp','Technician #',{h:'emp',num:1})+'</div></div>';
+ h+='<div class="card"><h3>Unit</h3><div class="grid">'+inp('hdr.sn','Pan/Tilt Serial Number',{h:'sn'})+inp('hdr.rma','RMA #',{h:'rma'})+inp('hdr.so','Service Order #',{h:'so'})+inp('hdr.date','Date',{type:'date'})+inp('hdr.tech','Technician',{h:'tech'})+inp('hdr.emp','Technician #',{h:'emp',num:1})+'</div>'+(function(){var v=String(S.rec.hdr.acct||'').trim();return '<div class="org acctbox'+(v?'':' orgb')+'" style="margin-top:12px"><label class="f">Account indicator</label><input type="hidden" class="orgv" data-k="hdr.acct" value="'+esc(v)+'"><div class="orgr">'+['Z1','Z2','Z3','ZM'].map(function(a){return '<button type="button" data-orgv="'+a+'" aria-pressed="'+(v===a)+'"'+(v===a?' class="on"':'')+'>'+a+'</button>';}).join('')+'</div><input class="orgt" type="text" data-nohist disabled style="display:none"></div>';})()+'</div>';
  h+='<div class="card"><h3>Where it came from</h3><div class="grid">'+ORIG.sector(S.rec.hdr,'data-k="hdr.')+ORIG.platform(S.rec.hdr,'data-k="hdr.')+inp('hdr.platSn','Platform Serial Number',{h:'platSn'})+'</div></div>';
  /* customer reported issue (Rev 2.48) */
  {const v=(S.rec.hdr.issue||'');h+='<div class="card"><h3>Customer reported issue</h3><div class="fld'+(v.trim()?'':' blank')+'"><label class="f" for="f-hdr_issue">What the customer says is wrong</label><textarea id="f-hdr_issue" data-k="hdr.issue" placeholder="e.g. Unit will not home in elevation, no communication on RS-485…" style="min-height:90px">'+esc(v)+'</textarea></div></div>';}
@@ -1121,7 +1121,7 @@ function kpiHtml(r){const o=counts(r,l=>phaseOf(l)==='out'),i=counts(r,l=>phaseO
   '<div class="muted" style="margin:2px 0 4px"><b>Incoming</b> (external + pre-repair, as received – does not fail the report)</div><div class="kpis"><div class="kpi"><b>'+i.x+'</b>Found on incoming</div><div class="kpi"><b>'+(i.p+i.na)+'</b>OK / N/A</div><div class="kpi'+(i.todo?' todo':'')+'"><b>'+i.todo+'</b>Blank</div></div>';}
 function revInner(){const r=S.rec,c=counts(r);return '<h3 style="margin-bottom:6px">Result: '+({PASS:'PASS',FAIL:'FAIL – unresolved post-repair issue',INCOMPLETE:'not complete yet (post-repair boxes blank)'})[result(r)]+'</h3>'+kpiHtml(r)+(c.x||c.todo?'<button data-act="step" data-s="3">Open the punch list</button>':'');}
 function missingFields(r){const m=[],h=r.hdr;
- [['sn','Pan/Tilt Serial Number'],['rma','RMA #'],['tech','Technician'],['emp','Technician #'],['issue','Customer reported issue']].forEach(z=>{if(!String(h[z[0]]||'').trim())m.push(z[1]);});
+ [['sn','Pan/Tilt Serial Number'],['rma','RMA #'],['so','Service Order #'],['acct','Account indicator'],['tech','Technician'],['emp','Technician #'],['issue','Customer reported issue']].forEach(z=>{if(!String(h[z[0]]||'').trim())m.push(z[1]);});
  if(!ORIG.val(h,'sector'))m.push('Originating sector');if(!ORIG.val(h,'plat'))m.push('Platform');if(!String(h.platSn||'').trim())m.push('Platform Serial Number');
  if(!r.sig.t.img)m.push('Technician signature');
  return m;}
@@ -1206,7 +1206,7 @@ function doneInner(){const r=S.rec,res=result(r);
  return head+SendTo.card(r).replace(/<p class="sto-m" style="margin:8px 0 0;font-size:13px">When you tap Email[^<]*<\/p>/,'<p class="sto-m" style="margin:8px 0 0;font-size:13px">When you tap Email, the share list opens with the PDF already attached. Pick your mail app, then paste the copied addresses in To. The subject and message are filled in.</p>')+
  '<div class="card"><button class="emailbig" data-act="email">✉ Email the report (PDF attached)<small>Opens the share list with the PDF attached – pick Gmail or Outlook. The To / Cc addresses are copied: paste them in To.</small></button><div style="height:8px"></div><div class="row"><button class="big" style="flex:1" data-act="share">⇪ Share</button><button class="big" style="flex:1" data-act="print">🖨 Print</button><button class="big" style="flex:1" data-act="download">⬇ Download</button></div><div style="height:8px"></div><button class="big" data-act="backedit">‹ Back to edit the report</button></div>';}
 function mailParts(){const r=S.rec,res=result(r),c=counts(r,l=>phaseOf(l)==='out'),fi=incFound(r);const subj='Pan-Tilt Repair Checklist - '+(r.hdr.rma?'RMA '+r.hdr.rma:'')+' - S/N '+(r.hdr.sn||'?')+' - '+res;
- const body='Pan/tilt repair checklist.\n'+(r.hdr.rma?'RMA '+r.hdr.rma+'\n':'')+'Pan/tilt S/N '+(r.hdr.sn||'?')+'\n'+(ORIG.val(r.hdr,'sector')?'Originating sector: '+ORIG.val(r.hdr,'sector')+'\n':'')+(ORIG.val(r.hdr,'plat')||r.hdr.platSn?'Platform: '+[ORIG.val(r.hdr,'plat'),r.hdr.platSn?'S/N '+r.hdr.platSn:''].filter(Boolean).join(', ')+'\n':'')+'Result: '+res+' (post-repair: '+c.p+' pass, '+c.x+' fail, '+c.na+' N/A, '+c.todo+' open'+(fi?'; '+fi+' issue'+(fi>1?'s':'')+' found on incoming':'')+').\nTechnician: '+(r.sig.t.name||r.hdr.tech||'?')+'\n\nThe report is attached as a PDF.';return {subj,body};}
+ const body='Pan/tilt repair checklist.\n'+(r.hdr.rma?'RMA '+r.hdr.rma+'\n':'')+(r.hdr.so?'Service Order '+r.hdr.so+'\n':'')+(r.hdr.acct?'Account indicator '+r.hdr.acct+'\n':'')+'Pan/tilt S/N '+(r.hdr.sn||'?')+'\n'+(ORIG.val(r.hdr,'sector')?'Originating sector: '+ORIG.val(r.hdr,'sector')+'\n':'')+(ORIG.val(r.hdr,'plat')||r.hdr.platSn?'Platform: '+[ORIG.val(r.hdr,'plat'),r.hdr.platSn?'S/N '+r.hdr.platSn:''].filter(Boolean).join(', ')+'\n':'')+'Result: '+res+' (post-repair: '+c.p+' pass, '+c.x+' fail, '+c.na+' N/A, '+c.todo+' open'+(fi?'; '+fi+' issue'+(fi>1?'s':'')+' found on incoming':'')+').\nTechnician: '+(r.sig.t.name||r.hdr.tech||'?')+'\n\nThe report is attached as a PDF.';return {subj,body};}
 async function doEmail(){const r=S.rec,m=mailParts(),A=SendTo.addr(r);SendTo.remember(r);
  /* An email link (mailto:) can never carry an attachment. On the tablet the share sheet can: it hands the PDF to Gmail / Outlook already attached.
     The share sheet cannot fill in To / Cc, so the addresses are copied first for the tech to paste. */
@@ -1250,8 +1250,8 @@ async function buildPdf(r){
   y+=4;}
  const V=v=>({t:v==null?'':String(v),blank:v==null||v===''});
  page();
- table([{t:'Pan/Tilt Serial Number',w:CW*.25},{t:'RMA #',w:CW*.2},{t:'Date',w:CW*.15},{t:'Technician',w:CW*.25},{t:'Technician #',w:CW*.15}],[[V(r.hdr.sn),V(r.hdr.rma),V(isoToMdy(r.hdr.date)),V(r.hdr.tech),V(r.hdr.emp)]]);
- table([{t:'Originating Sector',w:CW*.35},{t:'Platform',w:CW*.25},{t:'Platform Serial Number',w:CW*.4}],[[V(ORIG.val(r.hdr,'sector')),V(ORIG.val(r.hdr,'plat')),V(r.hdr.platSn)]]);
+ table([{t:'Pan/Tilt Serial Number',w:CW*.25},{t:'RMA #',w:CW*.2},{t:'Service Order #',w:CW*.2},{t:'Account Indicator',w:CW*.15},{t:'Date',w:CW*.2}],[[V(r.hdr.sn),V(r.hdr.rma),V(r.hdr.so),V(r.hdr.acct),V(isoToMdy(r.hdr.date))]]);
+ table([{t:'Technician',w:CW*.25},{t:'Technician #',w:CW*.15},{t:'Originating Sector',w:CW*.25},{t:'Platform',w:CW*.15},{t:'Platform Serial Number',w:CW*.2}],[[V(r.hdr.tech),V(r.hdr.emp),V(ORIG.val(r.hdr,'sector')),V(ORIG.val(r.hdr,'plat')),V(r.hdr.platSn)]]);
  sz(7.5);tx('P = PASS     X = FAIL     N/A = Not Applicable     Yellow = left blank on the tablet',M,y+6);y+=12;
  {const res=result(r),fi=incFound(r);bold();sz(10);d.setTextColor(...(res==='PASS'?[0,120,45]:res==='FAIL'?[200,25,25]:[150,100,0]));tx('REPAIR RESULT: '+res,M,y+8);d.setTextColor(0);norm();sz(7.5);tx('Result is from the post-repair checks.'+(fi?' '+fi+' issue'+(fi>1?'s were':' was')+' found on incoming – the reason for the repair, not a failure.':''),M+170,y+8);y+=16;}
  const cv=id=>cellVal(r,LBY[id],'R');
@@ -1299,7 +1299,7 @@ try{history.replaceState(history.state,'',location.pathname+location.search);}ca
 var a;try{var b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);a=JSON.parse(new TextDecoder().decode(u));}catch(e){}
 if(!Array.isArray(a)||a[0]!==1){toast('That cover sheet code could not be read. Scan it again.');return;}
 var T=function(v){return String(v==null?'':v).trim();},N=function(v){return T(v).toUpperCase().replace(/[^A-Z0-9]/g,'');},RN=function(v){return N(v).replace(/^RMA(?=.)/,'');};
-var c={id:T(a[1]),rma:T(a[2]),so:T(a[3]),part:T(a[4]),sn:T(a[5]),pn:T(a[6]),sector:T(a[7]),plat:T(a[8]),platSn:T(a[9]),issue:T(a[10])};
+var c={id:T(a[1]),rma:T(a[2]),so:T(a[3]),part:T(a[4]),sn:T(a[5]),pn:T(a[6]),sector:T(a[7]),plat:T(a[8]),platSn:T(a[9]),issue:T(a[10]),acct:T(a[12])};
 /* the code carries the start of a long issue; use the full text when the cover sheet itself is on this tablet */
 if(a[11]){var full='';try{full=T(JSON.parse(localStorage.getItem('rma:recs')||'{}')[c.id].hdr.issue);}catch(e){}c.issue=full.indexOf(c.issue)===0?full:c.issue+'… (rest is on the RMA cover sheet)';}
 var TF=/\/tfu\//.test(location.pathname),snOf=function(r){return TF?T(r.v.in.tfuSn):T(r.hdr.sn);};
@@ -1308,7 +1308,8 @@ function fill(r){var h=r.hdr,put=function(o,k,v){if(v&&!T(o[k]))o[k]=v;};
  put(h,'rma',c.rma);put(h,'platSn',c.platSn);
  if(c.sector&&!ORIG.val(h,'sector'))ORIG.set(h,c.sector);
  if(c.plat&&!ORIG.val(h,'plat')){var k=['LVSS','eMSC-L','SkyWatch'].indexOf(c.plat)>=0;h.plat=k?c.plat:'Other';h.platTxt=k?'':c.plat;}
- if(TF){put(h,'so',c.so);put(r.v.in,'tfuSn',c.sn);put(r.v.in,'tfuPn',c.pn);put(r.v.in,'custIssues',c.issue);}else{put(h,'sn',c.sn);if('issue' in h)put(h,'issue',c.issue);}}
+ put(h,'so',c.so);if(c.acct)put(h,'acct',c.acct);
+ if(TF){put(r.v.in,'tfuSn',c.sn);put(r.v.in,'tfuPn',c.pn);put(r.v.in,'custIssues',c.issue);}else{put(h,'sn',c.sn);if('issue' in h)put(h,'issue',c.issue);}}
 function start(){var r=fix(TF?newRec('hd',{}):newRec({}));fill(r);r.cov=key;RECS[r.id]=r;S.rec=r;save();flush();window.__tscAd.open(r.id,{});toast('New check sheet started from the cover sheet');}
 function open(r){var p={};try{p=(JSON.parse(localStorage.getItem('tscRecent')||'[]').find(function(x){return x.id===r.id;})||{}).pos||{};}catch(e){}
  r.cov=key;if(!r.done){fill(r);S.rec=r;save();}flush();window.__tscAd.open(r.id,p);toast('Opened the check sheet already on this tablet');}
@@ -1371,7 +1372,7 @@ if(m){var id=decodeURIComponent(m[1]),tries=0;
 })();
 </script>
 
-<script>(function(){var B='320056b06d';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='4b9a2f45de';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -1499,5 +1500,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.08 · 12/18/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.09 · 12/18/2026</div>
 </body></html>

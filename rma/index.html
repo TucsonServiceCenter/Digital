@@ -2799,7 +2799,7 @@ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];</script>
    device's own print screen (which can also save a PDF). Nothing is uploaded or emailed. */
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CREDIT='TSC Digital Inspection Site · Rev 3.08 · 12/18/2026', REVNUM='3.08';
+const CREDIT='TSC Digital Inspection Site · Rev 3.09 · 12/18/2026', REVNUM='3.09';
 const KEY='rma:recs', PARTS=['TFU / Camera','Pan-Tilt','LCU','Server/Client','Radar'], ACCT=['Z1','Z2','Z3','ZM'];
 const LOGO=($('#logo')||{}).textContent||'';
 const pad2=n=>String(n).padStart(2,'0');
@@ -2829,7 +2829,7 @@ const formFor=p=>PFORM[T(p).toLowerCase().replace(/\s+/g,'')]||'';
    swaps in the full text when this cover sheet is saved on the same tablet. */
 const QBYTES=240,bytes=a=>new TextEncoder().encode(JSON.stringify(a));
 function payload(){const h=R.hdr,i=Array.from(T(h.issue));
- const a=[1,R.id,h.rma,h.so,h.part,h.sn,h.pn,ORIG.val(h,'sector'),ORIG.val(h,'plat'),h.platSn,i.join(''),0].map(v=>typeof v==='string'?T(v):v);
+ const a=[1,R.id,h.rma,h.so,h.part,h.sn,h.pn,ORIG.val(h,'sector'),ORIG.val(h,'plat'),h.platSn,i.join(''),0,h.acct].map(v=>typeof v==='string'?T(v):v);
  let n=i.length;while(bytes(a).length>QBYTES&&n>40){n-=5;a[10]=T(i.slice(0,n).join(''));a[11]=1;}
  let b='';bytes(a).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unpack(p){try{const b=atob(p.replace(/-/g,'+').replace(/_/g,'/')),a=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));return Array.isArray(a)&&a[0]===1?a:null;}catch(e){return null;}}
@@ -2914,7 +2914,7 @@ if(!route())render();
 window.addEventListener('hashchange',route);
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 </script>
-<script>(function(){var B='1a703b70ef';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
+<script>(function(){var B='2c0af6608d';function chk(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v&&v.build&&v.build!==B){if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()});});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)});});var t=document.createElement('div');t.className='toast';t.textContent='A newer version is available - reload to update';document.body.appendChild(t);}}).catch(function(){});}setTimeout(chk,4000);setInterval(function(){if(!document.hidden)chk();},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk();});})();</script>
 <script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -3041,5 +3041,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.08 · 12/18/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.09 · 12/18/2026</div>
 </body></html>
