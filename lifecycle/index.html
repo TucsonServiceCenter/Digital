@@ -196,7 +196,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,48px);let
 </div>
 </div>
 <div class="dir" id="dir"></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.03 · 12/17/2026</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.06 · 12/18/2026</footer>
 </div>
 <script>
 var LC=(function(){
@@ -207,25 +207,25 @@ coi:{t:'Certificate of Insurance (COI)',n:'',p:[
 sales:{t:'Sales',n:'',p:[
 ['Chris Skrocki','Sr. Sales Manager','405-334-7766','Christopher.Skrocki@teledyne.com'],
 ['Andy Saksa','Director US Sales, Defense Technologies','239-898-6713','Andy.Saksa@teledyne.com'],
-['Judy Brewer','Processes and issues the Sales Order from the customer PO','','']]},
+['Judy Brewer','Processes and issues the Sales Order from the customer PO','405-372-9535','Judy.Brewer@teledyne.com']]},
 prod:{t:'Production (ELK)',n:'',sep:4,sepLabel:'Purchasing team (ELK)',p:[
 ['Michael Bolton','Production Manager (ELK) - Build POC','443-936-9861','Michael.Bolton@teledyne.com'],
 ['Zack Fuller','Director of Operations (ELK)','443-561-4336','Zachary.Fuller@teledyne.com'],
-['Leonard Davies','Warehouse and Logistics (ELK) - Ship POC','',''],
-['Marilyn Holland','Shipping broker, Polaris','',''],
-['John Pocius','Buyer/Planner - call first','',''],
-['Kathy Shaffer','Procurement Manager - second','',''],
-['William (Bill) Gray','Third','','']]},
+['Leonard Davies','Warehouse and Logistics (ELK) - Ship POC','443-561-4313','Leonard.Davies@teledyne.com'],
+['Marilyn Holland','Shipping broker, Polaris','410-567-5136','marilyn.holland@polaris-logistics.com'],
+['John Pocius','Buyer/Planner - call first','410-206-0373','John.Pocius@teledyne.com'],
+['Kathy Shaffer','Procurement Manager - second','443-936-5476 x23117','Kathy.Shaffer@teledyne.com'],
+['William (Bill) Gray','Third','443-936-9053','William.Gray@teledyne.com']]},
 field:{t:'Service (TSC)',n:'Service takes over responsibility for the tower at delivery. TSC is SAP site 2040, a satellite of ELK (1000).',p:[
 ['Kevin Sumlin','Field Service Support Technician (TSC), SkyWatch Support','520-262-6910','Kevin.Sumlin@teledyne.com']]},
 fin:{t:'Accounting and Invoicing',n:'',p:[
-['Leslie Saunders','Sends out invoices','',''],
-['Erin Jacober','Copied on CLIN close-out','',''],
-['Theresa Ballard','Follows up on unpaid invoices and incomplete orders','','']]}
+['Leslie Saunders','Sends out invoices','410-540-8660','Leslie.Saunders@teledyne.com'],
+['Erin Jacober','Copied on CLIN close-out','443-936-7895','Erin.Jacober@teledyne.com'],
+['Theresa Ballard','Follows up on unpaid invoices and incomplete orders','412-423-2100','Theresa.Ballard@teledyne.com']]}
 };
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var el=document.getElementById('dir');
-el.innerHTML=Object.keys(D).map(function(k){var d=D[k];return '<div class="sec" id="s-'+k+'"><h3>'+esc(d.t)+'</h3>'+(d.n?'<div class="r">'+esc(d.n)+'</div>':'')+d.p.map(function(p,i){return (d.sep===i?'<div class="thick"></div><div class="r" style="font-weight:600">'+esc(d.sepLabel)+'</div>':'')+'<div class="p"><div class="n">'+esc(p[0])+'</div><div class="r">'+esc(p[1])+'</div>'+(p[2]?'<a href="tel:'+esc(p[2])+'">'+esc(p[2])+'</a>':'')+(p[3]?'<a href="mailto:'+esc(p[3])+'">'+esc(p[3])+'</a>':'')+'</div>';}).join('')+'</div>';}).join('');
+el.innerHTML=Object.keys(D).map(function(k){var d=D[k];return '<div class="sec" id="s-'+k+'"><h3>'+esc(d.t)+'</h3>'+(d.n?'<div class="r">'+esc(d.n)+'</div>':'')+d.p.map(function(p,i){return (d.sep===i?'<div class="thick"></div><div class="r" style="font-weight:600">'+esc(d.sepLabel)+'</div>':'')+'<div class="p"><div class="n">'+esc(p[0])+'</div><div class="r">'+esc(p[1])+'</div>'+(p[2]?'<a href="tel:'+esc(p[2].replace(/\s*x\s*/i,','))+'">'+esc(p[2])+'</a>':'')+(p[3]?'<a href="mailto:'+esc(p[3])+'">'+esc(p[3])+'</a>':'')+'</div>';}).join('')+'</div>';}).join('');
 return {
  d:function(k){var s=document.querySelectorAll('.sec'),i;for(i=0;i<s.length;i++)s[i].classList.remove('on');var e=document.getElementById('s-'+k);e.classList.add('on');if(e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'});},
  detail:function(){document.getElementById('v1').hidden=true;document.getElementById('v2').hidden=false;el.hidden=true;window.scrollTo(0,0);},
@@ -287,5 +287,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.03 · 12/17/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.06 · 12/18/2026</div>
 </body></html>
