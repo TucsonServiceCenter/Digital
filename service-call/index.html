@@ -28,7 +28,7 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
   --signal:#f2b705; --signal-soft:#fff3cf; --signal-ink:#6b4b00;
   --new:#1b7f5a; --new-soft:#dff3ea;
   --out:#e7ebf0; --out-ink:#44566b;
-  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif-condensed,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
 @media all{:root[data-theme="dark"]{
   --bg:#0c1522; --surface:#142235; --ink:#e6edf6; --muted:#9db0c6; --line:#2b3d55;
@@ -200,7 +200,6 @@ header .btn{align-self:flex-end}
 .stabs .cn{font-size:11px}
 @media print{.stabs,.sectabs{display:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <div class="wrap"><a class="back" href="../#cat/sw">‹ SkyWatch</a>
 <header>
   <div><h1>Triage Call Guide</h1><p class="sub">When a customer calls in for SkyWatch service. Work through each section, tick items off as you go, and tap any section on the right to jump to it. Make a report at any point.</p></div>
@@ -219,7 +218,7 @@ header .btn{align-self:flex-end}
 <aside class="card tr" id="tr" aria-label="Process list"></aside>
 </div>
 <div class="ov" id="lv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lvt"><h3 id="lvt">Leave this call?</h3><p id="lvp"></p><div class="nav2"><button class="btn pri" id="lvs" type="button">Stay</button><button class="btn" id="lvo" type="button">Leave</button></div></div></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.05 · 12/17/2026</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.08 · 12/18/2026</footer>
 </div>
 <script>var qrcode = function() {
   /**
@@ -2387,5 +2386,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.05 · 12/17/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.08 · 12/18/2026</div>
 </body></html>
