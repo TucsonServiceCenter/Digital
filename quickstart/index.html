@@ -54,6 +54,7 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
 <div class="c"><h2>The forms</h2><table>
 <tr><td>Intake (short)</td><td>Core data, customer-reported issues and a main-functions check. Also starts a new build.</td></tr>
 <tr><td>Intake (long)</td><td>The longer intake.</td></tr>
+<tr><td>LVSS Repair Form</td><td>New: intake and post-repair in one form. Incoming check, a hand-off code for the next tablet, outgoing check, one report.</td></tr>
 <tr><td>Post-Repair</td><td>Closes out each repair on the work list.</td></tr>
 <tr><td>Floor Test</td><td>Bench test of the skid devices. Device serials are captured here.</td></tr>
 <tr><td>Jake's Final</td><td>Final check before the ATP.</td></tr>
@@ -83,7 +84,7 @@ setInterval(relock,60000);window.addEventListener('focus',relock);
 <li>Take photos with the tablet's camera. The form keeps them with the right item.</li>
 <li>Failed repair reports go to TSC@teledyne.com. Passed reports go to the customer.</li></ul></div>
 
-<footer>Rev 3.02 · 12/16/2026</footer>
+<footer>Rev 3.12 · 12/23/2026</footer>
 </div><script>/* ===== shared: on-screen Back / Home bar (Ravi, 2026-11-04) =====
    Back = the previous screen you were on (kept per app, not the browser history). Home = the main launcher.
    Each app gives Nav.init() a snap() (where am I) and restore() (go back there). Pages without one use the browser's Back. */
@@ -139,5 +140,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.02 · 12/16/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.12 · 12/23/2026</div>
 </body></html>
