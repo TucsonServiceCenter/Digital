@@ -1,4 +1,4 @@
-const C='repair-b1688c5507',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='repair-36ae3eaba2',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('repair-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const MISS=(q,u)=>q.mode==='navigate'?caches.match('index.html').then(r=>r||Response.error()):Response.error();
