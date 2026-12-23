@@ -78,6 +78,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,48px);let
 .dir h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:19px;margin:0 0 4px;color:var(--navy)}
 .dir .p{padding:6px 0;border-top:1px solid var(--line)}.dir .n{font-weight:600}.dir .r{font-size:13px;color:var(--muted)}
 .dir a{color:var(--navy);font-size:14px;margin-right:10px}
+.dir a.dl{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 4px;padding:8px 16px;border:2px solid var(--navy);border-radius:8px;font-weight:600;text-decoration:none}
 .dir .thick{height:5px;border-radius:3px;background:var(--muted);margin:12px 0 6px}
 .back{display:inline-block;margin-bottom:10px;color:var(--navy);font-weight:600;text-decoration:none}
 </style>
@@ -95,7 +96,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,48px);let
 <filter id="gl" filterUnits="userSpaceOnUse" x="0" y="168" width="680" height="40"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g id="twi"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEVlXFEhJCaiimnfnWKRd10gHx6joJMfISJbRjHUt5XkyaiXXikoKShMOiuh06ViYGBjoGjI7M10BAT///9dXRq85MQRMlxaVU1qdofSdix3l4wxTG9dV0///wAAAH8AfwArdTYAVVU5gEV/P39//39/w4mqqlWjl4T/AAAAAAGylXU3NTK3pYvKqorMmW1VVVUE02m9AAAAMHRSTlP6GP3+/u7+W/r+/f6g+v4K/v4CAQ3//2P/////pwECAv8D/wQC/wOzAQH+9/7+/gPd0N1AAAADpElEQVR42uWXa3fbNgyGAfBOS5Zru3WStuvuGylS+v//bqBkW4lrOXJyug8bTk4+CQ9BEHgBQ8BQ/t5oGCC8034MAPt3AbbD//49ERiDiwkXgB63wegEqjJviWA4FNuUXGYEviUCYyplNSXvJSgM35YApoOaCgjaWgI413VCKrwvAlRt9k5SJ8SqmACzoEYnAAJF4VJm70fRiS4Kqo5PuuQKf4YvtBKPWTvvukhDCNQuqKgpAqB6lbMWuXhLihJki68X5TGCPhhLUnZ8rIyd1vrhARS0Qxq3/aJXQAvlATPU9unzJzZQWkI7FtQNxgSoQSmAB/G4gk+fH540gRBuZAyfbPHqdaYcjAAg9tLFTzGAzWUaGDjTYhcA4oOtKtaCplISR4ZVFVOa+Qj6UEk+VBZfkDE777O0FmTXjQx+FaaYW4VUA8gEHD/FXJw6UbzODO9FuUxo5ku54o+BL1/i58ccwj8yjpcRjsu7n+9GNGyI2CCa6uyVu8KIbggjq1/m2/ll4RcG0Bh+FhTjihkutnhLD3rEU1n8fbrVkeGdlXEl5W3AyxCGiMzEEHll7wGMk2dgcFKFeCyEewF8qyHplZJZdu4tgCEzrFYy1nK4wptGW98r2dnS7fJSZGDZDDYT4EIoYZk/V/kRUCuzuzsCAz5RHAEW4EVLvQ7Ys9qB3hCPiriykdjgLsDvAdbrza8/b0o1267rstfVlAd4PQEImw0jNnq9ljbrYq25GcHuVIKI+1JEDNCb9Qc2smkA1PW5q2G+gsd5iTxtN3+sGfDx4xmQHITdDKAJzV/UKta/hhu6Ui330ubpBKhH/xgB566wD4fsnBx0iZ+MhrTrIyBK77WOJPNZmb6P4KcqETlHPN2o6AgNxoD1ep1SdJG1Vt2IgPsmOSmjZzE/WaSY2JdpKScXoZZuFlDKPqXaSpd0jsWXEg/slHT0H5KtWSmT4wUG5p6xCQfPxnMyppjYM+rMOQViX82LUxFscgns3Cs0YU8+aTAVtz8PF+9TatsyqdtxRPIeA15PPQlX10QzCCq3ICfA5ZaHBYxK1G9Do6yjW4Dm2aRRXASU+XvgZ2v2Y5IUOFI3I8D+JDqNYUTyHIqahAg4R7G6BXi+eKJSyRNMUroLX3iX04epF/AVMVA6W/VCxyqozNVF82oMB946ZY3XOnYJ4Ldw4E3BU3iug193fX+HIrGgfjfTf/hPnsunCF//7R9d/zsA/gcAzwi4gIbjKohHDf4HGo0SyXxFQeIAAAAASUVORK5CYII=" x="-15" y="-15" width="30" height="30"/></g>
 </defs>
-<g class="node c-gray" onclick="LC.d('cust')"><rect x="12" y="8" width="112" height="40" rx="8"/><text class="th" x="68" y="22" text-anchor="middle" dominant-baseline="central">Customer</text><text class="ts" x="68" y="38" text-anchor="middle" dominant-baseline="central">Per SO / PO</text></g>
+<g class="c-gray"><rect x="12" y="8" width="112" height="40" rx="8"/><text class="th" x="68" y="22" text-anchor="middle" dominant-baseline="central">Customer</text><text class="ts" x="68" y="38" text-anchor="middle" dominant-baseline="central">Per SO / PO</text></g>
 <g class="node c-purple" onclick="LC.d('sales')"><rect x="145" y="8" width="112" height="40" rx="8"/><text class="th" x="201" y="22" text-anchor="middle" dominant-baseline="central">Sales</text><text class="ts" x="201" y="38" text-anchor="middle" dominant-baseline="central">Skrocki, Saksa</text></g>
 <g class="node c-coral" onclick="LC.d('prod')"><rect x="264" y="8" width="140" height="40" rx="8"/><text class="th" x="334" y="22" text-anchor="middle" dominant-baseline="central">Production (ELK)</text><text class="ts" x="334" y="38" text-anchor="middle" dominant-baseline="central">7 contacts</text></g>
 <g class="node c-tsc" onclick="LC.detail()"><rect x="411" y="8" width="112" height="40" rx="8"/><text class="th" x="467" y="22" text-anchor="middle" dominant-baseline="central">Service (TSC)</text><text class="ts" x="467" y="38" text-anchor="middle" dominant-baseline="central">Tap for detail</text></g>
@@ -195,12 +196,14 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,48px);let
 </div>
 </div>
 <div class="dir" id="dir"></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.08 · 12/18/2026</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.10 · 12/23/2026</footer>
 </div>
 <script>
 var LC=(function(){
 var D={
-cust:{t:'Customer',n:'POC comes from each SO or PO. Customer signs the Delivery and Training Certificate.',p:[]},
+dev:{t:'Device Support',n:'',doc:{t:'Customer support ticket guide (PDF)',r:'Out of warranty? Give this to the customer. It shows how to submit a support ticket for a tower or device.',f:'../skywatch/docs/flir-enterprise-security-support-nvr-dome-stare.pdf',dl:'How to contact FLIR Enterprise Security Support.pdf'},p:[
+['Joseph Naranjo','Senior Technical Support Engineer - Meridian NVR, stare cameras, dome cameras','845-578-6174','Joseph.Naranjo@teledyne.com'],
+['Miguel Souto Gorosabel','Project Support Engineer - PT series cameras','603-864-9815','Miguel.SoutoGorosabel@teledyne.com']]},
 coi:{t:'Certificate of Insurance (COI)',n:'',p:[
 ['ACS Chicago (Aon)','POC for COI requests','866-283-7122','acs.chicago@aon.com']]},
 sales:{t:'Sales',n:'',p:[
@@ -224,7 +227,7 @@ fin:{t:'Accounting and Invoicing',n:'',p:[
 };
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var el=document.getElementById('dir');
-el.innerHTML=Object.keys(D).map(function(k){var d=D[k];return '<div class="sec" id="s-'+k+'"><h3>'+esc(d.t)+'</h3>'+(d.n?'<div class="r">'+esc(d.n)+'</div>':'')+d.p.map(function(p,i){return (d.sep===i?'<div class="thick"></div><div class="r" style="font-weight:600">'+esc(d.sepLabel)+'</div>':'')+'<div class="p"><div class="n">'+esc(p[0])+'</div><div class="r">'+esc(p[1])+'</div>'+(p[2]?'<a href="tel:'+esc(p[2].replace(/\s*x\s*/i,','))+'">'+esc(p[2])+'</a>':'')+(p[3]?'<a href="mailto:'+esc(p[3])+'">'+esc(p[3])+'</a>':'')+'</div>';}).join('')+'</div>';}).join('');
+el.innerHTML=Object.keys(D).map(function(k){var d=D[k];return '<div class="sec" id="s-'+k+'"><h3>'+esc(d.t)+'</h3>'+(d.n?'<div class="r">'+esc(d.n)+'</div>':'')+d.p.map(function(p,i){return (d.sep===i?'<div class="thick"></div><div class="r" style="font-weight:600">'+esc(d.sepLabel)+'</div>':'')+'<div class="p"><div class="n">'+esc(p[0])+'</div><div class="r">'+esc(p[1])+'</div>'+(p[2]?'<a href="tel:'+esc(p[2].replace(/\s*x\s*/i,','))+'">'+esc(p[2])+'</a>':'')+(p[3]?'<a href="mailto:'+esc(p[3])+'">'+esc(p[3])+'</a>':'')+'</div>';}).join('')+(d.doc?'<div class="p"><div class="n">'+esc(d.doc.t)+'</div><div class="r">'+esc(d.doc.r)+'</div><a class="dl" href="'+esc(d.doc.f)+'" download="'+esc(d.doc.dl)+'">Download PDF</a></div>':'')+'</div>';}).join('');
 return {
  d:function(k){var s=document.querySelectorAll('.sec'),i;for(i=0;i<s.length;i++)s[i].classList.remove('on');var e=document.getElementById('s-'+k);e.classList.add('on');if(e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'nearest'});},
  detail:function(){document.getElementById('v1').hidden=true;document.getElementById('v2').hidden=false;el.hidden=true;window.scrollTo(0,0);},
@@ -286,5 +289,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.08 · 12/18/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.10 · 12/23/2026</div>
 </body></html>
