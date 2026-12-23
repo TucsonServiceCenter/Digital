@@ -13333,13 +13333,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    "Print window / dashboard ID" button, to put on the dashboard facing out ----
    I = {r: record, sn: serial (or incoming serial for an upfit), nsn: new serial after an upfit ('' = not an upfit),
         stage: 'Repair' / 'Upfit / Upgrade' / 'New build', rows: [[label, value]...], form: form name, date, credit} */
-function dashTag(d,I,first){if(!first&&I&&I.r&&I.r.core&&I.r.core.h&&I.r.core.h.length)return;var r=I.r,c=of(r);var p=CUR;CUR=r;try{
+function dashTag(d,I,first){if(!first&&I&&!I.tt&&I.r&&I.r.core&&I.r.core.h&&I.r.core.h.length)return;var r=I.r,c=of(r);var p=CUR;CUR=r;try{
  if(!first)d.addPage('letter','landscape');var W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),MX=36,CWL=W-2*MX,T=36;
  var cl=function(t){return String(t==null?'':t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x09\x0A\x20-\x7E\xA0-\xFF]/g,'?');};
  var col=function(k,h){var n=parseInt(h.slice(1),16);d[k](n>>16,(n>>8)&255,n&255);};
  var fit=function(txt,max,fs0){var fs=fs0;d.setFont('helvetica','bold');d.setFontSize(fs);while(d.getTextWidth(txt)>max&&fs>14){fs-=2;d.setFontSize(fs);}return fs;};
- col('setFillColor','#0f5c4d');d.rect(MX,T,CWL,84,'F');d.setTextColor(255);fit('WINDOW / DASHBOARD ID',CWL-24,46);d.text('WINDOW / DASHBOARD ID',W/2,T+50,{align:'center'});
- d.setFont('helvetica','bold');d.setFontSize(12);d.text('Place on the dashboard, facing out through the windshield - truck identification',W/2,T+72,{align:'center'});
+ col('setFillColor',I.tc||'#0f5c4d');d.rect(MX,T,CWL,84,'F');d.setTextColor(255);var TT=I.tt||'WINDOW / DASHBOARD ID';fit(TT,CWL-24,46);d.text(TT,W/2,T+50,{align:'center'});
+ d.setFont('helvetica','bold');d.setFontSize(12);d.text(I.ts||'Place on the dashboard, facing out through the windshield - truck identification',W/2,T+72,{align:'center'});
  if(!I.qr){
  var y=T+114;d.setTextColor(90);d.setFontSize(12);d.text('CUSTOMER',MX,y);d.setTextColor(0);d.setFontSize(20);d.text(cl(c.n),MX+82,y+1);
  d.setTextColor(90);d.setFontSize(12);d.text(cl(I.stage||''),W-MX,y,{align:'right'});y+=34;
@@ -13361,7 +13361,7 @@ function dashTag(d,I,first){if(!first&&I&&I.r&&I.r.core&&I.r.core.h&&I.r.core.h.
   var up=!!I.nsn,bh=up?96:150,fs=up?80:104;d.setFont('helvetica','bold');d.setTextColor(90);d.setFontSize(12);
   d.text(up?'INCOMING SERIAL NUMBER':'PLATFORM SERIAL NUMBER',MX+LW/2,y,{align:'center'});y+=8;
   d.setDrawColor(0);d.setLineWidth(3);d.rect(MX,y,LW,bh);var a=cl(I.sn||'________');d.setTextColor(0);fit(a,LW-24,fs);d.text(a,MX+LW/2,y+bh/2+fs*0.35,{align:'center'});y+=bh;
-  if(up){col('setFillColor','#0f5c4d');d.triangle(MX+LW/2-14,y+8,MX+LW/2+14,y+8,MX+LW/2,y+26,'F');y+=46;d.setFont('helvetica','bold');d.setTextColor(90);d.setFontSize(12);d.text('NEW SERIAL NUMBER AFTER UPFIT / UPGRADE',MX+LW/2,y,{align:'center'});y+=8;
+  if(up){col('setFillColor',I.tc||'#0f5c4d');d.triangle(MX+LW/2-14,y+8,MX+LW/2+14,y+8,MX+LW/2,y+26,'F');y+=46;d.setFont('helvetica','bold');d.setTextColor(90);d.setFontSize(12);d.text('NEW SERIAL NUMBER AFTER UPFIT / UPGRADE',MX+LW/2,y,{align:'center'});y+=8;
    d.setDrawColor(0);d.setLineWidth(3);d.rect(MX,y,LW,bh);var b=cl(I.nsn);d.setTextColor(0);fit(b,LW-24,fs);d.text(b,MX+LW/2,y+bh/2+fs*0.35,{align:'center'});y+=bh;}
   }
   y+=24;d.setLineWidth(.6);
@@ -13389,7 +13389,7 @@ async function printTag(I){if(!I||!window.jspdf)return;var d=new window.jspdf.js
 window.SEC=function(t){return '<div class="secl">'+esc(t)+'</div>';};
 /* the DHS plate prefix: on for CBP / DHS unless the tech turned it off; off for anyone else unless turned on */
 function pf(v){return v===true||(v!==false&&of().dhs);}
-window.CUST={DEF:DEF,of:of,pf:pf,html:html,dashTag:dashTag,tagBtn:tagBtn,printTag:printTag,mapS:function(s,r){return mapS(s,of(r));},kl:function(r){return of(r).dhs?'Kilo #':'Fleet #';},
+window.CUST={skid:function(I){return Object.assign({},I,{tt:'SKID ID',ts:'Attach to the skid removed from the truck - keeps the skid linked to this truck',tc:'#b4561a'});},DEF:DEF,of:of,pf:pf,html:html,dashTag:dashTag,tagBtn:tagBtn,printTag:printTag,mapS:function(s,r){return mapS(s,of(r));},kl:function(r){return of(r).dhs?'Kilo #':'Fleet #';},
  cfg:function(o){for(var k in o)CFG[k]=o[k];inside();soon();},refresh:soon,
  /* draw a report for a record that is not the open one (e.g. a DD1149 from a scanned code) */
  with:function(r,fn){var p=CUR;CUR=r;try{return fn();}finally{CUR=p;}}};
@@ -14280,7 +14280,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dat
 function serHtml(){const r=S.rec;
  return `<h2>Truck IDs</h2><p class="muted">License plate #, Kilo # and Truck VIN, each with a photo.</p>
  ${r.gear.map((g,i)=>g.tk?tkCardHtml(g,i):'').join('')}
- <details class="card" id="arrSn" style="background:#eef3fb;margin-top:10px"${S.arrOpen?' open':''} ontoggle="S.arrOpen=this.open"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">Component serial numbers on arrival (optional)</summary><p class="muted" style="margin:4px 0 8px">They go in the QR codes and fill in the removed S/N if a component gets changed. The report prints only the components that were changed.</p>${r.gear.map((g,i)=>g.tk?'':`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(g.t)}</b><div class="row" style="flex-wrap:nowrap;margin-top:4px"><input data-b="gear.${i}.s" value="${esc(g.s||'')}" placeholder="Serial number" style="flex:1">${camBtn(g.id)}</div>${thumbs(g.id)}</div>`).join('')}</details>
+ <details class="card" id="arrSn" style="background:#eef3fb;margin-top:10px"${S.arrOpen||(isUp(r)&&S.arrOpen!==false)?' open':''} ontoggle="S.arrOpen=this.open"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">${isUp(r)?'Component serial numbers (upfit: record every one)':'Component serial numbers on arrival (optional)'}</summary><p class="muted" style="margin:4px 0 8px">They go in the QR codes and fill in the removed S/N if a component gets changed. ${isUp(r)?'The intake report prints them all. Take a photo of each serial plate, and tap N/A if it is not on this truck.':'The report prints only the components that were changed.'}</p>${r.gear.map((g,i)=>g.tk?'':`<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="row" style="flex-wrap:nowrap"><b style="flex:1">${esc(g.t)}</b><button data-act="gna" data-id="${g.id}" class="${g.na?'pri':''}" style="min-height:36px;padding:4px 10px">${g.na?'✓ N/A':'N/A'}</button></div>${g.na?'':`<div class="row" style="flex-wrap:nowrap;margin-top:4px"><input data-b="gear.${i}.s" value="${esc(g.s||'')}" placeholder="Serial number" style="flex:1">${camBtn(g.id)}</div>${thumbs(g.id)}`}</div>`).join('')}</details>
  <div class="card" style="background:#fff8e6;margin-top:10px"><button class="${r.noPhoto?'pri':''}" data-act="nophoto">${r.noPhoto?'✓ ':''}Tablet cam failed – skip the serial number photos (override)</button>${r.noPhoto?`<label class="f">Reason (optional)</label><input data-b="noPhotoWhy" value="${esc(r.noPhotoWhy||'')}" placeholder="e.g. tablet camera not working"><p class="muted">The report will state that the serial number photos were waived.</p>`:'<p class="muted" style="margin:6px 0 0">Only use this if you cannot take the photos. The photo requirement is lifted for the truck IDs and every changed component.</p>'}</div>`;}
 function recvHtml(){const h=S.rec.hdr,t=h.recvType||'';return `<div id="recvBox" style="margin-top:10px"><label class="f">How did FLIR get the truck?</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin-bottom:6px"><button class="${t==='depot'?'pri':''}" data-act="recvt" data-v="depot" style="flex:1">Truck received at FLIR</button><button class="${t==='field'?'pri':''}" data-act="recvt" data-v="field" style="flex:1">Field service visit (customer site)</button></div><label class="f">${t==='field'?'Date of the field service visit':t==='depot'?'Date FLIR received the truck':'Date FLIR received the truck / date of the field service visit'}</label><input type="date" data-b="hdr.recvDate" value="${esc(h.recvDate||'')}" style="max-width:260px"></div>`}
 /* Post-Repair on an upfit truck (Ravi, 2026-10-31): the upfit and new serial come from the intake code;
@@ -14313,7 +14313,7 @@ function infoRepHtml(){const r=S.rec,rs=repSecOf(r),L=rs?(r.extra[rs.id]||[]):[]
   <div class="row" style="margin-top:6px"><span class="muted" style="font-size:13px">Reported on</span><input type="date" data-b="items.${x.id}.rdate" value="${esc((r.items[x.id]||{}).rdate||'')}" style="max-width:190px;min-height:38px;padding:4px 8px"><span class="muted" style="font-size:13px">(blank = the date above)</span></div></div>`).join('')}
  <button class="pri" data-act="addrep">＋ Add customer-reported issue</button>`;}
 function infoHtml(){const r=S.rec;
- return `<div class="card"><h2>Inspection info</h2><p class="muted">The platform serial number names this inspection and its PDF file.</p>${SEC('Truck')}${ptHtml()}${SEC('Visit')}${purpHtml()}${SEC('Record details')}<div class="grid">${inp('hdr.sn','Platform Serial Number (required)')}${ORIG.sector(S.rec.hdr,'data-b="hdr.')}${inp('hdr.loc','Location')}${inp('hdr.tech','Incoming technician')}${inp('hdr.date','Incoming date',{type:'date'})}${inp('hdr.rma','RMA Number')}${inp('hdr.so','SVO Number')}${acctHtml()}${inp('hdr.wbs','WBS / project code (if used)')}${cfHtml()}${inp('hdr.custEmail','Customer e-mail (used for passed reports)',{type:'email',ph:'customer@example.com'})}</div>${SEC('Dates')}${recvHtml()}${datesHtml()}</div>
+ return `<div class="card"><h2>Inspection info</h2><p class="muted">The platform serial number names this inspection and its PDF file.</p>${SEC('Truck')}${ptHtml()}${SEC('Visit')}${purpHtml()}${SEC('Record details')}<div class="grid">${inp('hdr.sn','Platform Serial Number (required)')}${ORIG.sector(S.rec.hdr,'data-b="hdr.')}${inp('hdr.loc','Location')}${inp('hdr.tech','Incoming technician')}${inp('hdr.date','Incoming date',{type:'date'})}${inp('hdr.rma','RMA Number')}${inp('hdr.so','SVO Number')}${acctHtml()}${inp('hdr.po','Customer PO (optional)')}${inp('hdr.fso','FLIR sales order (optional)')}${inp('hdr.wbs','WBS / project code (if used)')}${cfHtml()}${inp('hdr.custEmail','Customer e-mail (used for passed reports)',{type:'email',ph:'customer@example.com'})}</div>${SEC('Dates')}${recvHtml()}${datesHtml()}</div>
  <div class="card" id="infoRep">${infoRepHtml()}</div>
  <div class="card" id="infoSer">${serHtml()}</div>
  <div class="card" id="infoVer">${verHtml()}</div>
@@ -14353,9 +14353,10 @@ function secBodyHtml(si){const r=S.rec,sec=r.tpl.sections[si];const nsi=r.tpl.se
  if(sec.kind==='rep')h+=`<div class="card" style="background:#f1f7fe;border:1px solid var(--blue);margin:0 0 10px"><p class="muted" style="margin:0">The customer's reported issues come from the <b>Info</b> page and are listed first. Use <b>＋ Add issue</b> to add what <b>you</b> find as the FLIR tech. Every issue starts as <b>✗</b> with the same options (concern level, coverage, notes, parts, repaired, photos). Tap the box to change it: <b>✓ = resolved / verified</b>, <b>✗ = needs repair</b>.</p></div>`;
  if(iss)h+=`<div class="row" style="margin:0 0 8px;gap:8px"><button data-act="isall" data-v="1" data-si="${si}">▾ Expand all</button><button data-act="isall" data-v="0" data-si="${si}">▸ Collapse all</button></div>`;
  all.forEach(x=>{if(x.g!==g){g=x.g;if(g&&!iss)h+=`<div class="grp">${esc(g)}</div>`}h+=rowHtml(x);});
+ if(sec.base==='sC'&&sec.phase==='in')h+=`<button data-act="cptbd" data-si="${si}" class="${r.hdr.cpTbd?'pri':''}" style="width:100%;margin-top:8px">${r.hdr.cpTbd?'✓ ':''}TBD – secure customer property into the bin later</button>${r.hdr.cpTbd?'<p class="muted" style="margin:6px 0 0;color:#c25a00"><b>An orange reminder with a check box and initials line prints on the bin tag.</b></p>':''}`;
  return h+`<div class="row" style="margin:12px 0">${sec.kind==='rep'?'':`<button data-act="addx" data-si="${si}">＋ Add line item to this section</button>`}${iss?'':`<button data-act="markp" data-si="${si}">Mark all unmarked items Pass</button>`}</div><div class="row secnavrow" style="margin:0 0 12px;flex-wrap:nowrap;gap:8px"><button data-act="prevsec" data-si="${si}" style="flex:1">← Previous section</button><button class="pri" data-act="nextsec" data-si="${si}" style="flex:1">Section done → next</button></div>`;}
 function secHeadHtml(si,title,s){return `<div class="hd-sec" data-act="sec" data-si="${si}"><h3>${si<S.rec.tpl.sections.length?esc(S.rec.tpl.sections[si].kind==='rep'?'Issues – customer reported & found by tech':secLabel(S.rec,si)):esc(si===S.rec.tpl.sections.length?endLbl():title)}</h3>${s?`<span class="pg">${s.m}/${s.t}${s.f?` · <b>${s.f} fail</b>`:''}</span><div class="pbar"><i style="width:${s.t?100*s.m/s.t:0}%"></i></div>`:''}<span>${S.open===si?'▾':'▸'}</span></div>`;}
-const SWOPT=()=>phaseOf(S.rec)==='out'?'<option value="swap">Which components were changed?</option>':'';
+const SWOPT=()=>phaseOf(S.rec)==='out'||isUp(S.rec)?'<option value="swap">Which components were changed?</option>':'';
 function jumpSecs(){const r=S.rec,n=r.tpl.sections.length,L=[];r.tpl.sections.forEach((s,si)=>{if(s.kind==='new'||offPhase(r,s))return;L.push(si)});L.push(n);return L}
 function jumpLabel(si){const r=S.rec,n=r.tpl.sections.length;if(si===n)return endLbl();const s=r.tpl.sections[si],st=secStats(si);const nm=s.kind==='rep'?'Issues – customer reported & found by tech':secNo(r,si)+'. '+s.title;const tail=st.f?`${st.m}/${st.t} · ${st.f} fail`:(st.t&&st.m===st.t?`${st.m}/${st.t} ✓`:(st.t&&!s.kind||st.t?`${st.m}/${st.t}`:''));return nm+(tail&&!(s.kind==='rep'&&!st.f)?'  ·  '+tail:'')}
 function jumpHtml(){const r=S.rec;return `<div class="jump"><label class="f" for="secJump">Jump to section</label><select id="secJump">${jumpSecs().map(si=>`<option value="${si}"${S.open===si?' selected':''}>${esc(jumpLabel(si))}</option>`).join('')}${SWOPT()}</select></div>`}
@@ -14364,22 +14365,22 @@ function inspectHtml(){const r=S.rec,n=r.tpl.sections.length;if(S.open<0||S.open
  let h=(phaseOf(r)==='out'?outTop():'')+'<p class="muted" style="margin:0 0 8px">Tap the box: 1 = Pass ✓, 2 = Fail ✗, 3 = N/A, 4 = blank. Tap again any time to change (override). Failed items ask for a concern level.</p>'+jumpHtml();
  r.tpl.sections.forEach((s,si)=>{if(s.kind==='new'||offPhase(r,s))return;h+=`<div id="sec-${si}">`+secHeadHtml(si,s.title,secStats(si))+(S.open===si?secBodyHtml(si):'')+'</div>';});
  h+=`<div id="sec-${n}">`+secHeadHtml(n,COMLBL,null)+(S.open===n?endHtml():'')+'</div>';
- return h+`<div id="swapWrap" style="display:${S.open===n&&(phaseOf(r)==='out'||isUp(r))?'block':'none'}">`+(phaseOf(r)==='out'?swapHtml():'')+`<button class="pri" data-act="step" data-s="3" style="width:100%;margin-top:12px;background:#1b8a3a;border-color:#1b8a3a;font-weight:700">Next: Punch List →</button></div>`;}
+ return h+`<div id="swapWrap" style="display:${S.open===n&&(phaseOf(r)==='out'||isUp(r))?'block':'none'}">`+swapHtml()+`<button class="pri" data-act="step" data-s="3" style="width:100%;margin-top:12px;background:#1b8a3a;border-color:#1b8a3a;font-weight:700">Next: Punch List →</button></div>`;}
 const COMLBL='Additional Comments & Parts';
-const endLbl=()=>phaseOf(S.rec)==='out'?'Parts, comments and changed components':isUp(S.rec)?'Comments and parts':'Incoming done – hand-off';
+const endLbl=()=>phaseOf(S.rec)==='out'?'Parts, comments and changed components':isUp(S.rec)?'Incoming done – folder, parts and changed components':'Incoming done – hand-off';
 const phCount2=r=>Object.values(WA.local(r)).reduce((a,n)=>a+n,0);
 const awayN=r=>Object.values(r.elsewhere||{}).reduce((a,n)=>a+n,0);
 function handHtml(){const r=S.rec,c=phCount(r,'in'),n=phCount2(r);
  return `<div class="card" id="handCard" style="border:2px solid var(--blue)"><h3>Incoming check: ${esc(cntTxt(c))}</h3>
  ${c.bl?`<div class="warn"><b>${c.bl} check${c.bl>1?'s are':' is'} still blank.</b> This won't stop you. Blank ones print as “not checked” in the Incoming column.</div>`:''}
- <p class="muted">Print these for the service folder. Any tablet can scan the hand-off code and carry on with the outgoing check.</p>
+ <p class="muted">${isUp(r)?'Print these for the service folder. Then make the intake report; the next form is the Floor Test.':'Print these for the service folder. Any tablet can scan the hand-off code and carry on with the outgoing check.'}</p>
  <label class="f">Notes for the next tech (optional)</label><textarea data-b="carryNotes" maxlength="1000" placeholder="e.g. Waiting on a replacement camera">${esc(r.carryNotes||'')}</textarea>
- <button class="pri" data-act="folderpdf" style="width:100%;margin-top:10px">🖨 Folder front page and hand-off code (PDF)</button>
- <button data-act="handshow" style="width:100%;margin-top:8px">Show the hand-off code on this screen</button>
+ <button class="pri" data-act="folderpdf" style="width:100%;margin-top:10px">🖨 ${isUp(r)?'Folder front page and tags (PDF)':'Folder front page, hand-off code and tags (PDF)'}</button><p class="muted" style="margin:6px 0 0;font-size:13px">Also prints the customer property bin tag and the window ID.</p>
+ ${isUp(r)?'':'<button data-act="handshow" style="width:100%;margin-top:8px">Show the hand-off code on this screen</button>'}
  <button data-act="inphsave" style="width:100%;margin-top:8px"${n?'':' disabled'}>${n?`Save the intake photo file (${n} photo${n===1?'':'s'})`:'No intake photos to save'}</button>
  <p class="muted" style="margin:6px 0 0;font-size:13px">Photos don't fit in a QR code. Send the photo file to the next tablet, or keep it with the RMA.</p></div>
- <button class="pri" data-act="step" data-s="2" data-ph="out" style="width:100%;margin-top:4px">Same tablet: go to the outgoing check →</button>`;}
-const endHtml=()=>phaseOf(S.rec)==='out'||isUp(S.rec)?commentsHtml():handHtml();
+ ${isUp(r)?'':'<button class="pri" data-act="step" data-s="2" data-ph="out" style="width:100%;margin-top:4px">Same tablet: go to the outgoing check →</button>'}`;}
+const endHtml=()=>isUp(S.rec)?handHtml()+commentsHtml():phaseOf(S.rec)==='out'?commentsHtml():handHtml();
 /* card on top of the Outgoing step */
 function outTop(){const r=S.rec,a=awayN(r),naN=flat(r).filter(x=>x.tw&&!(r.items[x.id]||{}).st&&(r.items[x.tw]||{}).st==='na').length,c=phCount(r,'in');
  return `<div class="card"><h2 style="margin:0 0 4px">Outgoing check</h2><p class="muted" style="margin:0 0 8px">Do these after the repairs. They decide PASSED or FAILED. Incoming was: ${esc(cntTxt(c))}.</p><div class="grid">${inp('hdr.tech2','Outgoing technician')}${inp('hdr.date2','Outgoing date',{type:'date'})}</div>
@@ -14775,7 +14776,7 @@ function buildPdf(r){syncVerdict(r);const d=pdfNew(),h=r.hdr,st=stats(r),skip=ne
  if(nd)y=banner(d,y,'DO NOT OPERATE',`${nd} item(s) flagged - ${st.openDno} still open. See Punch List at front of report.`,st.openDno===0,r.verdict==='pass');
  const cell=(x,yy,w,hh,lab,val)=>{d.setDrawColor(170);d.setLineWidth(.6);d.rect(x,yy,w,hh);d.setFont('helvetica','normal');d.setFontSize(6.8);d.setTextColor(110);d.text(cl(lab),x+4,yy+8);d.setFontSize(9.5);d.setTextColor(0);d.text(wrap(d,val,w-8),x+4,yy+19);};
  const pair=(l1,v1,l2,v2)=>{d.setFontSize(9.5);const a=wrap(d,v1,262).length,b=wrap(d,v2,262).length;const hh=Math.max(26,14+Math.max(a,b)*11);ens(hh);cell(MX,y,CW/2,hh,l1,v1);cell(MX+CW/2,y,CW/2,hh,l2,v2);y+=hh;};
- {const tb=x=>String(x||'').trim()||'TBD',w3=CW/idB(r,h,tb).length;ens(30);idB(r,h,tb).forEach((p,j)=>{hx(d,'setFillColor','#eef3fb');d.rect(MX+j*w3,y,w3,30,'F');cell(MX+j*w3,y,w3,30,p[0],p[1]);});y+=30;}pair('Platform Serial Number',snD(r)||'','Location',h.loc);pair('Originating Sector',ORIG.val(h,'sector')||'Not recorded','Platform',platLabel(h.ptype));pair('Incoming Technician',h.tech,'Incoming Date',fmtD(h.date)+(h.origDate?'  (original '+fmtD(h.origDate)+')':''));if(!isUp(r)){pair('Outgoing Technician',h.tech2||'Not recorded','Outgoing Date',fmtD(h.date2)||'Not recorded');pair('Repair Completion Date',h.doneDate?fmtD(h.doneDate):'',pickLbl(h),pickVal(h));}ens(26);cell(MX,y,CW,26,'Result',isUp(r)?'Upfit - continues to the Floor Test':r.verdict==='pass'?'PASSED':r.verdict==='fail'?'FAILED':'INCOMPLETE - outgoing check not finished');y+=26;if(camSwapped(r)){ens(26);cell(MX,y,CW,26,'TFU to Radar Cal (camera/TFU swapped)',calDone(r)?'Completed'+(r.cal.date?' '+fmtD(r.cal.date):''):'NOT COMPLETED');y+=26;}const lateD=[...new Set(allD0.filter(x=>x.sec.kind==='rep'&&(r.items[x.id]||{}).rdate&&r.items[x.id].rdate!==h.repDate).map(x=>r.items[x.id].rdate))].sort().map(fmtD);pair('Concerns Reported to FLIR',fmtD(h.repDate)+(lateD.length?'  (additions: '+lateD.join(', ')+')':''),h.recvType==='field'?'Field Service Visit Date':h.recvType==='depot'?'Date Truck Received at FLIR':'Date Received / Field Visit',fmtD(h.recvDate));
+ {const tb=x=>String(x||'').trim()||'TBD',w3=CW/idB(r,h,tb).length;ens(30);idB(r,h,tb).forEach((p,j)=>{hx(d,'setFillColor','#eef3fb');d.rect(MX+j*w3,y,w3,30,'F');cell(MX+j*w3,y,w3,30,p[0],p[1]);});y+=30;}if(String(h.po||'').trim()||String(h.fso||'').trim())pair('Customer PO',h.po||'','FLIR Sales Order',h.fso||'');pair('Platform Serial Number',snD(r)||'','Location',h.loc);pair('Customer',CUST.of(r).n,'Reason for visit',isUp(r)?'Upfit / Upgrade to '+nsnShow(h):'Repair');pair('Originating Sector',ORIG.val(h,'sector')||'Not recorded','Platform',platLabel(h.ptype));pair('Incoming Technician',h.tech,'Incoming Date',fmtD(h.date)+(h.origDate?'  (original '+fmtD(h.origDate)+')':''));if(!isUp(r)){pair('Outgoing Technician',h.tech2||'Not recorded','Outgoing Date',fmtD(h.date2)||'Not recorded');pair('Repair Completion Date',h.doneDate?fmtD(h.doneDate):'',pickLbl(h),pickVal(h));}ens(26);cell(MX,y,CW,26,'Result',isUp(r)?'Upfit - continues to the Floor Test':r.verdict==='pass'?'PASSED':r.verdict==='fail'?'FAILED':'INCOMPLETE - outgoing check not finished');y+=26;if(camSwapped(r)){ens(26);cell(MX,y,CW,26,'TFU to Radar Cal (camera/TFU swapped)',calDone(r)?'Completed'+(r.cal.date?' '+fmtD(r.cal.date):''):'NOT COMPLETED');y+=26;}const lateD=[...new Set(allD0.filter(x=>x.sec.kind==='rep'&&(r.items[x.id]||{}).rdate&&r.items[x.id].rdate!==h.repDate).map(x=>r.items[x.id].rdate))].sort().map(fmtD);pair('Concerns Reported to FLIR',fmtD(h.repDate)+(lateD.length?'  (additions: '+lateD.join(', ')+')':''),h.recvType==='field'?'Field Service Visit Date':h.recvType==='depot'?'Date Truck Received at FLIR':'Date Received / Field Visit',fmtD(h.recvDate));
  if(isAud(r)){const au=r.audit,AP=[...P,...blockedList(r)];y+=8;ens(90);hx(d,'setFillColor',au.verdict==='pass'?'#1b8a3a':'#c62828');d.rect(MX,y,CW,22,'F');d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(255);d.text(au.verdict==='pass'?'AUDIT REVIEW - AUDIT PASSED':'AUDIT REVIEW - AUDIT FAILED',PW/2,y+15,{align:'center'});y+=22;
   pair('Auditor',au.name,'Audit Date',fmtD(au.date));
   const ac=[[0,34,'#'],[34,206,'Reported fault'],[240,74,'Tech status'],[314,86,'Audit result'],[400,140,'Auditor notes']];
@@ -14784,13 +14785,13 @@ function buildPdf(r){syncVerdict(r);const d=pdfNew(),h=r.hdr,st=stats(r),skip=ne
   AP.forEach(x=>{const q=r.items[x.id]||{},a=au.items[x.id]||{};d.setFont('helvetica','normal');d.setFontSize(8.5);const cs=['#'+x.label,x.t||'',q.st==='blk'?'Not tested (blocked)':q.rep?'Repaired':'Not repaired',a.r==='ok'?'VERIFIED':a.r==='no'?'NOT ACCEPTABLE':'Not reviewed',(a.n||'')+((a.ph||[]).length?((a.n||'')?'\n':'')+'['+a.ph.length+' photo'+(a.ph.length>1?'s':'')+' - see appendix]':'')];const ls=cs.map((s,k)=>wrap(d,s,ac[k][1]-8));const hh=Math.max(18,6+Math.max(...ls.map(z=>z.length))*10);if(y+hh>BOT){d.addPage();y=TOP;ah();}
    d.setDrawColor(170);d.setLineWidth(.6);d.rect(MX,y,CW,hh);ac.forEach((c,k)=>{if(k)d.line(MX+c[0],y,MX+c[0],y+hh);if(k===3){d.setFont('helvetica','bold');hx(d,'setTextColor',a.r==='ok'?'#1b8a3a':a.r==='no'?'#c62828':'#666666');}else{d.setFont('helvetica','normal');d.setTextColor(0);}d.text(ls[k],MX+c[0]+4,y+11);});y+=hh;});
   [['Additional audit findings',au.find,au.ph],['Auditor comments',au.note,null]].forEach(([tt,vv,pp])=>{if(!(vv||'').trim()&&!(pp||[]).length)return;y+=6;ens(40);d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(0);d.text(tt,MX,y+8);y+=12;d.setFont('helvetica','normal');d.setFontSize(9);wrap(d,(vv||'').trim()||'(see photos in the Photo Appendix)',CW-8).forEach(l=>{ens(12);d.text(l,MX+4,y+8);y+=11;});if((pp||[]).length&&(vv||'').trim()){ens(12);d.setFont('helvetica','italic');d.setTextColor(90);d.text(pp.length+' photo(s): see Photo Appendix.',MX+4,y+8);y+=11;}});}
- y+=8;hx(d,'setFillColor','#5b8dd6');d.rect(MX,y,CW,15,'F');d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(255);d.text('Truck IDs',PW/2,y+11,{align:'center'});y+=15;
+ y+=8;hx(d,'setFillColor','#5b8dd6');d.rect(MX,y,CW,15,'F');d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(255);d.text(isUp(r)?'Truck IDs and Serial Numbers':'Truck IDs',PW/2,y+11,{align:'center'});y+=15;
 
  if(r.noPhoto){d.setFont('helvetica','italic');d.setFontSize(8.5);hx(d,'setTextColor','#b00020');d.text(wrap(d,'Serial number photos waived - tablet cam failed'+((r.noPhotoWhy||'').trim()?': '+r.noPhotoWhy.trim():'.'),CW-8),MX+4,y+10);y+=14;}
  const th=()=>{hx(d,'setFillColor','#eef3fb');d.rect(MX,y,CW,15,'F');d.setDrawColor(170);d.setLineWidth(.6);d.rect(MX,y,CW,15);d.line(MX+170,y,MX+170,y+15);d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(30);d.text('Device',MX+6,y+10.5);d.text('Number   (photos in appendix)',MX+176,y+10.5);y+=15;};
  th();
  const snBadAny={v:0};const srow=(dev,ser,flag)=>{d.setFont('helvetica','normal');d.setFontSize(9.5);const l=wrap(d,ser,CW-182);const hh=Math.max(17,6+l.length*11);if(y+hh>BOT){d.addPage();y=TOP;th();}d.setDrawColor(170);d.setLineWidth(.6);d.rect(MX,y,CW,hh);d.line(MX+170,y,MX+170,y+hh);d.setTextColor(0);d.setFont('helvetica','bold');d.text(wrap(d,dev,160)[0]||'',MX+6,y+12);d.setFont('helvetica','normal');d.text(l,MX+176,y+12);if(flag){snBadAny.v=1;SNLEN.star(d,MX+176,y+12+(l.length-1)*11,l[l.length-1]||'');}y+=hh;};
- r.gear.forEach(g=>{if(!g.tk)return;/* only changed components print (in the Components Changed table) */const sw=swOn(r)?r.swap.list.find(e=>e.dev===g.id):null;const nv=sw&&(sw.nw||'').trim();const snF=!g.na&&!!SNLEN.bad(g.tk||g.t,nv||(g.tk?tv(r,g.tk):g.s));
+ r.gear.forEach(g=>{if(!g.tk&&!isUp(r))return;/* repairs: only changed components print (in the Components Changed table) */const sw=swOn(r)?r.swap.list.find(e=>e.dev===g.id):null;const nv=sw&&(sw.nw||'').trim();const snF=!g.na&&!!SNLEN.bad(g.tk||g.t,nv||(g.tk?tv(r,g.tk):g.s));
   srow(g.t,g.na?(g.rmUp!=null?'Removed (upfit)'+(g.rmUp?' - was '+g.rmUp:''):'N/A'):(sw&&!nv)?`${sw.old||g.s||''}   (REMOVED - REPLACEMENT SERIAL PENDING)`:nv?`${sw.nw}   (Old: ${sw.old||g.s||''})`:g.tk?(String(g.v||'').trim()||'Not entered'):(g.s||'Not entered'),snF);});
  // changed components - itemized (upfit removals included); unchanged components are not printed
  const sl=(swOn(r)?r.swap.list:[]).concat(r.gear.filter(g=>g.na&&g.rmUp!=null).map(g=>({t:g.t,old:g.rmUp||'',nw:'None - removed (upfit)',rma:'',reason:'Removed in the upfit',up:1})));
@@ -14864,7 +14865,7 @@ function buildPdf(r){syncVerdict(r);const d=pdfNew(),h=r.hdr,st=stats(r),skip=ne
 
  // photo appendix - compact 3-column grid, grouped, flows across the page
  const cells=[];const addC=(grp,title,sub,list)=>{(list||[]).map(p=>(S.zimg&&S.zimg[p])||S.photos[p]).filter(Boolean).forEach((p,i,a)=>cells.push({grp,t:title+(a.length>1?` (${i+1}/${a.length})`:''),sub,p}));};
- r.gear.forEach(g=>{if(g.na)return;if(g.tk){if((g.ph||[]).length)addC('Serial Number Photos',g.t,String(g.v||''),g.ph);else if(g.omit)cells.push({grp:'Serial Number Photos',t:g.t,sub:String(g.v||''),p:null,omit:true});return;}const sw=swOn(r)?r.swap.list.find(e=>e.dev===g.id):null;if(!sw)return;addC('Serial Number Photos',g.t,`REMOVED S/N ${sw.old||g.s||''}`,g.ph);});
+ r.gear.forEach(g=>{if(g.na)return;if(g.tk){if((g.ph||[]).length)addC('Serial Number Photos',g.t,String(g.v||''),g.ph);else if(g.omit)cells.push({grp:'Serial Number Photos',t:g.t,sub:String(g.v||''),p:null,omit:true});return;}const sw=swOn(r)?r.swap.list.find(e=>e.dev===g.id):null;if(!sw&&!isUp(r))return;addC('Serial Number Photos',g.t,sw?`REMOVED S/N ${sw.old||g.s||''}`:`S/N ${g.s||''}`,g.ph);});
  if(swOn(r))r.swap.list.forEach(e=>{if(!e.dev)addC('Serial Number Photos',e.t||'Other device','REMOVED S/N '+(e.old||''),e.oldPh);addC('Serial Number Photos',e.t||'Other device','INSTALLED S/N '+(e.nw||''),e.newPh);(e.mid||[]).forEach(m=>addC('Serial Number Photos',e.t||'Other device','FAILED unit S/N '+(m.s||'')+' (RMA required)',m.ph));});
  addC('Version Info Photos','Version info (HMI)','',r.verPh);((r.tpl.versionInfo||{fields:[]}).fields||[]).forEach(f=>{if(f.key==='v8'||f.key==='v9')return;if(f.key==='v7'){const tx=['v7','v8','v9'].map(k=>{const ff=r.tpl.versionInfo.fields.find(z=>z.key===k);return ff&&(r.ver||{})[k]?ff.label+': '+vDisp(k,r.ver[k]):''}).filter(Boolean).join('; ');addC('Version Info Photos','Dashboard (mileage / engine hours / idle hours)',tx?'Recorded: '+tx:'',(r.vfPh||{}).v7);return;}addC('Version Info Photos',f.label,(r.ver||{})[f.key]?'Recorded: '+vDisp(f.key,r.ver[f.key]):'',(r.vfPh||{})[f.key]);});['v7','v8','v9'].forEach(k=>{const ff=((r.tpl.versionInfo||{fields:[]}).fields||[]).find(z=>z.key===k);if(ff)addC('Version Info Photos',ff.label+' (own photo)',(r.ver||{})[k]?'Recorded: '+vDisp(k,r.ver[k]):'',(r.vfPh||{})['o'+k.slice(1)]);});
  if(isAud(r)){const au=r.audit;all.forEach(x=>{const a=(au.items||{})[x.id];if(a&&(a.ph||[]).length)addC('Audit Photos','Audit - Fault #'+x.label,(a.n||'').replace(/\s+/g,' ').slice(0,80),a.ph);});addC('Audit Photos','Audit - additional findings',(au.find||'').replace(/\s+/g,' ').slice(0,80),au.ph);}
@@ -14924,12 +14925,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(st.f)m.push(st.f+' failed item(s)');{const nb=flat(r).filter(x=>(r.items[x.id]||{}).st==='blk').length;if(nb)m.push(nb+' could-not-test item(s)');}if(st.undis)m.push(st.undis+' failed item(s) without a repair/advised status');if(!r.verdict)m.push('Outgoing check not finished');
   const ok=true;if(r.step<4){const e=document.querySelector('[data-act="step"][data-s="4"]');if(e){e.click();}else{r.step=4;markDirty();render();}break;}
   r.completed=new Date().toISOString();markDirty();notice('Report marked complete. Use the PDF buttons below.',{title:'Complete'});break;}
- case 'step':{const n=+b.dataset.s;if(n===2)r.phase=b.dataset.ph||(r.step>2?'out':phaseOf(r));if(r.step===1&&n>1&&!S.tkSkip&&tkMissing(r).length){tkPrompt(()=>{S.tkSkip=1;b.click();});break;}S.tkSkip=0;
+ case 'step':{const n=+b.dataset.s;if(n===2)r.phase=b.dataset.ph||(r.step>2?'out':phaseOf(r));if(r.step===1&&n===2&&phaseOf(r)==='in'&&!r.rmaAsked&&!WB(r)&&rmaMissing(r)){rmaPrompt(()=>{const e=document.querySelector('.steps [data-act="step"][data-s="2"]');if(e)e.click();});break;}
+  if(r.step===1&&n>1&&!S.tkSkip&&tkMissing(r).length){tkPrompt(()=>{S.tkSkip=1;b.click();});break;}S.tkSkip=0;
   
   if(n>=4&&r.step<4&&!(await proceedCheck()))break;
   if((r.step===1||r.step===2)&&n>=3&&!isUp(r)&&(r.extra.sR||[]).length&&!r.hdr.repDate){notice('Enter the date the customer reported their concerns to FLIR (Info page, Customer-reported issues).',{title:'Finish this first',fix:()=>{go(1);setTimeout(()=>{const e=$('[data-b="hdr.repDate"]');e&&(e.scrollIntoView({block:'center'}),e.focus())},200)}});break;}
   
   go(n);break;}
+ case 'rma-go':case 'rma-skip':{r.rmaAsked=true;markDirty();closeModal();await save();const t=S.rmaThen;S.rmaThen=null;if(t)t();break;}
+ case 'cptbd':{r.hdr.cpTbd=!r.hdr.cpTbd;markDirty();resec(+b.dataset.si);break;}
  case 'purp-new':{S.newPurp=b.dataset.v;document.querySelectorAll('[data-act=purp-new]').forEach(x=>x.classList.toggle('pri',x.dataset.v===S.newPurp));break;}
  case 'purp':{if(b.dataset.v==='upfit'&&!upTo(r.hdr.ptype).length)break;r.hdr.purpose=b.dataset.v;if(b.dataset.v==='upfit')r.hdr.nptype=upDef(r.hdr.ptype,r.hdr.nptype);markDirty();keepPlace(b,render);break;}
  case 'nptype':{r.hdr.nptype=b.dataset.v;markDirty();keepPlace(b,render);break;}
@@ -15173,7 +15177,20 @@ function mqPdfRest(d,r,y,o){var cs;try{cs=qrCodes(r);}catch(e){return y;}if(cs.l
   d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(0);d.text('CODE '+(k+1)+' OF '+cs.length,x+sz/2,y+sz+13,{align:'center'});col++;}
  return y+sz+30;}
 function folderSteps(r){const cs=camSwapped(r),cal=cs?['TFU to Radar Cal','REQUIRED - a camera/TFU was swapped',1]:['TFU to Radar Cal','only if a camera/TFU gets swapped',0];
- if(isUp(r))return ;
+ if(isUp(r))return [
+  ['Vehicle prep','Engine bay, undercarriage, cable runs, skid runners, cab',3],
+  ['Skid prep','reconfigure enclosures, fit skid adapters, bolt on network enclosure',0],
+  ['Floor Test','must pass before the enclosure is mounted',0],
+  ['Mount network enclosure','2000 W inverter, onto the retrofit adapters',0],
+  ['Reinstall and power on','console, skid, cabling; behaves as in Floor Test',0],
+  ['Cameleon check','all statuses green on the Advanced tab; dress in',0],
+  ['Repairs','only if the incoming check found issues',0],
+  ["Jake's Final Inspection","senior tech's checks and functionality list",0],
+  ['ATP Inspection','report + photo zip + QR',0],
+  ['Punch list repairs + audit','only if the ATP has punch list items',0],
+  cal,
+  ['Customer inspection','customer uses their own form',0],
+  ['Delivered','',0]];
  return [['Incoming check','done - see the hand-off code on the next page',3],['Repairs performed','work the items that failed coming in',0],['Outgoing check','scan the hand-off code with the LVSS Repair Form',0],cal,['Report emailed','one PDF with incoming and outgoing + photo zip',0]];}
 function folderFlags(r){const F=[],st=stats(r),w=wlList(r,0,60),bl=blockedList(r);
  if(camSwapped(r))F.push('Camera/TFU serial changed - run TFU to Radar Cal after the work is done.');
@@ -15213,7 +15230,9 @@ function asIntake(fn){S._inq=true;try{return fn();}finally{S._inq=false;}}
 async function handParts(r){await save();return wipEncode(Object.assign({},r,{step:2,phase:'out'}));}
 async function folderDoc(r){const d=pdfNew();d.__f=1;const base=asIntake(()=>buildFolderPdf(r));
  if(!isUp(r)){S.wip={p:await handParts(r),i:0};wipBuildPdf(base);}
- asIntake(()=>{if(mqCount(r)>1){base.addPage();mqPdfRest(base,r,TOP,{MX,CW,BOT,TOP});}});return base;}
+ /* bin tag, window ID and skid tag, as the Long Form printed them on arrival */
+ asIntake(()=>{binPage(base,r);CUST.dashTag(base,dtInfo(r));CUST.dashTag(base,CUST.skid(dtInfo(r)));});
+ asIntake(()=>{if(mqCount(r)>1){base.addPage('letter','portrait');mqPdfRest(base,r,TOP,{MX,CW,BOT,TOP});}});return base;}
 async function inphSave(){const r=S.rec;await save();const own=WA.owners(r).map(o=>[o.oid,o.ph.slice()]),ph=[];for(const o of own)for(const p of o[1])if(S.photos[p])ph.push({id:p,d:S.photos[p].d,w:S.photos[p].w,h:S.photos[p].h});
  if(!ph.length){notice('There are no intake photos yet.',{title:'No photos'});return;}
  const o={a:'LREP-PH',v:1,id:r.id,sn:snD(r),own,ph};await dlBlob(new Blob([JSON.stringify(o)],{type:'application/json'}),fileSafe(stdName(WB(r)?null:r.hdr.rma,platNum(r),'INTAKE-PHOTOS',r.hdr.date))+'.json');}
@@ -15224,6 +15243,25 @@ async function inphRead(o){const r=S.rec;if(!o||o.a!=='LREP-PH'){notice('That is
  markDirty();await save();closeModal();render();notice(n+' intake photo'+(n===1?'':'s')+' added to this repair.',{title:'Photos loaded'});}
 function inphLoad(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;let o=null;try{o=JSON.parse(await f.text());}catch(e){}await inphRead(o);};i.click();}
 
+/* Rev 3.13: from the Long Form - customer property bin tag, RMA reminder */
+const tbdWarn=()=>'MOVE CUSTOMER PROPERTY INTO THE BIN';
+function binPage(d,r){const h=r.hdr,up=h.purpose==='upfit';d.addPage('letter','landscape');const W=d.internal.pageSize.getWidth(),CWL=W-2*MX,T=50;let bq=null;try{bq=qrMake(r,900);}catch(e){bq=null;}const LW=bq?CWL-274:CWL,XM=MX+LW/2;
+ const fit=(txt,max,fs0)=>{let fs=fs0;d.setFont('helvetica','bold');d.setFontSize(fs);while(d.getTextWidth(txt)>max&&fs>14){fs-=2;d.setFontSize(fs);}return fs;};
+ hx(d,'setFillColor','#1d3b6a');d.rect(MX,T,CWL,84,'F');d.setFont('helvetica','bold');d.setTextColor(255);fit('CUSTOMER PROPERTY',CWL-24,50);d.text('CUSTOMER PROPERTY',W/2,T+52,{align:'center'});
+ d.setFontSize(12);d.text('Bin label - keep this sheet in the sleeve on the bin',W/2,T+72,{align:'center'});
+ let y=T+110;d.setTextColor(90);d.setFont('helvetica','bold');d.setFontSize(13);d.text(up?'INCOMING SERIAL NUMBER':'SERIAL NUMBER',XM,y,{align:'center'});d.setFontSize(12);d.text(h.purpose==='newbuild'?'New build':up?'Upfit / Upgrade':'Repair',MX+LW,y,{align:'right'});d.setFontSize(13);y+=10;
+ const bh=up?88:120,sn=cl(snD(r)||'________');d.setDrawColor(0);d.setLineWidth(3);d.rect(MX,y,LW,bh);d.setTextColor(0);fit(sn,LW-30,up?64:80);d.text(sn,XM,y+bh/2+(up?22:28),{align:'center'});y+=bh+14;
+ if(up){hx(d,'setFillColor','#1d3b6a');d.triangle(XM-20,y,XM+20,y,XM,y+22,'F');y+=36;d.setTextColor(90);d.setFont('helvetica','bold');d.setFontSize(13);d.text('NEW SERIAL NUMBER AFTER UPFIT / UPGRADE',XM,y,{align:'center'});y+=10;
+  const ns=cl(nsnShow(h));d.setDrawColor(0);d.setLineWidth(3);d.rect(MX,y,LW,88);d.setTextColor(0);fit(ns,LW-30,64);d.text(ns,XM,y+88/2+22,{align:'center'});y+=88+16;}
+ const grp=[...idRows(r,h),['Date received',h.date?fmtD(h.date):''],['Account',h.acct]].filter(x=>String(x[1]||'').trim()),rows=[['Customer',CUST.of(r).n],['Truck VIN',tv(r,'vin')],['License plate',tv(r,'plate')],['Kilo #',tv(r,'kilo')],['Intake tech',h.tech]].filter(x=>String(x[1]||'').trim());
+ const cw2=LW/2;grp.forEach((x,k)=>{const cx=MX+10+(k%2)*cw2,cy=y+10+Math.floor(k/2)*20;d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(90);d.text(x[0],cx,cy);d.setFontSize(14);d.setTextColor(0);d.text(cl(String(x[1])),cx+98,cy,{maxWidth:cw2-108});});
+ y+=Math.ceil(grp.length/2)*20+8;
+ const half=Math.ceil(rows.length/2);rows.forEach((x,k)=>{const cx=MX+10+(k<half?0:cw2),cy=y+8+(k%half)*15;d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(90);d.text(x[0],cx,cy);d.setFont('helvetica','normal');d.setTextColor(0);d.text(cl(String(x[1])),cx+105,cy);});
+ if(bq){try{const n=bq.getModuleCount(),qz=2,qs=250,qx=W-MX-qs,qy=T+110,cs=qs/(n+2*qz);d.setFillColor(255,255,255);d.rect(qx,qy,qs,qs,'F');d.setFillColor(0,0,0);for(let a=0;a<n;a++)for(let c=0;c<n;c++)if(bq.isDark(a,c))d.rect(qx+(c+qz)*cs,qy+(a+qz)*cs,cs+.15,cs+.15,'F');d.setDrawColor(150);d.setLineWidth(.6);d.rect(qx,qy,qs,qs);d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(60);d.text('SCAN WITH THE INSPECTION APP',qx+qs/2,qy+qs+20,{align:'center'});d.setFont('helvetica','normal');d.setFontSize(9.5);d.text('Truck details and fault notes',qx+qs/2,qy+qs+35,{align:'center'});d.text('carry to the next form',qx+qs/2,qy+qs+48,{align:'center'});d.setTextColor(0);}catch(e){}}
+ if(h.cpTbd){const wy=Math.max(y+8+Math.ceil(rows.length/2)*15+14,T+380);tbdBox(d,MX,wy,LW,tbdWarn());}
+}
+function rmaMissing(r){return !String(r.hdr.rma||'').trim()||!String(r.hdr.so||'').trim()||!String(r.hdr.acct||'').trim();}
+function rmaPrompt(then){const r=S.rec;S.rmaThen=then||null;modal(`<h3>Set up the RMA</h3><p class="muted">Before the inspection starts, make sure an RMA has been set up for this truck. If you have it, enter it here with the service order and account indicator. They go on the folder front page, the bin tag, the report and the file names.</p><label class="f">RMA number</label><input data-b="hdr.rma" value="${esc(r.hdr.rma||'')}" placeholder="RMA number" autocomplete="off"><label class="f">Service order (SVO)</label><input data-b="hdr.so" value="${esc(r.hdr.so||'')}" placeholder="Service order number" autocomplete="off">${acctHtml()}<button class="pri" data-act="rma-go" style="width:100%;margin-top:12px">Save and start the incoming check</button><button data-act="rma-skip" style="width:100%;margin-top:8px">No RMA yet - start anyway</button>`);}
 function ocrTarget(id){const r=S.rec;if(id.startsWith('au:'))return null;
  if(id.startsWith('vf:')){let k=id.slice(3);const own=/^o[789]$/.test(k);if(own)k='v'+k.slice(1);const f=((r.tpl.versionInfo||{fields:[]}).fields||[]).find(z=>z.key===k);return {path:'ver.'+k,kind:'ver',lbl:f?f.label:'Value',what:own?(f?f.label:'reading'):k==='v7'?'dashboard (mileage / engine hours / idle hours)':f?f.label:'version info'};}
  if(id==='ver')return {multi:true,kind:'hmi',what:'HMI version screen photo'};
@@ -15343,7 +15381,7 @@ function swEntryHtml(e,i,cmp){const r=S.rec,dv=!!e.dev;
 function swapHtml(){const r=S.rec,w=r.swap,L=w.list;
  const devs=r.gear.filter(g=>!g.na&&!g.tk),left=devs.filter(g=>!L.some(e=>e.dev===g.id));
  return `<div id="swapCard"><div class="card" id="lastChk" style="border:2px solid var(--blue);margin-top:14px"><h3>Which components were changed?</h3>
- <p class="muted" style="margin:2px 0 6px">Only changed components need serial numbers. Tap each component that was changed, then enter the <b>removed S/N</b> and the <b>installed S/N</b>, each with a photo of its serial plate. Unchanged components are not entered and do not print on the report.</p>
+ <p class="muted" style="margin:2px 0 6px">${isUp(r)?'Tap each component that was swapped during intake, then enter the <b>removed S/N</b> and the <b>installed S/N</b>, each with a photo of its serial plate.':'Only changed components need serial numbers. Tap each component that was changed, then enter the <b>removed S/N</b> and the <b>installed S/N</b>, each with a photo of its serial plate. Unchanged components are not entered and do not print on the report.'}</p>
  ${L.map((e,i)=>swEntryHtml(e,i,0)).join('')}
  <label class="f" style="margin-top:10px">${L.length?'Any other components changed?':'Tap each component that was changed'}</label>
  <div class="row">${left.map(g=>`<button data-act="lcsel" data-id="${g.id}">${esc(g.t)}</button>`).join('')}</div>
@@ -15955,7 +15993,7 @@ function tkIdPdf(d,r,MX,CW,y){var h=r.hdr||{},w3=CW/4,cl2=function(t){return qrS
  if(isOldSn(r)){d.setDrawColor(0);d.setLineWidth(.6);d.rect(MX,y,CW,34);d.setFont('helvetica','normal');d.setFontSize(7);d.setTextColor(90);d.text('New serial number (the serial above is the OLD S/N) - write in:',MX+5,y+9);d.setDrawColor(120);d.line(MX+5,y+28,MX+CW-8,y+28);y+=34;}
  return y;}
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='49eb9f9a17';window.__BUILD=B;var shown=false,last=0;
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script><script>(function(){var B='b1688c5507';window.__BUILD=B;var shown=false,last=0;
 function autoUpd(nb){try{if(navigator.onLine===false||!(window.__atHome&&window.__atHome()))return false;if(document.querySelector('.modal,.scrim,.dialog'))return false;var k='autoUpd:'+location.pathname;if(sessionStorage.getItem(k)===String(nb))return false;sessionStorage.setItem(k,String(nb));var d=document.createElement('div');d.textContent='Updating to the latest version\u2026';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;color:#0b3d6b';document.body.appendChild(d);fetch(location.pathname,{cache:'reload'}).catch(function(){}).then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration();}).then(function(r){return r&&r.update();}).catch(function(){}).then(function(){location.reload();});return true;}catch(e){return false;}}
 function bar(nb){if(shown||!document.body)return;if(autoUpd(nb))return;shown=true;var d=document.createElement('div');d.id='newVerBar';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:#0b3d6b;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px';
@@ -16037,7 +16075,7 @@ var q0=qrPayload;
 qrPayload=function(r,nn,tn,mx){var j=q0.apply(this,arguments);if(!r||!(r.core||r.custPick||(r.cxl||[]).length||swList(r).length)){try{return Core.json(JSON.parse(j));}catch(e){return j;}}
  try{var o=JSON.parse(j),cx=Core.pack(r,o);if(!Object.keys(cx).length)return Core.json(o);return Core.json(o,cx,mx===0?2500:1e9);}catch(e){return j;}};
 
-var qF=qrPayload;qrPayload=function(r){var j=qF.apply(this,arguments);if(!S._inq&&!isUp(r))return j;try{var o=JSON.parse(j);o.it=1;o.rv='P';if(isUp(r)){o.up=1;o.nsn=nsnFull(r.hdr);}(o.w||[]).forEach(function(a){a.length=Math.min(a.length,5);});return JSON.stringify(o);}catch(e){return j;}};
+var qF=qrPayload;qrPayload=function(r){var j=qF.apply(this,arguments);if(!S._inq&&!isUp(r))return j;try{var o=JSON.parse(j);o.it=1;o.rv='P';if(String(r.hdr.po||'').trim())o.po=cl(r.hdr.po);if(String(r.hdr.fso||'').trim())o.fs=cl(r.hdr.fso);if(isUp(r)){o.up=1;o.nsn=nsnFull(r.hdr);}(o.w||[]).forEach(function(a){a.length=Math.min(a.length,5);});return JSON.stringify(o);}catch(e){return j;}};
 /* fill a new record from any form's code (ATP / Floor Test / Calibration codes go through the new-inspection dialog) */
 function fill(r,C){
  (r.gear||[]).forEach(function(g){if(g.tk)return;var k=Core.dk(g.t);if(k&&C.s[k]&&!T(g.s))g.s=C.s[k];});
@@ -16744,5 +16782,5 @@ SNLEN.nameFn=function(el){try{var r=S.rec;if(!r)return null;var b=el.getAttribut
 window.snBadList=function(r){var out=[];(r.gear||[]).forEach(function(g){if(g.na)return;var sw=swOn(r)&&(r.swap.list||[]).find(function(e){return e.dev===g.id;});var nv=sw&&String(sw.nw||'').trim();var v=nv||(g.tk?tv(r,g.tk):g.s);var b=SNLEN.bad(g.tk||g.t,v);if(b)out.push({label:g.t,val:String(v).trim(),b:b});});
  (r.swap&&swOn(r)?r.swap.list:[]).filter(function(e){return !e.dev&&String(e.nw||'').trim();}).forEach(function(e){var b=SNLEN.bad(e.t,e.nw);if(b)out.push({label:e.t||'Other device',val:String(e.nw).trim(),b:b});});return out;};
 </script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.12 · 12/23/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.13 · 12/23/2026</div>
 </body></html>

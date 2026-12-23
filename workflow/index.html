@@ -105,7 +105,7 @@ code{font:13px var(--mono);background:var(--navy-soft);color:var(--navy);padding
 </header>
 <nav role="tablist" id="tabs"></nav>
 <div id="view"></div>
-<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.08 · 12/18/2026</footer>
+<footer style="text-align:center;font-size:11px;color:var(--muted);opacity:.75;padding:18px 10px calc(16px + env(safe-area-inset-bottom))">Rev 3.13 · 12/23/2026</footer>
 </div>
 
 <script>
@@ -114,17 +114,17 @@ var PATHS={
 repair:{label:'Repair',blurb:'Customer unit comes in, issues are identified and corrected, and a summary report is submitted. No ATP, Floor Test or Jake’s Final on a repair.',
  lanes:[
  {n:'Intake',s:[
-  [A,'Intake','Customer-reported issues, core data, photos, failed lines. Makes the Intake QR.'],
+  [A,'LVSS Repair Form: incoming check','Customer-reported issues, core data, photos, failed lines. Makes the folder page with the truck QR and the hand-off code.'],
   [A,'RMA prompt','Before inspection starts: RMA, service order and account indicator (ZM, Z1, Z2, Z3 or other).'],
-  [A,'Intake PDF','Folder front page and bin tag page lead the PDF. Photo zip downloads with it.'],
+  [A,'Folder PDF','Folder front page, hand-off code, bin tag, window ID and skid ID. The intake photo file saves separately.'],
   [O,'Print and file','Front page in the folder sleeve. Bin tag on the customer property bin.']]},
  {n:'Repair',s:[
-  [D,'Non-warranty items?','Any item marked non-warranty is quoted first. On a Z2 account every item counts unless it is marked warranty.',['Yes','Z2 Quote first'],['No','Straight to Post-Repair']],
-  [A,'Z2 Quote','Scan the Intake QR. Each non-warranty item becomes an issue with its parts, quantities and estimated labor hours. No prices – pricing is added in SAP. The quote PDF goes to TSC@teledyne.com.'],
+  [D,'Non-warranty items?','Any item marked non-warranty is quoted first. On a Z2 account every item counts unless it is marked warranty.',['Yes','Z2 Quote first'],['No','Straight to the repair']],
+  [A,'Z2 Quote','Scan the truck QR on the folder page. Each non-warranty item becomes an issue with its parts, quantities and estimated labor hours. No prices – pricing is added in SAP. The quote PDF goes to TSC@teledyne.com.'],
   [O,'Customer approves or declines','The quote is priced in SAP and sent to the customer.'],
-  [A,'Post-Repair: identify issues','Scan the Intake QR, or the Z2 Quote QR if there was a quote: each quoted issue is marked Approved or Declined, and a declined issue is reported as not repaired. Core data and the customer-reported issues load. The tech adds anything else found.'],
+  [A,'Pick up the truck','In the LVSS Repair Form, open the truck, or scan its hand-off code on another tablet. If there was a quote, scan the Z2 Quote QR: each quoted issue is marked Approved or Declined, and a declined issue is reported as not repaired.'],
   [O,'Correct the issues','The tech repairs each identified issue.'],
-  [A,'Mark issues corrected','Back in Post-Repair, each corrected issue is marked repaired, with notes, parts and photos.'],
+  [A,'Outgoing check','The same checks again after the repair. They decide PASSED or FAILED. Each corrected issue is marked repaired, with notes, parts and photos.'],
   [D,'TFU changed?','If the TFU was replaced during the repair, it must be calibrated. Calibration is for the TFU only, not the radar or PTU.',['Yes','Run TFU to Radar Cal'],['No','Go to the report']]]},
  {n:'Report and release',s:[
   [A,'Summary report','Everything checked, everything identified as faulty, anything repaired, and the technician\u2019s notes.'],
@@ -132,9 +132,9 @@ repair:{label:'Repair',blurb:'Customer unit comes in, issues are identified and 
 upfit:{label:'Upgrade / upfit',blurb:'Same trip through the shop, but parts are swapped for newer ones, so old and new serial numbers are tracked.',
  lanes:[
  {n:'Intake',s:[
-  [A,'Intake','Mark the unit as an upgrade. Capture core data and the swap list (old serial to new serial).'],
+  [A,'LVSS Repair Form: incoming check','Choose Upfit / Upgrade. Capture core data and the swap list (old serial to new serial).'],
   [A,'RMA prompt','RMA, service order and account indicator before inspection starts.'],
-  [A,'Intake PDF','Bin tag shows the serial and the updated serial.'],
+  [A,'Folder PDF and intake report','Bin tag shows the serial and the updated serial.'],
   [O,'Print and file','Front page in the folder sleeve. Tech ticks downstream checks on paper.']]},
  {n:'Disassembly and build-up',s:[
   [O,'Vehicle prep','Engine bay setup, undercarriage, cable runs, skid runners in the bed, cab preparation. Runs while the skid is prepped. First line on the folder front page.'],
@@ -218,8 +218,8 @@ carry:{label:'What carries',rules:[
  ['RMA carry-over','Scanning a QR from an earlier form fills the RMA on the next one. Typing it works too.'],
  ['File naming','<code>RMA 5512-SERIAL-TYPE-MM-DD-YY</code><br>No RMA: <code>X-SERIAL-TYPE-MM-DD-YY</code><br>Types: INTAKE, POST-REPAIR, FLOOR-TEST, FINAL, CALIBRATION, ATP, PUNCH-LIST, AUDIT, REPAIRS-COMPLETED, CARRYOVER.'],
  ['Photo zips','Each PDF download also saves a zip of its photos with the same name. ATP and DD1149 photos get their own zip. Tablets may ask permission for multiple downloads.'],
- ['Folder front page','Built from Intake. Platform serial large, plus the Intake QR and downstream checks as paper tick boxes.'],
- ['Intake PDF order','1. Folder front page (folder sleeve). 2. Bin tag page with serial and any upfit serial (property bin). 3. The rest of the Intake report.'],
+ ['Folder front page','Built from the incoming check. Platform serial large, plus the truck QR and downstream checks as paper tick boxes.'],
+ ['Folder PDF order','1. Folder front page (folder sleeve). 2. Hand-off code (repairs only). 3. Bin tag with serial and any upfit serial (property bin). 4. Window ID and skid ID.'],
  ['Windows key','Captured with the ATP server serial. Prints on the ATP PDF and the email.'],
  ['DD1149','Required whenever a truck is about to be delivered: after ATP and after PIVCO.']]}
 };
@@ -313,5 +313,5 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){ensure();}).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 ensure();setTimeout(ensure,500);
 })();</script>
-<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.08 · 12/18/2026</div>
+<div id="revTag" aria-hidden="true" style="position:fixed;top:2px;left:0;right:0;text-align:center;font:9px/1 system-ui,sans-serif;opacity:.28;pointer-events:none;z-index:2147483000;color:#888">Rev 3.13 · 12/23/2026</div>
 </body></html>
